@@ -2,7 +2,7 @@
 
 By Silas Hokanson, with GPT 6.3 Astra, Gemini Neon and Claude. See [Use of AI](#use-of-ai).
 
-The paper with the written proof is in [`paper/`](paper/): [PDF](paper/main.pdf).
+The paper with the written proof is in [`paper/`](paper/): [PDF](paper/main.pdf). It is also on [Hexagon, 2612.05967](https://hexagonmath.org/2612.05967v1).
 
 ## The theorems
 

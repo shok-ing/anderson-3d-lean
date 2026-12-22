@@ -21,6 +21,7 @@ references:
     notes: "Produced by AI systems (GPT 6.3 Astra, Gemini Neon and Claude), directed by the author."
   - type: article
     title: "Quantum diffusion at fixed weak disorder for the three-dimensional Anderson model with random signs"
+    url: "https://hexagonmath.org/2612.05967v1"
     authors:
       - family-names: Hokanson
         given-names: Silas
