@@ -1,0 +1,1049 @@
+\section{One ordinary trial}\label{anderson:matrix}
+
+Here we fix the energy and the entering history. We prove the estimate
+for the exact system on the full torus, with the local norms of
+Section~\ref{anderson:records}. Its use for stored decisions is
+addressed in Section~\ref{anderson:sweep}.
+
+\subsection{Conditional experiment and stopping rule}
+
+Start just after the simultaneous conversions. Use the uniform random
+order and the conditional laws of Section~\ref{anderson:design}. Thus
+unread suffixes at distinct sites are independent given the held
+reports and the history, including the saved reports of provisional
+sites. This requirement concerns sites available for physical queries.
+Hard pending sites cannot be reached. Auxiliary signs and the
+permutation are fresh. Reveal the order one slot at a time. If a
+site has departed its slot contributes zero. The same convention
+applies after any stop.
+
+For the color in question put
+\[
+ M_0=t^r,\qquad M=4t^{r-d},\qquad
+ \omega_{ij}=(1+\operatorname{dist}(i,j))^\beta .
+\]
+We require the following bounds at the beginning of each step.
+Use the coordinate bounds of Section~\ref{anderson:design}, the active
+inverse decay of Lemma~\ref{anderson:ct}, and
+\begin{equation}\label{anderson:matrix-stops}
+ \max_i |U_i|\le Ct^{a_*},\qquad H_i\le CH,\qquad
+ \omega_{ij}|W_{ij}|\le C\quad(i\ne j).
+\end{equation}
+Use \(S_i\le M\) on the tested rows, with \(S_i\le CM_0\) at entry
+and on the exterior strip of width \(t^{-3}\) throughout the trial.
+Every possible edit is on a tested row. We need the broad upper bound
+for the port Laplacian in the potential norm \eqref{anderson:potential}
+and the cubic return bound \eqref{anderson:cubic} at the current
+prestate. Stop after the first violation. One may also stop after a
+crossing of any of the other global bounds. All stops use only the
+history through the crossing. At a count alarm we include the whole
+proposed update except when a single exploration would have more than
+\(B\) centers, in which case there is no numerical action.
+
+\begin{proposition}\label{anderson:matrix-result}
+Let \(\tau_{\rm num}\) be the first slot at which any inner bound
+of \eqref{anderson:tests} fails on the exact records,
+\(\tau_{\rm count}\) the first count alarm, and \(\tau_{\rm glob}\)
+the first global crossing. Use infinity for an absent event. For
+sufficiently small \(w\) and then sufficiently small disorder,
+conditionally on the entering history, we have
+\[
+ \mathbb P\bigl(\tau_{\rm num}<\tau_{\rm count},\
+                 \tau_{\rm num}\le\tau_{\rm glob}\bigr)
+                 \le\exp(-t^{-k/10}).
+\]
+This holds also with every slot auxiliary. In the energy test we
+pull the full
+record back by the fixed extension on \(Q_0\), including all incident
+edges. The estimate is uniform in the volume and in the specified
+entering states.
+\end{proposition}
+
+We prove the proposition in the rest of the section. All conditional
+calculations concern a prestate satisfying the stated bounds and,
+for the divisor estimate, auxiliary stops on individual inverse entries
+specified below. For a possible next root \(x\) let \(\mathbb E_x\)
+denote expectation over its replies with this prestate fixed. Write
+\[
+                     \Sigma Y=\sum_x\mathbb E_x Y .
+\]
+An expression depending on the root inside \(\Sigma\) uses that root's
+update. If there are \(j\) slots left, the actual conditional expectation
+is \((\Sigma Y)/j\). In particular we never condition a one-step law
+on passing a count test. There are \(O(t^{-20})\) slots, so
+\(\sum_j j^{-1}\le C\log(2/t)\). Before choosing \(w\) we fix the
+compact bounds on \(r_i\), including a positive lower bound on
+\(\Im r_i\), uniform bounds on \(|A_i|^{\pm1}\) and \(|a_i|\),
+the spatial and fourth-sum constants in
+\eqref{anderson:matrix-stops}, and the requirement \(q=1-w\ge3/4\).
+The sharper bound \(|a_i|\le C_w\lambda\) and the comparison of port
+forms may have constants depending on \(w\). We specify the uniform
+coefficients needed when choosing it.
+
+\subsection{Single updates and simultaneous installations}
+
+For each available root first consider the ordinary update, even if
+the reply would cause an exploration. Write \(\gamma\) for its
+coefficient. In the two cases it is
+\begin{equation}\label{anderson:matrix-rank}
+ \begin{aligned}
+  \gamma&=\Delta/(1+\Delta U_x)
+                    &&\text{on a coupled site},\\
+  \gamma&=v/(1+v W_{xx}),\qquad v=\pm\sqrt{wt}+wt\,r_x/\ell_x
+                    &&\text{on an auxiliary site}.
+ \end{aligned}
+\end{equation}
+Indeed, at a coupled site the change in \(y_x\) is
+\(A_x\Delta/(1-\Delta r_x)\), by \(2a_x\Delta+\Delta^2=wt\).
+On an auxiliary site it is \(\ell_x v\). Rank-one inversion therefore
+gives the physical inverse change \(-A_x\gamma G_{:x}G_{x:}\).
+For the coupled root the new square root of \(A_x\) is
+\(\sqrt{A_x}/(1-\Delta r_x)\). Substitution using
+\(A_xG_{xx}=U_x+r_x\) gives the new gauged pivot row
+\(W'_{xj}=W_{xj}/(1+\Delta U_x)\), including the diagonal.
+Thus in both cases, on all physical coordinates,
+\[
+ W'=W-\gamma W_{:x}W_{x:},\qquad U_i'=U_i-\gamma W_{ix}^2 .
+\]
+The denominators stay away from zero by \eqref{anderson:matrix-stops}
+and small disorder. Uniformly for small \(w\),
+\begin{equation}\label{anderson:matrix-mom}
+ \begin{aligned}
+ |\mathbb E_x\gamma|&\le Cwt(|U_x|+\sqrt t),\\
+ |\mathbb E_x\gamma^2-wt|+
+ \big|\mathbb E_x|\gamma|^2-wt\big|&\le Cwt(|U_x|+\sqrt t),\\
+ \mathbb E_x|\gamma|^j&\le C_jwt\lambda^{j-2}\qquad(j\ge2).
+ \end{aligned}
+\end{equation}
+For the coupled case subtract \(\Delta\) from \(\gamma\) to get
+\(-U_x\Delta^2/(1+\Delta U_x)\), and use the first two moments of
+\(\Delta\) and \(|\Delta|\le2\lambda\). In the auxiliary case expand
+\(\gamma=v-v^2 W_{xx}+O((wt)^{3/2})\). The contribution \(wt\,r_x/\ell_x\)
+in the mean cancels the corresponding part of \(wt W_{xx}\).
+
+In physical units the increment of \(h\) is
+\(-c h_{:x}h_{x:}\) with \(c=\gamma/\sqrt t\). In port units, with
+\(x\) denoting the deleted port of mass \(w\), that of \(T\) on
+survivors is \(-c T_{:x}T_{x:}\) with \(c=\gamma/\sqrt{wt}\).
+Use the appropriate convention in each calculation. On a late
+reversal let \(Z\) be the set of sites installed simultaneously and
+\(V\) their ports. If \(D_Z\) denotes their diagonal change, set
+\[
+               B_Z=D_Z(I+G_{ZZ}D_Z)^{-1}.
+\]
+The physical inverse change is \(-G_{:Z}B_ZG_{Z:}\). This formula
+follows from the full inverse by multiplication, so it also holds
+on entries retained for monitoring after loss of their damping,
+using the full inverse on those rows and columns. On surviving
+sites the increment of \(h\) is
+\begin{equation}\label{anderson:matrix-block}
+ -\sum_{z,z'\in Z} C_{zz'}h_{:z}h_{z':},\qquad
+ C_{zz'}=\frac{(B_Z)_{zz'}}{\sqrt t\,\sqrt{A_z}\sqrt{A_{z'}}}.
+\end{equation}
+The two square roots account for the endpoint gauges. The subtraction
+in \(W\) on coupled diagonals never enters these factors, since the
+endpoints survive. In port units use one port for each \(z\), taking
+the bit port at \(x\), and divide the coefficient by
+\(b_z^{1/4}b_{z'}^{1/4}\). Then \eqref{anderson:matrix-block} holds
+with \(T\) in place of \(h\).
+
+Let \(N=\lceil C_B t^{-3u}\rceil\) bound the number of candidate sites
+and ports in the ball of radius \(3BR\) about a root. A center has
+diagonal change \(O(\lambda)\), and every other change is \(O(\sqrt t)\).
+In fact without a sign reversal the change in report modulus on a
+request through the horizon is \(O(t/\lambda)\) in the late regime.
+Substituting a provisional site costs an additional \(O(t)\) at
+conversion and \(O(\sqrt t)\) for a possible auxiliary update. Hence
+\[
+       \sum_{z\in Z}|(D_Z)_{zz}|\le C_B(\lambda+N\sqrt t).
+\]
+This makes \(\|G_{ZZ}D_Z\|_{\infty\to\infty}\le1/2\) by the entry
+bounds, after reducing the disorder. In the Neumann expansion of
+\(B_Z\) every term has a factor from each endpoint, with a single
+factor for the term \(D_Z\) itself. It follows that
+\(|C_{zz'}|\le C t^{-1/2}\), and \(|C_{zz'}|\le CN^2\) if at least
+one endpoint is not a center. With just one center and no return
+reversal at the root, \(|C_{xx}-c|\le CN^2\) as well. Indeed the
+root diagonal change differs from its single-step value by \(O(\sqrt t)\).
+The one-site coefficient before normalization is Lipschitz in that
+change, and terms of the expansion visiting other sites cost
+\(O(N\sqrt t)\) by summing the geometric series with one distinguished
+visit.
+
+Off a late reversal put \(C=c e_x e_x^{\mathsf T}\). On an aborted
+exploration put \(C=0\) and delete nothing. Pad coefficients by zeros
+over the candidate set. Write \(\varepsilon_{zz'}\) for the difference
+from \(c e_x e_x^{\mathsf T}\), and \(\varepsilon^{(2)}\) for any
+difference of products of two coefficients from the corresponding
+single-step product, allowing conjugation. Then
+\begin{equation}\label{anderson:matrix-errors}
+ \begin{aligned}
+ \mathbb E_x|\varepsilon_{zz'}|+\mathbb E_x|\varepsilon_{zz'}|^2
+       &\le C N^6 t^{1-4a},\\
+ \mathbb E_x|\varepsilon^{(2)}|&\le C N^6 t^{1/2-4a},\\
+ \mathbb E_x|\varepsilon^{(2)}|^2&\le C N^6 t^{-4a}.
+ \end{aligned}
+\end{equation}
+Indeed a late sign reversal has probability \(O(t/\lambda^2)\le
+Ct^{1-2a}\), by the ratio of the held to the next modulus.
+The same estimate applies to a fresh request through the horizon.
+A reversal together with a second center or a return reversal has
+probability at most \(CN t^{2-4a}\) by successive conditioning. This
+also covers an abort. The coefficient bounds on these two events give
+the first line. The other lines follow by expanding the product
+difference and using the maximum \(Ct^{-1/2}\).
+
+In sums over roots, specify an internal index by its displacement
+from \(x\), with a port type if needed. For fixed displacement and type
+this index is injective in \(x\). Summing a squared expression with
+four such indices costs at most \(N^8\) times a uniform bound for
+fixed displacements, by Cauchy--Schwarz. Fixed powers through \(N^{50}\)
+are \(O(t^{-10^{-15}})\). We use this loss only in estimates with
+substantially larger exponent margins. In particular a product
+involving only centers has bounded multiplicity in a single step,
+since there are at most \(B\) centers.
+
+\subsection{Three estimates on the current columns}
+
+Ward's identity on active indices, from the difference of the full
+inverse and its adjoint, gives
+\[
+ G^*\operatorname{diag}(t_i\Im r_i)G
+   =\Im G=G\operatorname{diag}(t_i\Im r_i)G^* .
+\]
+Both \(T\) and \(h\) have row and column two-norms bounded by \(C\),
+entries bounded by \(C\sqrt t\), fourth sums bounded by \(CH\) and
+operator norms at most \(C/\sqrt t\). Here we used
+\eqref{anderson:matrix-stops} and \(\|G\|\le C/t\). With \(F=|T|^{\circ2}\)
+and \(\pi(i)\) the site of port \(i\), we have
+\begin{equation}\label{anderson:matrix-ward}
+ \begin{aligned}
+ (FP)_i &= P_i(1+O(t^{a_*})),\\
+ \left|\sum_j P_j\overline{T_{ij}}T_{yj}\right|
+     &\le C\bigl(|G_{\pi(i),\pi(y)}|+t\bigr)
+                  \qquad(\pi(i)\ne\pi(y)).
+ \end{aligned}
+\end{equation}
+Indeed the first sum without diagonal subtractions is
+\(\sqrt{b_i}|A_{\pi(i)}|\Im G_{\pi(i),\pi(i)}\), by adding the port
+masses at each site. Use \eqref{anderson:coordinates} and the identity
+for \(\Im(r_i/A_i)\) at conversion. The other sum likewise uses the
+corresponding entry of \(\Im G\). The subtractions cost \(O(t)\)
+in both sums.
+
+A stronger column estimate, for either \(T\) or \(h\) denoted here
+by \(T\), with \(\pi\) the identity in physical units, is
+\begin{equation}\label{anderson:matrix-column}
+             \|\operatorname{diag}(T_{:x})T\|^2
+                    \le C t^{\delta/2+\eta}.
+\end{equation}
+To see this put \(f_i=|T_{ix}|^2\) and take the rows where
+\(f_i>t^{1+\delta/2+\eta}\) as a set \(A\). On the other rows the
+operator norm bound suffices. On \(A\) we have
+\(\sum_{i\in A}f_i\le Ct^{\delta/2-\eta}\) by the fourth sum.
+Consider first the rows of
+\(\sqrt t\,G\operatorname{diag}(\sqrt{t_i\Im r_i/t})\), with row
+duplication if necessary, multiplied by \(\sqrt{f_i}\).
+By Ward the squared Hilbert--Schmidt norm of their Gram matrix is
+bounded by
+\[
+ C\sum_{i,j\in A} f_i f_j\omega_{\pi(i),\pi(j)}^{-2}
+   \le C\bigl(t^{.7}+t^{\delta-2\eta+.2\beta}\bigr).
+\]
+At distances up to \(t^{-.1}\) use \(Ct^{-.3}\) choices of \(j\),
+\(f_j\le Ct\) and \(\sum_i f_i\le C\). At larger distances use the
+mass of \(A\) twice. Row factors have bounded norm and the column
+rescaling and duplication factor on the right by a bounded operator.
+The weighted diagonal correction has norm \(O(t)\). Taking the
+square root of the Gram bound proves \eqref{anderson:matrix-column}
+since \(.2\beta>4\eta\). The same estimate holds with conjugation
+of either factor.
+
+Write \(\mathcal E=\mathcal E_{t_0t}\) for the squared potential norm
+on the initial ports. Use the representative \(f_i=\alpha_i+v_{\pi(i)}\)
+with mean-zero lattice part in its minimizing decomposition. For
+\(\mathcal E(f)\le1\) we have
+\begin{equation}\label{anderson:matrix-dual}
+ \begin{aligned}
+ \|\alpha\|_2&\le1,\qquad \|v\|_\infty\le C\sqrt t,\\
+ |\langle g,v\rangle|&\le C\sqrt t\,\|g\|_2^{1/3}\|g\|_1^{2/3},\\
+ \sum_{i,j:\,\operatorname{dist}(\pi(i),\pi(j))\le b}
+      |f_i-f_j|^2&\le C b^5\qquad (b\ge1).
+ \end{aligned}
+\end{equation}
+Here \(v\) is lifted to ports in the pairing. These follow from
+\eqref{anderson:sobolev}, \eqref{anderson:translation} and
+\(\|\nabla v\|_2\le\sqrt{t_0t}\le\sqrt t\), using a point mass
+for the maximum estimate. In the pairing \(g\) may
+have nonzero sum because the zero mode is omitted. For future use put
+\[
+ E_x(f)=\sum_i F_{ix}|f_i-f_x|^2.
+\]
+The broad comparison and the lower bound on \(P\) at fixed \(w\)
+give \(\sum_x E_x(f)\le C_w\) over the present ports.
+
+\subsection{The two survivor records}
+
+Use the Euclidean norm for \(J\) and the potential norm for \(L_1\).
+As a map from potentials to charges, \(L_1\) has output norm measured
+by the dual norm \(\|\cdot\|_{\mathcal E^*}\). We claim that on each
+legal prestate the increments in \eqref{anderson:jl} satisfy
+\begin{equation}\label{anderson:matrix-target}
+ \begin{aligned}
+ \|J\|+\|L_1\|&\le Ct^s,\\
+ \|\Sigma J\|+\|\Sigma L_1\|&\le Ct^{a_*},\\
+ \Sigma\bigl(\|Jb\|_2^2+\|J^*b\|_2^2+
+       \|L_1f\|_{\mathcal E^*}^2\bigr)&\le Ct^s
+ \end{aligned}
+\end{equation}
+for \(\|b\|_2\le1\), \(\mathcal E(f)\le1\). All matrices are extended
+by zero on departed coordinates. For \(L_1\) the squared bound gives
+the second moment of its self-adjoint representative on the fixed
+potential Hilbert space.
+
+For a single update deleting just the first port \(x\), the entries
+of \(J\), and the edge weights defining the Laplacian \(L_1\), are,
+respectively, for \(i,j\ne x\),
+\begin{equation}\label{anderson:matrix-single}
+ \begin{aligned}
+ &-2c T_{ij}T_{ix}T_{xj}
+    +\bigl(c^2-(1-K_{xx})^{-1}\bigr)K_{ix}K_{xj},\\
+ &P_iP_j\bigl[-2\Re(c\overline{T_{ij}}T_{ix}T_{xj})
+       +(|c|^2-P_x^2/D_{xx})F_{ix}F_{xj}\bigr].
+ \end{aligned}
+\end{equation}
+This follows by expanding the two squares and taking the Schur
+complement. Loops give zero in the Laplacian. Both subtracted
+coefficients are \(1+O(t^{a_*})\) by \eqref{anderson:matrix-ward}.
+In port units \eqref{anderson:matrix-mom} gives
+\begin{equation}\label{anderson:matrix-mismatch}
+ \begin{aligned}
+ |\mathbb E_x c|&\le C\sqrt t\,t^{a_*},\qquad
+     \mathbb E_x|c|^4\le C/t,\\
+ |\mathbb E_x c^2-1|+
+   \big|\mathbb E_x|c|^2-1\big|&\le Ct^{a_*}.
+ \end{aligned}
+\end{equation}
+
+\paragraph{Mean of the hypothetical single update.}
+For now use \eqref{anderson:matrix-single} even on a reversal.
+Include the missing endpoints \(i=x\) or \(j=x\) in the linear
+term. In the signed sum the resulting \(J\) matrix is a constant
+times the entrywise product of \(T\) with \(T M' T\), where \(M'\)
+is diagonal with entries \(\mathbb E_x c\) on the possible roots and
+zero elsewhere. Its absolute row and column sums are at most
+\(C t^{a_*}\) by Cauchy--Schwarz, the row two-norm bound and
+\(\|M'\|\|T\|\le Ct^{a_*}\). For \(L_1\) take real unit tests \(f\),
+put \(A=\operatorname{diag}(f)\), and use the commutator
+\([A,T]=AT-TA\). The absolute quadratic form of the signed linear
+sum is at most
+\[
+ C\|[A,T]\|_{\rm HS}\|[A,TM'T]\|_{\rm HS}\le Ct^{a_*}.
+\]
+Indeed \(\|[A,T]\|_{\rm HS}^2=\sum_x E_x(f)\), and
+\([A,M']=0\). The extra terms at the pivot endpoints just inserted
+cost at most \(Ct F_{ij}\) per entry or edge after summation,
+since \(|T_{xx}|\le C\sqrt t\). The quadratic terms including the
+Schur corrections use the \(O(t^{a_*})\) mismatch in
+\eqref{anderson:matrix-mismatch}, bounded row sums of \(F\), and
+\[
+ \sum_{ij} F_{ix} F_{jx}|f_i-f_j|^2\le C E_x(f).
+\]
+This proves the required signed bound for the hypothetical update.
+
+\paragraph{Endpoint and Schur corrections.}
+On a late reversal the actual step may lose several ports or be
+aborted. Denote the candidate ports within \(3BR\) of the root by
+\(\mathcal N_x\). For a unit potential put
+\[
+ B_x(f)=\sum_{z\in\mathcal N_x} E_z(f)
+       +\sum_{z,z'\in\mathcal N_x}|f_z-f_{z'}|^2 .
+\]
+For a Euclidean unit test \(b\) use the same definition with every
+difference replaced by \(|b_i|+|b_j|\) on the corresponding pair.
+In both cases \(B_x\le CN^2\) and \(\sum_x B_x\le CN^4\). For the
+potential use \eqref{anderson:matrix-dual}, counting at most \(N\)
+roots for any given nearby pair. For the Euclidean test use the row
+and column sum bounds and the same counting.
+
+In either matrix the block being eliminated has diagonal bounded
+away from zero and absolute off-diagonal row sums \(O(Nt)\) by
+\eqref{anderson:matrix-ward}. Thus the inverse on the block has bounded
+absolute row sums. The Schur correction on survivors has weights
+bounded by
+\[
+                  C\sum_{z,z'\in V}F_{iz} F_{jz'} .
+\]
+For the Laplacian the added conductances are precisely the sum of
+these products with coefficients
+\(P_iP_z(D_{VV}^{-1})_{zz'}P_{z'}P_j\), as follows from the
+off-diagonal entries and zero row sums. The same bound holds for the
+hypothetical single correction. Each can be handled separately on
+the reversal event.
+
+When expanding a rank change with all endpoints included, an entry
+or edge with a missing endpoint \(j\in\mathcal N_x\) is bounded by
+\(C N^4\sum_{z\in\mathcal N_x} F_{iz}\), for either rank change.
+Indeed \(|C_{zz'} T_{z'j}|\le C\), and the linear product uses
+\(2|T_{ij}T_{iz}|\le F_{ij}+F_{iz}\). The quadratic case uses two
+such inner factors and the same inequality on the outside pair.
+These estimates apply to each linear and quadratic part. For
+\(L_1\) removing an edge removes the entire corresponding Laplacian,
+including both diagonal contributions.
+
+The absolute bilinear forms of these corrections on a reversal are
+each bounded, for the appropriate tests, by
+\begin{equation}\label{anderson:matrix-edge}
+             CN^8 B_x(f)^{1/2} B_x(g)^{1/2}.
+\end{equation}
+For instance the weight \(F_{iz}F_{jz'}\) gives the squared cost
+\(C(E_z(f)+E_{z'}(f)+|f_z-f_{z'}|^2)\) by inserting \(z,z'\)
+in the difference. For a missing endpoint the single weight \(F_{iz}\)
+gives \(C(E_z(f)+|f_z-f_j|^2)\). Sum over the indicated internal
+choices and apply Cauchy--Schwarz. The Euclidean version follows by
+majorizing matrix pairings using the two sums of absolute endpoint
+values. Thus the total mean and the sum of squared output norms of
+these corrections are each at most \(CN^{24}t^{1-2a}\), by the
+probability of a late reversal and the two bounds on \(B_x\).
+For the squared output norms one takes the supremum over \(g\) at
+each root. This argument already estimates the potential dual norm.
+
+\paragraph{Mean of the rank corrections.}
+It remains to compare the rank terms with all endpoints included,
+using \eqref{anderson:matrix-errors}. On an abort the difference
+cancels the entire hypothetical rank change. For the linear term
+replace \(M'\) in the earlier calculation by the sum over roots
+of the means of the coefficient error matrices. Its absolute row
+and column sums are \(O(N^8t^{1-4a})\), since each entry has at most
+\(N\) possible roots and each row or column at most \(CN\) possible
+partners. The Euclidean estimate and the two commutator terms in
+which \(A\) acts on \(T\) cost \(O(N^8 t^{1/2-4a})\).
+For the additional term use
+\[
+ \|T[A,M']T\|_{\rm HS}
+ \le Ct^{-1/2}\sqrt N\,\|[A,M']\|_{\rm HS}
+ \le CN^{10}t^{1/2-4a}.
+\]
+The first inequality uses the bounded row two-norms of \(T\) on
+the right and the row support of \([A,M']\). The second uses
+\eqref{anderson:matrix-dual} for the nearby pairs. Before the
+coefficient, a quadratic correction with four internal indices is
+bounded by a constant times
+\[
+                      (F_{iz}+F_{iv})(F_{jz'}+F_{jv'}).
+\]
+Using \eqref{anderson:matrix-errors} and the estimate for
+\(F_{iz}F_{jz'}\) above, summing over at most \(N^4\) choices and
+then over roots costs at most \(CN^{16}t^{1/2-4a}\). This completes
+the signed mean estimate in \eqref{anderson:matrix-target}.
+
+\paragraph{Sum of squared outputs.}
+First consider the linear terms in \eqref{anderson:matrix-single}.
+For \(L_1\), ignoring the scalar coefficient and taking real tests,
+the output before taking the real part has entries
+\[
+ g_i=T_{ix}\sum_j T_{xj}v^i_j,\qquad
+ v^i_j=P_iP_j\overline{T_{ij}}(f_i-f_j).
+\]
+Use \(v^i_j=T_{ij}b_j\) for \(J\). In either case
+\(\sum_i\|v^i\|_2^2\le C\), so with all endpoints included
+\begin{equation}\label{anderson:matrix-linear}
+ \sum_x\|g\|_2^2\le Ct^{\delta/2+\eta},\qquad
+ \sum_x\|g\|_1^2\le C/t .
+\end{equation}
+For the first apply \eqref{anderson:matrix-column} for each \(i\),
+using symmetry. For the second use Cauchy--Schwarz in \(i\) against
+\(T_{:x}\), then \(\|T\|^2\le C/t\). Omitting \(j=x\) adds a term
+with both squared sums \(O(t)\), by \(|T_{xx}|\le C\sqrt t\) and
+\(\sum_{ix}|v^i_x|^2\le C\). Dropping the output at \(x\) decreases
+both norms. These estimates allow the coefficient \(c\) by
+\(\mathbb E_x|c|^2\le C\).
+For the filled linear correction replace \(T_{ix},T_{xj}\) by
+\(T_{iz},T_{z'j}\) with fixed displacements. The second bound
+persists by injectivity of \(x\mapsto z'\). The first is now \(O(1)\)
+by \(\sup |T_{iz}|^2\le Ct\) and \(\|T\|^2\le C/t\). Multiply by
+\(CN^{10}t^{1-4a}\) using \eqref{anderson:matrix-errors} and the
+cost of the displacements. Extra endpoint restrictions on a reversal
+cost \eqref{anderson:matrix-edge}.
+
+For the principal quadratic rank term use only the actual surviving
+endpoints of a completed update, and zero on an abort. Include the
+ordinary Schur correction on a single update. On a reversal account
+for the actual Schur correction separately by
+\eqref{anderson:matrix-edge}. In particular we do not have to estimate
+the squared norm of a principal quadratic output at a site that
+has just been removed. The \(J\) output is bounded entrywise by
+\[
+              C(1+|c|^2)F_{ix}\sum_j F_{jx}|b_j|.
+\]
+The sum of squared two-norms costs \(CH/t\) by the fourth sums,
+\eqref{anderson:matrix-mismatch} and bounded row sums of \(F\).
+For \(L_1\) the corresponding bound is
+\[
+             C(1+|c|^2)F_{ix}(|f_i-f_x|+E_x(f)^{1/2}).
+\]
+Its squared one-norms cost \(C/t\) after summation. The term with
+\(E_x(f)^{1/2}\) costs \(CH/t\) in squared two-norms. For the other
+term take out one factor \(F_{ix}\) and sum \(E_x(f)\).
+On an early step \(\mathbb E_x|c|^4\le Ct^{2a-1}\) by
+\eqref{anderson:matrix-mom}. On a late step without reversal
+\(|c|\le C\). Thus \(F_{ix}\le Ct\) suffices in both cases.
+On a late reversal the full radius-\(R\) ball of active sites about
+the root is removed, so \(F_{ix}\le Ct^{1+2\beta u}\) on surviving
+outputs. Together these estimates cost at most \(C(t^{2a}+t^{2\beta u})\).
+
+For the quadratic coefficient error keep the same survivor restrictions.
+At fixed displacements the absolute majorant for \(L_1\) before the
+product coefficient is a sum of terms of the type
+\[
+          C F_{iz}\bigl(|f_i-f_z|+|f_z-f_{z'}|
+                                +E_{z'}(f)^{1/2}\bigr).
+\]
+Its squared one-norms and two-norms sum over roots to at most
+\(CN^2\) and \(CN^2t\), respectively. Indeed use bounded row sums,
+\(\max F_{iz}\le Ct\), injectivity, and
+\eqref{anderson:matrix-dual} on nearby pairs. For \(J\) replace the
+parenthesis by \(\sum_j F_{jz'}|b_j|\), with the same bounds.
+Multiply these estimates by \(CN^{14}t^{-4a}\) for coefficient
+moments and displacements. Since \(J\) is complex symmetric its
+adjoint estimates follow by conjugation.
+
+The resulting bounds for the rank contributions to \(L_1 f\) are
+\(\Sigma\|g\|_2^2\le Ct^{2\beta u}\) and
+\(\Sigma\|g\|_1^2\le C/t\), with the corrections of
+\eqref{anderson:matrix-edge} estimated separately. To pair with the
+lattice part of a unit test, \eqref{anderson:matrix-dual} and
+H\"older's inequality give additional squared cost at most
+\[
+ Ct(\Sigma\|g\|_2^2)^{1/3}(\Sigma\|g\|_1^2)^{2/3}
+      \le Ct^{1/3}.
+\]
+We can use the fixed representatives even for individual pieces of a
+sum, since the complete output charge is neutral. This proves the
+last line of \eqref{anderson:matrix-target}.
+
+\paragraph{Size of one increment.}
+For \(J\) each linear term has operator norm
+\(O(t^{\delta/4+\eta/2}\sqrt t)\) before its coefficient by
+\eqref{anderson:matrix-column} on one side and the entry bound on
+the other. A quadratic term has norm \(O(H)\) before its coefficient,
+by Cauchy--Schwarz on the fourth sums of the two outside columns
+at each end. The Schur term costs \(CN^2 H\). The maximum
+\(Ct^{-1/2}\) per rank factor, even with \(N^4\) terms, proves the
+claimed jump bound.
+
+For \(g=L_1 f\), \(\mathcal E(f)\le1\), a linear term, apart from
+bounded factors at \(i\), conjugations and its coefficient, is
+\[
+       T_{iz}\sum_{j\ {\rm surviving}}
+             P_j\overline{T_{ij}}T_{z'j}(f_i-f_j).
+\]
+We have \(\|T_{:z} f\|_2\le C\sqrt t\) for pointwise multiplication,
+using \(\|\alpha\|_2\le1\) and \(\|v\|_\infty\le C\sqrt t\).
+Thus the \(f_j\) term has two-norm \(O(t^{\delta/4+\eta/2}\sqrt t)\)
+before its coefficient by \eqref{anderson:matrix-column}. In the
+\(f_i\) term the inner sum without \(f_i\) is bounded by
+\(C(|G_{\pi(i),\pi(z')}|+Nt)\) by \eqref{anderson:matrix-ward}
+and omission of at most \(N\) entries, or by \(C\) for equal sites.
+For \(v_{\pi(i)}\) use
+\[
+         \big\| (T_{iz}G_{\pi(i),\pi(z')})_i\big\|_2
+                    \le C\sqrt{H/t},
+\]
+by the fourth sums including the bounded physical diagonal. After the
+coefficient the cost is \(O(\sqrt{H/t}+Nt)\).
+For \(\alpha_i\) take a supremum of the multiplier. With both
+internal sites centers on a reversal, the surviving endpoint is at
+distance at least \(R\) from both. This gives two factors
+\(t^{\beta u}\) after the coefficient, with at most \(B^2\) pairs.
+All other pairs in such an installation have coefficient \(O(N^2)\),
+giving \(O(N^2\sqrt t)\) each. On early single updates use
+\(|c|\le Ct^{a-1/2}\), and on late single updates use \(|c|\le C\).
+
+For a quadratic term the product of two outside \(T\) factors at \(i\)
+multiplies \(\alpha_i\) and a bounded inner pairing. With all internal
+sites centers, it gains \(t^{2\beta u}\) after both coefficients,
+with at most \(B^4\) choices. Otherwise one coefficient is small,
+or the update is single and the preceding bounds on \(c\) suffice.
+The \(v_{\pi(i)}\) and \(f_j\) terms use the two-norm of the outside
+product, at most \(C\sqrt H\), and a factor \(C\sqrt t\) from the
+lattice maximum or the column bound for \(T_{:z}f\). Even the
+coefficient product \(C/t\) leaves \(C\sqrt{H/t}\).
+Schur terms have the same estimates with bounded coefficients.
+Consequently \(\|g\|_2\le Ct^{2\beta u}\).
+
+For the one-norm each linear term costs \(C\) before the coefficient,
+using \(\|T_{:z}f\|_2\le C\sqrt t\) on the side containing the
+potential, the bounded column two-norm on the other side and
+\(\|T\|\le C/\sqrt t\) between them. Each quadratic term costs
+\(C\sqrt t\) before coefficients by Cauchy--Schwarz on the two
+column pairs. Hence \(\|g\|_1\le CN^4/\sqrt t\).
+By \eqref{anderson:matrix-dual} the dual norm is at most
+\(C(t^{2\beta u}+N^3 t^{1/6})\). This finishes
+\eqref{anderson:matrix-target}.
+
+\subsection{Physical row increments and their moments}
+
+For the row tests revert to physical coordinates. Set
+\(F^\circ_{ij}=|h_{ij}|^2\mathbf 1_{\{i\ne j\}}\) and
+\(F^+=F^\circ+C_0 tI\) with \(C_0\) large enough to dominate the
+squared diagonal of \(h\). The row sums of \(F^+\) are bounded and
+the squared row sums \(\sum_j(F^+_{ij})^2\) are at most \(CH\).
+The cubic estimate \eqref{anderson:cubic} implies
+\begin{equation}\label{anderson:matrix-cubic}
+                    ((F^+)^3)_{ii}\le C_w t^k H .
+\end{equation}
+Here the cube is a matrix product. Indeed restricting to reserve
+ports in the nonnegative cubic sum costs at most \(q^{-3}\), and
+the added diagonal contributes \(O(tH+t^3)\).
+
+For one update let \(d_{ij}\) be the increment of \(h_{ij}\), using
+the right side of \eqref{anderson:matrix-block} on \emph{all} old
+coordinates in an installation. Set \(b_i=d_{ii}/\sqrt t\), now
+using \(b\) for the vector of increments of \(U\). These formulas
+give the correct changes on survivors. The artificial values on lost
+coordinates are used only in computing upper estimates. Write \(d_i\)
+and \(h_i\) for rows. Products of vectors below are pointwise.
+The hypothetical single step and its error are
+\[
+ d^0_{ij}=-\gamma h_{ix}h_{xj}/\sqrt t,\qquad
+ b^0_i=-\gamma h_{ix}^2/t,\qquad e_i=d_i-d_i^0 .
+\]
+For a surviving \(i\), the increment in the fourth-sum record is
+\[
+ \sum_{j\ne i}\bigl(|h_{ij}+d_{ij}|^4-|h_{ij}|^4\bigr),
+\]
+where the sum runs over the old columns. The analogous upper
+record for \(S_i\) uses
+\((h_{ij}+d_{ij})(U_j+b_j)\) in place of \(h_{ij}U_j\).
+Omitting the newly lost columns would subtract nonnegative terms,
+so the cumulative changes bound the actual increases from entry.
+At loss of a row freeze its records just before the loss. For an
+individual entry freeze on loss of either endpoint. The algorithm
+can compute these quantities from the observed changes. The weighted
+test in \eqref{anderson:tests} uses the actual \(S_i\).
+
+Here are estimates before freezing, valid even on filled coordinates.
+In bounds with a term \(Cw\), its coefficient \(C\) can be chosen
+independently of small \(w\).
+\begin{equation}\label{anderson:matrix-rows}
+ \begin{aligned}
+ \|\Sigma d_i\|_2+t^{-1/2}\|\Sigma d_i\|_\infty+|\Sigma b_i|
+   &\le Cw\sqrt{S_i+t}+C_w t^{.3},\\
+ \|\operatorname{diag}(h_i)\Sigma d_i\|_2
+   &\le Cw t^{1/2+\delta/4}\sqrt{S_i+t}+C_wt^{.8},\\
+ \Sigma |d_{ij}|^2
+   &\le Cw((F^+)^2)_{ij}+C_w t^{1.3},\\
+ \Sigma |b_i|^2&\le C_w t^\delta,\\
+ \Sigma\|e_i\|_2^2&\le C_w t^{.9},\qquad
+       \Sigma|e_{ij}|^2\le C_w t^{1.9},\\
+ \Sigma\|d_i U\|_2^2 &\le Cw(F^+S)_i+C_wt^{.3},\\
+ \Sigma(\|h_i b\|_2^2+\|d_i b\|_2^2)&\le C_wt^\delta .
+ \end{aligned}
+\end{equation}
+For the principal row mean the coefficient vector with entries
+\(-h_{ix}\mathbb E_x\gamma/\sqrt t\) has two-norm at most
+\(Cw\sqrt{t(S_i+t)}\) by \eqref{anderson:matrix-mom}. Multiply by
+\(h\), using its operator norm, the column two-norms and
+\eqref{anderson:matrix-column}, respectively. The variance of
+\(d^0_{ij}\) is bounded in summed second moment by
+\(Cw((F^+)^2)_{ij}\) by \(\mathbb E_x|\gamma|^2\le Cwt\).
+For \(b_i^0\) divide the diagonal second moment by \(t\) and use the
+fourth bound. For the weighted row sum note that
+\(\sum_j F^+_{xj}|U_j|^2\le S_x+Ct\).
+All these physical estimates use only the fixed coordinate and spatial
+bounds, \(q\ge3/4\), and the physical fourth bound. In particular
+the column estimate for \(h\) has a uniform constant.
+
+For the error in the mean use \(h M' h\) with the physical
+coefficient error matrix summed in expectation as before. Its
+middle factor has absolute row and column sums at most
+\(CN^8t^{1-4a}\). The row two-norm of the product is thus bounded by
+\(CN^8t^{1/2-4a}\), and its maximum entry by \(CN^8t^{1-4a}\).
+This controls the diagonal and the row multiplied by \(h_i\) as well.
+For fixed displacements \(z-x,z'-x\) we have
+\[
+ \sum_x|h_{iz}|^2\|h_{z'}\|_2^2\le C,\qquad
+ \sum_x|h_{iz}|^2|h_{z'j}|^2\le Ct .
+\]
+Multiplication by \(CN^{10}t^{1-4a}\), using
+\eqref{anderson:matrix-errors}, proves the two estimates for \(e\).
+These also bound its weighted row contribution since \(U\) is
+bounded. One can use a factor two throughout when squaring the
+sum of a principal term and an error.
+
+For the last line of \eqref{anderson:matrix-rows} sum the bound for
+\(\Sigma|b_j|^2\) against \(|h_{ij}|^2\). For \(d^0_i b^0\) the
+fourth moment of \(\gamma\) is at most \(Ct\), giving the bound
+\[
+          Ct^{-2}\sum_x F^+_{ix}\sum_j(F^+_{xj})^3
+                         \le CH/t .
+\]
+In \(d_i b-d_i^0 b^0\) use the difference of coefficient products
+divided by \(\sqrt t\). For fixed displacements the squared sum
+before this multiplier costs at most
+\[
+       \sum_x F^+_{iz}\sum_j F^+_{z'j} F^+_{jv} F^+_{jv'}
+           \le CtH ,
+\]
+using the entry bound on one factor and the fourth sums on two.
+Multiplication by \(CN^{14}t^{-1-4a}\) gives \(O(t^{.9})\).
+
+Two further bounds are
+\begin{equation}\label{anderson:matrix-extra}
+ \|h_i b\|_2^2+\|d_i b\|_2^2\le Ct^\delta,\qquad
+ \Sigma\sum_j|d_{ij}|^4\le CH^2/t .
+\end{equation}
+The first is deterministic for a single step. A term of \(b_j\)
+has coefficient at most \(C/t\) multiplying two \(h\) entries,
+so its squared contribution with \(h_i\) costs at most
+\[
+             Ct^{-2}\sum_j F^+_{ij}F^+_{jv}F^+_{jv'}\le CH/t .
+\]
+With \(d_i\) the extra factor \(h_{iz}/\sqrt t\) is bounded, and
+\(h_{z'j}\) takes the place of \(h_{ij}\). The single update or
+the at most \(B^4\) terms with all indices centers suffice at this
+power. Every other term gains a factor \(\sqrt t\) up to powers of
+\(N\). For the second bound the principal term costs at most
+\[
+            (C/t)\sum_x(F^+_{ix})^2\sum_j(F^+_{xj})^2\le CH^2/t.
+\]
+For a fixed pair of offsets the correction costs \(CN^6t^{-4a}H^2\)
+by the fourth moment of \(\varepsilon_{zz'}\), bounded by its
+second moment times \(C/t\). The additional \(N^8\) for sums and
+fourth powers fits within the claimed bound.
+
+\subsection{Single jumps and the weighted defect}
+
+Put \(\epsilon=100s<\beta u\). For a surviving row \(i\), and for
+the entry test a surviving \(j\) as well, we have
+\begin{equation}\label{anderson:matrix-jumps}
+ \begin{aligned}
+ \|d_i\|_4&\le Ct^\epsilon H^{1/4},\qquad
+ \|d_i U\|_2\le Ct^\epsilon\sqrt{M+t},\\
+ \omega_{ij}|d_{ij}|/\sqrt t+|b_i|&\le Ct^\epsilon .
+ \end{aligned}
+\end{equation}
+The row norms here include filled columns. In an installation term
+with two centers \(|h_{iz}|/\sqrt t\le Ct^{\beta u}\) by removal
+of the full ball. The other factor has fourth norm at most \(CH^{1/4}\)
+and two-norm after multiplication by \(U\) at most \(C\sqrt{M+t}\),
+since internal sites are tested. On a pair at distance greater than
+\(12BR\) one of the two exterior distances is at least a quarter of
+the pair distance, so one factor pays the weight and the other keeps
+the gain. At shorter distances the weight costs \(O_B(t^{-\beta u})\)
+and there are two gains. Terms with a noncenter coefficient gain
+\(\sqrt t\) up to powers of \(N\), sufficient even after paying
+\(Ct^{-7\beta}\) for any tested weight. For a single step use
+\(\omega_{ij}\le\omega_{ix}\omega_{xj}\) and the bound
+\(|\gamma|\le Ct^a\) on early steps or \(C\sqrt t\) on late steps
+without reversal.
+
+The same row norm bounds without \(t^\epsilon\) hold even on a
+lost row, and the unweighted entry bounds then hold without that
+gain. When computing signed means for a row or entry, freezing
+therefore costs at most \(CNt^{1-2a}\) times the corresponding
+maximum filled change. Indeed loss requires a reversal at one of
+\(O(N)\) nearby roots. For the fourth and weighted sums these maxima
+are \(CH\) and \(C(M+t^\delta)\), respectively, by the row bounds
+and \eqref{anderson:matrix-extra}. For an individual weighted entry
+we can additionally pay \(Ct^{-7\beta}\). In second moments freezing
+can only decrease the cost.
+
+Let \(\mathcal M_l\) now denote the running maximum of the actual \(S_i\)
+over tested active rows through \(l\) slots, enlarged to at least
+\(C_1t^r\) to cover the entering and exterior strip bounds. In this
+subsection \(l\) counts slots, with the color fixed. Choose \(C_1\)
+fixed. On a legal prestate
+\[
+               (F^+S)_i\le C \mathcal M_l
+\]
+on tested rows, since the part outside distance \(t^{-3}\) is
+negligible by Lemma~\ref{anderson:ct}. The constant is uniform in
+small \(w\) by the physical row sum bound.
+
+Let \(Y_i\) be the filled change of the weighted sum, zero when \(i\)
+is lost. With coordinate \(i\) omitted, on survival it is
+\[
+ Y_i=2\Re\langle h_i U,Z_i\rangle+\|Z_i\|_2^2,\qquad
+ Z_i=d_i U+h_i b+d_i b .
+\]
+At the prestate after \(l\) slots we claim
+\begin{equation}\label{anderson:matrix-weighted}
+ \begin{aligned}
+ \Sigma Y_i&\le Cw \mathcal M_l+C_w t^\delta,\qquad
+     |Y_i|\le C_wt^\epsilon M,\\
+ \Sigma |Y_i|^2&\le C_wt^{2\epsilon}M^2 .
+ \end{aligned}
+\end{equation}
+Here \(C\) is independent of small \(w\).
+First, \(\Sigma\|Z_i\|_2^2\le Cw \mathcal M_l+C_wt^\delta\) by
+\eqref{anderson:matrix-rows}. In the linear pairing compute the
+signed means before freezing. The first two terms of \(Z_i\) cost
+at most
+\[
+ \sqrt{S_i}\bigl(Cw\sqrt{S_i+t}
+       +Cw\sqrt{(F^+S)_i+Ct}+C_wt^{.3}\bigr)
+\]
+by the row mean and the individual defect means, using bounded
+\(\|U\|_\infty\). For the \(d_i b\) term apply Cauchy--Schwarz
+to \(d_i U\) and \(h_i b\) over the columns, roots and replies.
+This costs at most
+\[
+          (Cw \mathcal M_l+C_wt^{.3})^{1/2}(C_w t^\delta)^{1/2}.
+\]
+Using \(2ab\le a^2+b^2\) and the preceding freezing estimate proves
+the drift bound with the stated uniformity.
+
+By \eqref{anderson:matrix-extra} and \eqref{anderson:matrix-jumps},
+\(\|Z_i\|_2\le C_wt^\epsilon\sqrt M\) on survival. This proves the
+jump bound and controls the contribution of the squared norm to the
+variance by its maximum times its summed expectation. In the linear
+pairing the two terms containing \(b\) and the error \(e_i U\)
+cost at most \(C_w M(t^\delta+t^{.9})\) in summed squares. The
+remaining term, using \eqref{anderson:matrix-column}, costs at most
+\[
+ \begin{aligned}
+ C\sum_x |h_{ix}|^2
+   \left|\sum_{j\ne i}\overline{h_{ij}}h_{xj}|U_j|^2\right|^2
+ &\le Ct^{\delta/2+\eta}\sum_{j\ne i}|h_{ij}|^2|U_j|^4\\
+ &\le Ct^{\delta/2+\eta}M .
+ \end{aligned}
+\]
+As \(r\le\delta/2+\eta/4\) all these bounds fit the last line of
+\eqref{anderson:matrix-weighted}.
+
+Center each stopped increment by its conditional mean, dividing
+\(\Sigma\) by the number \(j_l\) of remaining slots. The cumulative
+conditional variance is at most \(C_w t^{2\epsilon} M^2\log(2/t)\).
+At deviation \(t^r\), Lemma~\ref{anderson:freedman} gives exception
+probability at most \(\exp(-t^{-\epsilon/2})\) for small \(t\),
+since \(d<\epsilon/10\). Take a union over the polynomially many
+tested rows. On the complementary event the filled sums bound the
+actual increases and give, through each stopped prefix,
+\[
+ \mathcal M_n\le C_1' t^r+C_wt^\delta\log(2/t)
+                       + Cw\sum_{l<n} \mathcal M_l/j_l .
+\]
+This also bounds each initial value plus its filled increments,
+by the same right side. Iterating, or bounding
+\(\prod_{l<n}(1+Cw/j_l)\) by an exponential, gives
+\(C_w t^r\exp(C' w\log(2/t))\) with \(C'\) independent of small
+\(w\). Choose \(C'w<d/4\). Then the weighted sums are below
+\(t^{r-d/2}\) for small enough \(t\). This is the choice of \(w\)
+in Section~\ref{anderson:design}.
+
+\subsection{Entries and fourth sums}
+
+The estimates \eqref{anderson:matrix-rows} and
+\eqref{anderson:matrix-jumps} also give the entry and lag tests.
+Indeed on the tested region \(\omega_{ij}\le Ct^{-7\beta}\).
+Using \(r-d\ge\delta/2+\eta/8\) and
+\(((F^+)^2)_{ij}\le CH\), the accumulated absolute values of
+conditional means are at most \(Ct^{\delta/4-7\beta}\log(2/t)\),
+and cumulative conditional variances at most
+\(Ct^{\delta-14\beta}\log(2/t)\). These bounds include the freezing
+cost and the factor \(1/\sqrt t\) for physical \(W\). Centered
+jumps are bounded by \(Ct^\epsilon\). Apply
+Lemma~\ref{anderson:freedman} to the real and imaginary parts at a
+small fixed fraction of \(t^s\). Since \(\epsilon=100s\), the
+failure probability per entry is at most
+\(\exp(-t^{-\epsilon/2})\) for small \(t\), with the inner margins.
+
+For a surviving row the filled fourth-sum increment is
+\[
+ \begin{aligned}
+ Y_i^{(4)}
+    &=4\Re\sum_{j\ne i} F^\circ_{ij}\overline{h_{ij}}d_{ij}+Q_i,\\
+ |Q_i|&\le C\sum_{j\ne i}
+               (F^\circ_{ij}|d_{ij}|^2+|d_{ij}|^4).
+ \end{aligned}
+\]
+The remainder bound follows by expansion and \(2ab\le a^2+b^2\).
+By \eqref{anderson:matrix-cubic}, \eqref{anderson:matrix-rows} and
+\eqref{anderson:matrix-extra},
+\[
+ \Sigma|Q_i|\le C\bigl(t^kH+t^{1.3}+H^2/t\bigr)\le Ct^kH.
+\]
+The main term of the first sum is at most
+\(C\sum_j F^+_{ij}((F^+)^2)_{ij}\).
+The signed mean of the linear term before freezing costs at most
+\[
+       C\sqrt H\bigl(t^{1/2+\delta/4}\sqrt{M+t}+t^{.8}\bigr)
+               \le CH t^{\eta/16}
+\]
+by the second line of \eqref{anderson:matrix-rows}. Freezing adds
+at most \(CNt^{1-2a}H\). Cauchy--Schwarz gives the squared cost
+of the linear term at most
+\[
+          CH\,\Sigma\sum_j F^\circ_{ij}|d_{ij}|^2
+                         \le Ct^k H^2 .
+\]
+For the squared remainder use \(\max|Q_i|\le CH\) times
+\(\Sigma|Q_i|\). By \eqref{anderson:matrix-jumps} and the triangle
+inequality for the row four-norm the whole jump is at most
+\(CHt^\epsilon\). Thus the drift through the trial is bounded by
+\(CHt^k\log(2/t)\). At a small fixed fraction of \(H t^{k/4}\),
+the exponent in Lemma~\ref{anderson:freedman} is bounded below by
+\[
+       c\min\left\{\frac{t^{-k/2}}{\log(2/t)},\,
+                             t^{k/4-\epsilon}\right\}\ge t^{-k/3}
+\]
+for sufficiently small \(t\). This proves the required fourth-sum
+estimate through the stops.
+
+\subsection{Monitoring entries after installation}
+
+The divisor in \eqref{anderson:tests} involves sites that may already
+have lost their damping. Let \(\mathcal A\) consist of all sites
+active on entry within the tested region. This contains every possible
+edit. In this subsection continue to write \(G_{ij}\) for the
+entries of the full inverse on these coordinates, even after a site
+is installed and becomes passive. The rank identities show existence
+of the next inverse from the admissible prestate, without inverting
+any principal submatrix on the terminals.
+
+Choose \(A\ge1\) bounding \(\omega_{ij}|G_{ij}|\) initially on
+\(\mathcal A\). Add stops after a first violation of \(2A\) on
+unweighted entries there, or \(2A\) on weighted entries while at
+least one endpoint is active. Continue each weighted record through
+the step when its last active endpoint departs, then freeze it.
+Unweighted records continue to the end of the trial or a stop.
+
+For every \(i\in\mathcal A\) we have at such a prestate
+\begin{equation}\label{anderson:matrix-passive}
+ \begin{aligned}
+ t\sum_{x\ {\rm active}} |G_{ix}|^2
+     &\le C\Im G_{ii}\le C_A,\\
+ t\sum_{x\in\mathcal A\ {\rm active}}|G_{ix}|^4
+     &\le C_A(t^{1/2}+t^{\beta/3}).
+ \end{aligned}
+\end{equation}
+Use Ward on the full inverse, with zero damping on the terminals.
+For the second bound split at distance \(t^{-1/6}\), using volume
+on the near part and the squared spatial weight on the rest.
+For active \(i\) the second bound improves to \(Ct^\delta\) by
+the fourth sums, and
+\[
+       t\sum_{x\ {\rm active}} |G_{ix}|^2 |U_x|^2
+            \le C(S_i+t)\le Ct^{.004}.
+\]
+
+The principal physical increment on a pair is
+\(-A_x\gamma G_{ix}G_{xj}\), including on passive rows.
+By \eqref{anderson:matrix-mom} and \eqref{anderson:matrix-passive}
+the absolute value of its signed mean under \(\Sigma\) is
+\(O_A(t^{a_*}+\sqrt t)\), and its summed second moment is
+\(O_A(t^{\beta/3})\) by Cauchy--Schwarz. For a weighted record
+choose an active endpoint \(j\) at the prestate. Before applying the
+weight, the signed mean is bounded in modulus by
+\[
+ C\left(t\sum_{x\ {\rm active}}|G_{ix}|^2\right)^{1/2}
+  \left(t\sum_{x\ {\rm active}}|G_{jx}|^2(|U_x|^2+t)\right)^{1/2}
+            \le C_A t^{.002}.
+\]
+The second moment is bounded by \(C_A t^{\delta/2}\) using the
+improved fourth bound at \(j\). This permits the additional factors
+\(Ct^{-7\beta}\) and \(Ct^{-14\beta}\), respectively.
+For the installation correction in physical inverse units multiply
+\(\varepsilon_{zz'}\) in \eqref{anderson:matrix-errors} by
+\(\sqrt t\,\sqrt{A_z}\sqrt{A_{z'}}\).
+For fixed displacements, \(\sum_x|G_{iz}G_{z'j}|\le C_A/t\)
+by \eqref{anderson:matrix-passive}, and the same holds for the
+sum of squares by the entry stops. Thus both error costs are
+\(O_A(t^{.4})\) even with the spatial weights and the factors
+for summing over displacements.
+
+For this calculation only, omit from the martingale records late
+reversals within distance \(t^{-\chi}\) of either endpoint. The
+number of such updates at a given pair through the count stop is
+at most \(2B+1\), by counting their roots and allowing the crossing
+update. The Neumann expansion gives
+\[
+ \sum_{z,z'\in Z}\omega_{zz'} |(B_Z)_{zz'}|
+ \le\frac{\sum_z|(D_Z)_{zz}|}{1-2A\sum_z|(D_Z)_{zz}|}
+ \le C_B(\lambda+N\sqrt t).
+\]
+Indeed the endpoint weight is at most the product of the weights
+along any chain of indices. Each physical Green factor in the chain,
+including the exterior factors, has weighted size at most \(2A\)
+because it meets a pre-update active site. The same weight inequality
+therefore bounds an omitted jump, weighted or unweighted, by
+\(C_{A,B}(\lambda+N\sqrt t)\). Their combined contribution is less
+than \(A/8\) for small disorder. The change to the summed mean costs
+\(O_{A,B}(t^{1-2a-3\chi})\) by counting nearby possible roots.
+
+On a far reversal both endpoint distances to the edit set exceed
+\(t^{-\chi}/2\). Use
+\[
+              \omega_{ij}\le 3^\beta
+                \max(\omega_{iz},\omega_{zz'},\omega_{z'j}).
+\]
+After paying this weight at least one exterior factor still gains
+\(t^{\chi\beta}\). The retained jumps in either record are therefore
+\(O_{A,B}(t^{\chi\beta})\). On an early update the bound is \(O_A(t^a)\)
+and on a late single update \(O_A(\sqrt t)\), by the rank-one
+formula.
+
+Divide the summed means and second moments by the number of slots
+remaining at each step. The cumulative drift is \(o(1)\) and the
+cumulative conditional variance at most
+\(C_{A,B} t^{\beta/3}\log(2/t)\). Lemma~\ref{anderson:freedman}
+at a small fixed fraction of \(A\) for the real and imaginary
+parts gives failure probability at most
+\(\exp(-t^{-\chi\beta/2})\) per pair for small \(t\). Including
+the omitted jumps leaves strict slack before the passive stops.
+For the set \(S\) of sites edited in a prefix the inverse identity
+gives
+\[
+               (I+G^0_{SS}D_S)^{-1}=I-G^{\rm now}_{SS}D_S .
+\]
+Here \(|S|\le t^{-40}\) and \(\|D_S\|\le C\), so the entry bounds
+give operator norm at most \(1+2AC t^{-40}\le t^{-80}\), including
+the prospective crossing step.
+
+\subsection{Concentration on the fixed local spaces}
+
+Compress \(J\) to the initial ports in \(Q_0\). For \(L_1\) use
+the fixed minimizing extension \(\mathcal R\) of
+Section~\ref{anderson:forms} from \(Q_0\) to the global potential
+space. Its local squared norm charges the independent part on
+\(Q_0\) and the lattice gradient on \(Q_1=4Q_0\) with coefficient
+\((t_0t)^{-1}\). The extension cuts off the lattice part after
+subtracting its cube mean and has bounded norm independently of
+the state. Use its pullback on the entire record. In particular an
+edge leaving the support of the extension contributes its diagonal
+term at the inside endpoint. The zero extensions on the lost ports
+have already been made in \eqref{anderson:matrix-target}.
+
+All three estimates of \eqref{anderson:matrix-target} pass to these
+fixed spaces. For example under Hilbert space identification the
+squared sum for the real form at \(f\) costs at most
+\(\|\mathcal R\|^2\Sigma\|L_1\mathcal R f\|_{\mathcal E^*}^2\).
+The two squared bounds for \(J\) give the estimate for its Hermitian
+dilation. For \(J\), diagonal multipliers of bounded norm on both
+sides, fixed by the prestate and common to all possible next roots,
+preserve these estimates up to constant factors.
+
+In a slot with \(j\) choices left the conditional means have norm at
+most \(Ct^{a_*}/j\). After centering the jumps have norm at most
+\(Ct^s\), and the conditional second moment is bounded above by
+\((Ct^s/j)I\). Indeed centering a Hermitian matrix subtracts the
+square of its conditional mean from that moment. Set increments
+to zero after the joint stop. The total predictable drift is at most
+\(Ct^{a_*}\log(2/t)\). With \(x=t^{a_*/2}/8\),
+Lemma~\ref{anderson:freedman} bounds the exceptional probability
+for either centered record by
+\[
+ Ct^{-40}\exp\left(-\frac{c x^2}{t^s\log(2/t)+xt^s}\right),
+\]
+since the fixed spaces have dimensions at most \(Ct^{-40}\).
+The drift is smaller than \(x\) for sufficiently small disorder.
+
+Finally the number of tested rows, pairs and passive probes is
+polynomial in \(1/t\), independent of the torus volume. Summing
+the preceding bounds costs at most \(\exp(-t^{-k/10})\), by
+\eqref{anderson:params}. The passive estimates exclude a first
+passive stop on the complementary event. All other estimates include
+the step causing any first global stop, with the stated convention
+for count alarms. This proves Proposition~\ref{anderson:matrix-result}.

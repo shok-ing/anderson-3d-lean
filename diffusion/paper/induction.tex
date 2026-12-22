@@ -1,0 +1,412 @@
+\section{The induction for the modified rules}\label{qd:induction}
+
+This appendix proves Proposition~\ref{qd:construction}. It goes through the induction of
+\cite{qd:companion} in the order of that paper. Where an argument of \cite{qd:companion}
+is not affected by the change of rules, we quote it with its number. Where a changed rule enters, we give the
+argument. The letters $\beta,a,s,k,\eta$ have their meaning from
+\cite[(2)]{qd:companion}, and $z_j=\log(1/t_j)$. The \emph{sweep $j$} leads from the clock $t_{j-1}$ to the clock $t_j$.
+
+\subsection{The order of the constants}\label{qd:indconst}
+
+The constants are chosen in the following order. Each depends only on the earlier ones and on
+$J$.
+\begin{enumerate}
+\item The interval $I$, the exponents \cite[(2)]{qd:companion}, $K_0$, $\alpha_0$, $A_{\rm tail}$, $P$ and the integer $B$.
+\item The compact sets for $r_i$ and $a_i+1/r_i$ and the spatial constant, with fixed margins around the
+starting values in \cite[Proposition 4.1]{qd:companion}, and the
+requirement $q\ge\frac34$. Then the number $N_c$ of colors and the exponent $d<\min(10^{-27},\eta/(100N_c))$.
+\item The number $w_0$. The estimate of the weighted rows in \cite[Section 7]{qd:companion} gives, for $w=1-q$, a bound
+$C_wt^r\exp(C_{\rm row}w\log(2/t))$ in which $C_{\rm row}$ depends only on (i) and (ii). Choose $w_0<\frac14$ with
+$C_{\rm row}w_0<d/4$. Then every $w\in(0,w_0]$ is admissible.
+\item The step $q\in[1-w_0,1)$. Then the constants that depend on $w$: those of the forms in
+\cite[(5)]{qd:companion}, with fixed margins and chosen such that they also enclose the range of the numbers $M_i^{-1}$ in \cite[(19)]{qd:companion}, the bound $|a_i|\le C_w\lambda$, the constant $A_\circ$ of \cite[(48)]{qd:companion}, and the constant $C_0$ that fixes the number of iterations in the stored reset.
+\item The threshold $\sigma(q)\in(0,1)$.
+\item The disorder $\sigma<\sigma(q)$ and the horizon $m$, subject to the one condition
+\begin{equation}\label{qd:mcond}
+ 4q^m\le\tfrac9{16}\sigma^2 .
+\end{equation}
+\end{enumerate}
+The factor $\kappa$ does not occur in the list. In all estimates it enters through
+$\frac{15}{16}\le\kappa\le1$ only, so every choice can be made before $\kappa$ is known.
+
+Condition \eqref{qd:mcond} replaces the words ``$m$ sufficiently large'' in \cite{qd:companion}, which are used there for two purposes. One is
+$\lambda\le2\sigma$, that is $q^m\le\frac34$. The other is $j_*\ge1$ for
+$j_*=\max\{j:z_j\le z_m/2\}$, that is $t_m\le t_1^2$. This follows from
+$t_m\le\frac43\sigma^2q^m$ and $t_1^2\ge q^2\sigma^4\ge\frac9{16}\sigma^4$. The inequality $j_*<m$ holds since $z_m>0$. All
+comparisons of a radius with $L\ge t_m^{-20}$ hold for small $\sigma$, since the radii at a clock $t_j\ge t_m$
+are at most $t_j^{-12}$, and $t_j\le4\sigma^2$.
+If $q\le q'<1$ then \eqref{qd:mcond} holds as soon as $4q'^m\le\frac9{16}\sigma^2$. This condition is
+uniform in $q$.
+
+\subsection{The assertion}\label{qd:indass}
+
+We use the graph of \cite[Section 11]{qd:companion} with its layers, its vertices (tiles, sites and potential
+clearing trials), the input and output cells of a vertex, and the ancestral history of an input cell. An \emph{assignment} $\omega$ is a
+value of all independent coordinates of the graph. For fixed $m$ there are finitely many vertices, histories and cells. Let
+$\mathsf Z_m$ be the set of all endpoints of cells, over all vertices and all assignments. It is finite, and it depends on $q,\kappa,\sigma$ and $m$. We
+call $E\in I\setminus\mathsf Z_m$ \emph{admissible}. The spectra that \cite{qd:companion} excludes in addition play no role here, because the damped inverses
+exist at every real energy.
+
+The assertion $\mathsf A(n)$ says that the statements (A1) to (A4) below hold after the layer $n$, for every admissible $E$ and for the following assignments. If
+the layer $n$ belongs to a stage $j\le j_*$, these are all assignments. If it belongs to a stage $j>j_*$, these are the assignments
+for which, at every admissible energy, no site is pending after the stage $j_*$ and no trial after this stage and up to the layer $n$ fails.
+\begin{enumerate}
+\item[(A1)] \emph{Exposure.} The statements (i) to (iv) of \cite[Section 11, ``Conditional laws and the two uses of comparison'']{qd:companion}
+hold. They say which reports have been read at nonpending, provisional and pending sites, and that no part of a path that a later centered
+request needs has been read.
+\item[(A2)] \emph{Stored data.} At each site the stored data are determined by the cell of $E$ and its history. Reports, scales, status and
+terminal values are those of the exact state. The stored parameters satisfy
+$\|\widehat r-r\|_\infty\le t^{5000}$ at stage boundaries and after resets, and $\|\widehat r-r\|_\infty=O(t^{5000})$ inside a sweep.
+\item[(A3)] \emph{Coordinates.} The numbers $r_i$, and $a_i+1/r_i$ at coupled sites, are in the compact sets described below,
+$|a_i|\le C_w\lambda$ and $|A_i-1|\le C\lambda$. The terminal metric satisfies \cite[(8)]{qd:companion}.
+\item[(A4)] \emph{Bounds for the exact state.} At a stage boundary and after the first reset these are the bounds \cite[(5)]{qd:companion}, after the
+first reset with the slack stated at the end of \cite[Section 8]{qd:companion}. After $l$ colors of a sweep at clock $t$ they are
+\begin{gather*}
+ |U_i|\le Ct^s,\qquad H_i\le.75H+CHt^{k/4},\qquad S_i\le t^{\delta/2+\eta/4-ld},\\
+ (1+\operatorname{dist}(i,j))^\beta|W_{ij}|\le C_{\rm in}+Ct^s\quad(i\ne j),\qquad\|(I+K)/2\|\le.95 ,
+\end{gather*}
+together with \cite[(18), (20)]{qd:companion}. After the clearing they are the bounds
+\cite[(72), (73)]{qd:companion} and the comparison of the forms in \cite[Section 10]{qd:companion}.
+\end{enumerate}
+
+Some of the constants depend on the stage. There are two kinds of bounds. In each stage the following are restored with the same constants: the equation $U=0$, the stored error, the bounds $.9$ for $\|(I+K)/2\|$ and $.75H$ for $H_i$, and
+the coefficient $1+t^k$ in \cite[(5)]{qd:companion}. The other bounds lose a little in each stage. Fix a number $\vartheta>0$ that is smaller than half of each exponent occurring in these losses. At the boundary $j$ the two constants of the broad form comparison, the
+constant $C'$ of \cite[(5)]{qd:companion} and the spatial constant are the starting ones, enlarged by the factor $\prod_{i\le j}(1+t_i^\vartheta)$. The displacements of $r_i$ and of $a_i+1/r_i$ from the starting sets are at most
+$C_w\lambda+\sum_{i\le j}t_i^\vartheta$. The reason is as follows. At a coupled site $a_i+1/r_i$ is changed by resets only. Since $|a_i|\le\lambda$ there, $r_i$ differs by $O(\lambda)$ from the value it would have with
+$a_i=0$, however many updates there were. The conversion, which occurs at most once at each site, moves $r_i$ by $O(\lambda)$ again, and after it only resets change $r_i$. The first term covers these two
+contributions, and the sum covers the resets. The real increments of an auxiliary site change $a_i$ and not $r_i$. Their sum over all stages is $O_w(\lambda)$, which gives $|a_i|\le C_w\lambda$. Inside a stage the
+constants are at most those of its end, except for the forms on the ports in \cite[(18)]{qd:companion}, whose constants depend on $w$ but not on the stage. Since
+\[
+ \sum_it_i^\vartheta\le\frac{t_0^\vartheta}{1-q^\vartheta},
+\]
+all these constants stay within the margins chosen in Subsection~\ref{qd:indconst}(ii) and (iv) if $\sigma(q)$ is small. When we call constants fixed, we mean the constants with these margins.
+
+The assertion is made for the layers that do not lie inside a reset. All layers of one reset are treated as one step, and $n+1$ then stands for its last layer. In the step to $\mathsf A(n+1)$ we assume $\mathsf A(n')$ for all earlier layers $n'\le n$, together with the
+outer bounds for the tiles treated so far in the current sweep, at the same energy. These bounds are given by Lemma~\ref{qd:indtile}(i) below. They are needed because \cite[Section 8, ``Summing over a sweep'']{qd:companion} adds the changes
+from the start of the sweep.
+
+The passage to $\mathsf A(n+1)$ is a deterministic statement for each $\omega$ and $E$. For $j\le j_*$ it does not matter
+whether a trial is accepted, because a rejected trial is undone. The probability of a failure is estimated separately. For each type of trial we show three things.
+\begin{enumerate}
+\item[(a)] An accepted stored trial implies the outer bounds of the exact state at every admissible energy of the cell.
+\item[(b)] A numerical rejection implies that an exact trial violates an inner bound, or that one of the exceptional events of
+\cite[Section 9]{qd:companion} occurs.
+\item[(c)] The event in (b) has small conditional probability on the cylinder of each history.
+\end{enumerate}
+The factor $\kappa$ does not occur in (c). In (a) and (b) the margins must be
+large enough. Table~\ref{qd:margins} lists these inequalities. They are discussed below.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.22\textwidth}p{.36\textwidth}p{.34\textwidth}@{}}
+\toprule
+Rule & What is needed & What holds\\
+\midrule
+(R3), all but $S_i$ & accepted: at most twice the bound; inner bounds imply the test &
+ $\frac{16}{15}+o(1)<2$; inner bounds have a factor $\frac14$ or a power of $t$\\
+(R3), test of $S_i$ & accepted: $S_i\le.6\,t^{r-d}$ & $\frac{16}{15}\cdot\frac12+o(1)<.6$\\
+(R4), cuts & oscillation in norm at most $t^{6000}$, polynomially many cells & at most $\frac{\sqrt2}4\kappa\,t^{6000}$, and at most $2|S|+1$ cells\\
+(R4), number of cells & $\varepsilon/2\le\kappa\varepsilon$ & $\kappa\ge\frac12$\\
+(R4), reset & stored and exact map differ by at most $t^{9000}$ & oscillation at most $\sqrt2\,\kappa\,t^{10000}$\\
+(R5), mesh & stored error at most $t_0^{5000}$ & $O(t_0^{-2})\,\kappa\,t_0^{5004}$\\
+(R6), initial cells & $\rho\|G^0\|\le t^{5900}$ & holds by definition\\
+(R6), number of cells & the old cells have the property & $t^{6000}d_0\le\kappa$ and $2n_0t^{6000}\le\kappa t^{5900}$\\
+(R7), exits & $\alpha\|G^\sharp\|$ bounded & $\alpha\|G^\sharp\|\le\kappa$\\
+(R7), length of a child & at most $\rho\tau_{i+1}$ & at most $\kappa\rho\tau_{i+1}$\\
+(R7), number of children & $O(n_0^2)$ & $n_0(8n_0/\kappa^2+2)\le14n_0^2$\\
+(R7), last level & no children & $\rho\exp(-t^{-1.06})<\kappa$ for small $t$\\
+(R8), passive bounds & $A_\circ(1+o(1))\le2\kappa A_\circ$ & $2\kappa\ge\frac{15}8$\\
+(R8), block tests & estimates at most $\kappa$ times the bound & at most $\frac1{16}+o(1)$ times the bound\\
+(R8), budget & $o(t^{-1+.26\delta})\le\kappa t^{-1+.26\delta}$ & holds for small $t$\\
+(R8), converse & accepted: the bounds of \cite{qd:companion} & $\kappa\le1$\\
+(R9), after a move & scores at most $\frac94\ell$ & at most $2\ell/(\kappa\varrho)\le\frac{128}{57}\ell$\\
+(R9), at $(0,\tau)$ and at the end of a level & scores at most $\frac94\ell$ & at most $2\ell/\kappa\le\frac{32}{15}\ell$\\
+(R9), scores & at most $4\kappa\ell$ between two moves & $(\frac94+\frac23)\ell+o(\ell)<2.92\,\ell<\frac{15}4\ell$\\
+(R9), drift & heated score at least $2\ell$ & at least $2\ell/\kappa$\\
+\bottomrule
+\end{tabular}
+\caption{The inequalities in which the factor $\kappa$ occurs.}\label{qd:margins}
+\end{table}
+
+\subsection{Representative energies}\label{qd:indrep}
+
+Decisions are made at midpoints, by (R2). A midpoint $e$ may be an endpoint of a cell of some other vertex, and then there may be no exact
+state at $e$ to which $\mathsf A(n)$ applies. None is needed, as the following observation shows.
+
+\begin{lemma}\label{qd:midpoint}
+Assume $\mathsf A(n)$. Let $v$ be a vertex of the layer $n+1$, let $c$ be a possible input cell of $v$ with history $h$, let $c'\subset c$ be one of the
+subintervals of $v$, and $e$ its midpoint. If $v$ is a clearing vertex, whose intervals depend on the replies, take $c'=c$. Let $\omega_0$ be an assignment on which $(c,h)$ occurs and
+to which $\mathsf A(n)$ applies. Choose an admissible $E'$ in the interior of $c'$, and let $\Sigma$ be the exact state of $\omega_0$ at the energy $E'$ after the layer $n$.
+\begin{enumerate}
+\item The stored input of $v$ is the same for all assignments in the cylinder of $h$ and all admissible energies of $c$. It consists of the stored data of $\Sigma$.
+\item The cut matrices that $v$ inverts satisfy the hypotheses of \cite[Lemma 3.2]{qd:companion}, or those of \cite[(52)]{qd:companion} in a clearing trial, at every real energy. In particular
+they are invertible at $e$.
+\item Let $v$ be a tile. The entering active inverses of the cut, computed from the stored data at two energies of $c'$, differ by at most $t^{6000}$ in norm. The one computed from the stored data at $E'$ and that of $\Sigma$
+differ by at most $t^{4900}$ on the region used in \cite[Section 8]{qd:companion}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+An admissible energy of $c$ is not an endpoint of any cell. By the proof of
+\cite[Lemma 11.2]{qd:companion} all assignments in the cylinder of $h$ reproduce the history $h$ at this energy. The stored data are functions of the history, by the construction of the graph, and for $\omega_0$ they are those of $\Sigma$ by (A2). This gives (i). The hypotheses in (ii) are lower
+bounds for the damping, conditions on the position of the terminals, and bounds for the diagonal and for the size of the cut. They concern the stored data and not the energy. They hold for
+the stored data because they hold for $\Sigma$ with some room, by (A2) and (A3). In (iii) the first bound is the defining property of the
+greedy cells of (R4), see Subsection~\ref{qd:indsweep}, and the second is
+\cite[(9)]{qd:companion}, as in \cite[Section 8]{qd:companion}.
+\end{proof}
+
+The comparison is always made between the stored trial, run at $e$, and an exact trial that starts from $\Sigma$ at the energy $E'$. The
+choice of $E'$, $\omega_0$ and $\Sigma$ depends on $(c,h)$ and $c'$ only. It is used in the proof and never by the algorithm. In
+\cite{qd:companion} the exact trial is run at the representative itself. The comparison of \cite[Section 8]{qd:companion} is stated there for a representative and an arbitrary energy
+of the same subinterval, so it covers the present situation. For a stage after $j_*$ the assignment $\omega_0$ has to be one without
+an earlier failure. This is the choice made in \cite[proof of Proposition 11.1]{qd:companion}.
+
+\emph{Conditional laws.} By \cite[Lemma 11.2]{qd:companion}, on the cylinder of $h$ all coordinates not read in $h$ have their original
+product law. The rules (R1) to (R9) choose sites, intervals and parameters from the stored input, the core values and the replies already
+received on the same branch. In particular the hot site in (R9) and the children in (R7) are determined before the next reply. So the argument of
+\cite[Section 11]{qd:companion} applies without change. An ordinary slot is uniform among the remaining ones, its reply is a centered one-step increment, and
+a clearing pivot has the law \cite[(49)]{qd:companion}. The rules on which reports are read, and on who becomes pending or
+provisional, are those of \cite{qd:companion}. So (A1) passes from the layer $n$ to the layer $n+1$.
+
+\emph{Defaults.} The graph is also evaluated on inputs that do not come from a legal state. On such an input a vertex gives the default output of \cite{qd:companion} if a cut
+matrix is singular, if no $n$ as in Lemma~\ref{qd:greedy} exists, or if a number of cells, children or levels exceeds the bound proved for legal inputs. By
+Lemma~\ref{qd:midpoint} and the estimates below this does not happen for the pairs $(c,h)$ to which the lemma applies.
+
+\subsection{The start}
+
+After the initialization $\mathsf A$ follows from \cite[Proposition 4.1]{qd:companion}, whose proof gives the bounds \cite[(5)]{qd:companion} with slack at every energy of $I$. Only the stored value is
+different. The solution of \cite[(10)]{qd:companion} has Lipschitz constant $O(t_0^{-2})$ in $E$. A part has length at most $\kappa t_0^{5004}$,
+so the value at its midpoint has an error $O(t_0^{5002})\le t_0^{5000}$ on the part. The number of parts is one or less than
+$2|I|/(\kappa t_0^{5004})$, since $n$ in (R5) is minimal. All reports are zero and no site is pending. The bounds in
+\cite{qd:companion} are proved for each fixed translation of the grid, so they hold for the translation zero of (R0).
+
+\subsection{A color of the sweep}\label{qd:indsweep}
+
+Suppose that $l$ colors of the sweep at clock $t$ are done, and let the layer $n+1$ consist of the tiles of the next color. Let $r=\delta/2+\eta/4-ld$, and assume $\mathsf A(n)$. As in \cite{qd:companion}
+the tiles of a color can be treated one after the other in any order, and any one of them can be taken first.
+
+\emph{Cells.} The entries of the cut inverse are rational functions of $E$ of degree at most $n_0\le t^{-40}$, bounded by
+$C/t$. Let $\varepsilon=t^{6000}/(4n_0)$, and let $S$ be the set of points at which a nonconstant real or imaginary part of an entry equals a multiple of
+$\varepsilon/2$. A constant part does not vary and needs no points. As in \cite[Section 8]{qd:companion} there are at most $t^{-C}$ such points. Between two consecutive ones each part varies by at most
+$\varepsilon/2\le\kappa\varepsilon$. By Lemma~\ref{qd:greedy} there are at most $2|S|+1$ greedy cells. On each of them the matrix varies in norm by at most
+$n_0\sqrt2\,\kappa\varepsilon<t^{6000}$.
+
+\begin{lemma}\label{qd:indtile}
+Let $v$ be a tile of this color and let $(c,h)$, $c'$, $e$, $E'$, $\Sigma$ be as in Lemma~\ref{qd:midpoint}.
+\begin{enumerate}
+\item Let the stored tests at $e$ accept a prefix of a trial. Consider an assignment in the cylinder of $h$ to which $\mathsf A(n)$ applies, and an admissible energy of $c'$. The exact trial that starts from the state of this assignment at this energy, with the same discrete choices, also after other tiles of the color have been treated, satisfies on this prefix twice the bounds of \cite[(7)]{qd:companion}, and $S_i\le.6\,t^{r-d}$ on tested rows.
+\item If the exact trial from $\Sigma$ satisfies the inner bounds on a prefix, then the stored tests at $e$ accept it.
+\item Conditionally on $h$, the probability that the first trial is rejected numerically before a count alarm is at most $\exp(-t^{-k/10})$.
+\item After a rejection the finite search finds an admissible auxiliary order and signs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider two trials with the same discrete choices at two energies of $c'$, one of them stored and one exact, the latter from a state as in (i). Lemma~\ref{qd:midpoint} applies to this state. Earlier tiles of the same color are edited outside the cut of $v$, so they do not change the cut matrix. Parts (i) and (ii) are proved together by induction over the slots. The outer bounds in the slots before a given one imply the global prestate bounds at this slot, by
+\cite[Section 8, ``Summing over a sweep'']{qd:companion}. By \cite[Section 8, ``Comparison for a prescribed discrete history'']{qd:companion} the tested quantities of the two trials
+differ by at most $t^{1000}$, as long as the prestates satisfy the required bounds and one of the two inverse factors of \cite[(45)]{qd:companion} is at most $\frac{16}{15}t^{-100}$. The other factor is then at most $2t^{-100}$, and the exponents
+used there leave room for constant factors.
+
+(i) An accepted quantity is at most $\frac1\kappa\le\frac{16}{15}$ times its bound. Adding $t^{1000}$ gives less than twice the bound. For $S_i$ we get
+$\frac{16}{15}\cdot\frac12t^{r-d}+t^{1000}<.6\,t^{r-d}$. The factor of the exact trial is at most $(1+o(1))\frac{16}{15}t^{-100}<2t^{-100}$.
+
+(ii) The inner bounds are one quarter of those in \cite[(7)]{qd:companion}, respectively $t^{r-d/2}$ for $S_i$ and
+$t^{-80}$ for the inverse factor. After adding $t^{1000}$ they are smaller than the bounds of \cite[(7)]{qd:companion}, and the tested bounds are larger than those, since $\kappa\le1$.
+
+(iii) Let the first stored rejection occur in the slot $l'$, before a count alarm. By (i) the exact trial from $\Sigma$ satisfies the outer bounds in the slots before $l'$, and by
+\cite[Section 8, ``Summing over a sweep'']{qd:companion} no global prestate bound is violated before $l'$. By (ii) this trial violates an inner bound in the slot $l'$ at the latest. In the notation of
+\cite[Section 7]{qd:companion}
+\[
+ \tau_{\rm num}\le l'\le\tau_{\rm glob},\qquad\tau_{\rm num}<\tau_{\rm count}.
+\]
+The state $\Sigma$ satisfies the hypotheses of \cite[Proposition 7.1]{qd:companion}, by (A3) and (A4). On the cylinder of $h$ the replies have the required law, and the stored trial is
+a function of the stored input and the replies. So the bound of that proposition applies. It concerns exact trials and inner bounds and does not contain $\kappa$.
+
+(iv) Undo the first trial and make the conversions that the failure requires. The resulting state at $E'$ again satisfies the hypotheses. A hypothetical trial with an independent order and independent auxiliary signs has no
+count alarm and violates an inner bound with probability less than one. So some choice satisfies all inner bounds, and by (ii) it is accepted at $e$. The search takes the first accepted
+choice in the order of (R1), and (i) applies to it.
+\end{proof}
+
+\emph{Continuation.} After the layer each tile has committed a trial that was accepted at the midpoint of its subinterval. By part (i) of the lemma the
+hypotheses of \cite[Section 8, ``Summing over a sweep'']{qd:companion} hold at each admissible energy with the constants stated there. The conclusion there, consisting of
+\cite[(46), (47)]{qd:companion} and of the form and matrix bounds \cite[(18), (21)]{qd:companion}, gives (A4) after this color. The stored updates use the same formulas as the exact ones. So the error remains
+$O(t^{5000})$, and (A3) holds as in \cite{qd:companion}. This proves $\mathsf A(n+1)$.
+
+\subsection{The first reset}
+
+At the end of the sweep the exact state satisfies the hypotheses of \cite[Lemma 6.1]{qd:companion} at the clock $qt$, by \cite[Section 8, ``Preliminary reset'']{qd:companion}. The exact reset does not involve the rules. In the
+stored reset each iteration is a layer. The iterates stay in the small ball around the solution that is used in the proof of \cite[Lemma 6.1]{qd:companion}. This gives the hypotheses for the cut inverses in all these layers. On the greedy cells of
+(R4) the relevant entries of the cut inverse vary by at most $\sqrt2\,\kappa\,t^{10000}$, and the value at the midpoint is stored. With \cite[(9)]{qd:companion} this gives the bound $t^{9000}$ for the
+difference between the stored and the exact map on the same iterate, and the rest of the proof of
+\cite[Lemma 6.1]{qd:companion} uses only this number. The number of greedy cells is polynomial by the count above, now with the mesh $\frac12t^{10000}$ for $S$. The constant $C_0$, which fixes the number of iterations, depends on the bound $\rho<1$ for
+$\|(I+K)/2\|$ and on the coordinate bounds, and any larger value is allowed. So $\mathsf A$ holds after the first reset.
+
+\subsection{The clearing trial}\label{qd:indheat}
+
+In this subsection $e$ is again the exponent of \cite[(2)]{qd:companion}, as in $\ell=t^{1+e}$, and not a midpoint. Let $j\le j_*$, let $t=t_j$, and let $c$ be the input cell of an acting vertex with its history. The cut has $n_0\le t^{-30}$
+sites. The hypotheses of \cite[Proposition 9.1]{qd:companion} hold by \cite[Section 10, ``Checking the local hypotheses'']{qd:companion}. The entry bounds
+\cite[(48)]{qd:companion} are proved at admissible energies. They extend to the closure of $c$ by continuity, so they hold at all midpoints. The trial uses stored data only, and no exact state is
+compared with it before the commit.
+
+\begin{lemma}\label{qd:indclear}
+The assertions of \cite[Proposition 9.1]{qd:companion} hold for the trial with the rules \textup{(R6)} to \textup{(R9)}, with constants that do not
+depend on $\kappa$.
+\end{lemma}
+
+\begin{proof}
+We go through \cite[Section 9]{qd:companion}. The resolvent bounds \cite[(52), (53)]{qd:companion}, the scores
+\cite[(54)]{qd:companion} and the decay \cite[(55)]{qd:companion} do not depend on the rules. Beyond distance $t^{-4}/2$ from the core the scores are negligible. So each hot site is within
+$t^{-4}/2$ of the core, whether or not its score is maximal, and the location of all contacts is as in \cite{qd:companion}.
+
+\emph{Initial cells.} Let $K'$ be a greedy cell of (R6) and $\rho=|K'|$. Then $\rho\|G^0\|\le\kappa t^{5900}$ on $K'$. For two energies in $K'$ the resolvent identity with
+outer restrictions of norm at most $C(\|G^0\|/t)^{1/2}$ gives
+$\operatorname{osc}G^0_{A_0A_0}\le Ct^{-1}\rho\sup\|G^0\|\le t^{5800}$. These are the two facts from which \cite[(58)]{qd:companion} is
+derived. The property of (R6) holds for all short intervals because $\|G^0\|\le\exp(t^{-1.06})$. For the number of cells let $S$ be the set of endpoints of the initial intervals of
+\cite{qd:companion}. On such an interval the distance to the spectrum is at least $d_0$, with $d_0\le1$, and the length is at most $t^{6000}d_0$. By \cite[(52)]{qd:companion} the product in (R6) is at most $2n_0t^{6000}\le\kappa t^{5900}$ there. Lemma~\ref{qd:greedy} gives at most $2|S|+1$ cells, a polynomial
+number.
+
+\emph{Motion of a fixed history.} The derivation of \cite[(58), (59)]{qd:companion} uses the passive bound
+\cite[(56)]{qd:companion}, which holds on accepted prefixes since $\kappa\le1$. For \cite[(59)]{qd:companion} it also needs two conditions on the difference $w'$ of the energies,
+namely $|w'|\le\rho$ and $|w'|\le t^{-40}\rho\sqrt\tau$. An interval of level $i$ has length at most
+$\rho\tau_i$. This is clear for $i=0$ and holds for a child by (R7). At the end of the level $i$ and at the start of the level $i+1$ the parameter is
+$\tau=\tau_{i+1}$, and $\tau_i/\sqrt{\tau_{i+1}}\le t^{-32}$. So both conditions hold.
+
+\emph{Scores between heats.} We claim that all scores are at most
+\begin{equation}\label{qd:scorebase}
+ \tfrac94\ell+t^{2500}
+\end{equation}
+at the start of a level, after a change of the representative, and after each move of the parameters. At the start of the level zero we have $b=t^{-10}$, and the scores are at most $1/b=t^{10}$. Let $M(b,\tau)$ be the matrix in
+\cite[(54)]{qd:companion}. Then $M(\varrho b,\tau)\succeq\varrho M(b,\tau)$ and $M(0,\varrho\tau)\succeq\varrho M(0,\tau)$. Since $m_i=X_{i:}M^{-1}X_{i:}^*$, a step of ratio
+$\varrho$, or a shorter one, multiplies a score by at most $1/\varrho$. A move is made only if no site is hot, and it goes to the first point of the sequence with a hot site.
+At the point before the last step all scores are therefore less than $2\ell/\kappa$, and after the move they are at most
+$2\ell/(\kappa\varrho)\le\frac{128}{57}\ell<\frac94\ell$. If no point $(\varrho^ib,\tau)$, $i\ge1$, has a hot site, then
+all scores at $(0,\tau)$ are at most $2\ell/\kappa\le\frac{32}{15}\ell$, by continuity at $b=0$. The scores are continuous there because $\alpha P^*P$ is positive definite. A site that is hot at $(0,\tau)$ is heated before any further move. The bound $\frac{32}{15}\ell$ also holds at the end of
+a level, where no site is hot, and a change of the representative costs at most $t^{2500}$ by \cite[(59)]{qd:companion}. This proves the claim.
+
+\emph{Children, exits and completion.} On the whole interval of a finished level the scores are at most $\frac94\ell+t^{2500}$. In the
+completion argument of \cite{qd:companion} the condition \cite[(60)]{qd:companion} serves to bound the matrix that is called
+$Y_0T_0Y_0^{\mathsf T}$ there, and for this it suffices that $\alpha\|G\|$ and $\alpha\|G^\sharp\|$ are bounded. On an exit we have $\alpha\|G\|\le t^{5500}$ by
+\cite[(58)]{qd:companion} and $\alpha\|G^\sharp\|\le\kappa$ by (R7). Together with $m_i\lesssim\ell$ this gives
+\cite[(51)]{qd:companion}.
+
+A child contains, by \cite[(52)]{qd:companion}, an energy whose distance to an eigenvalue of the completed matrix is at most
+$2n_0\alpha/\kappa$. There are at most $n_0$ eigenvalues. If the interval was divided, its parts are longer than
+$\kappa\alpha/2$, so at most $8n_0/\kappa^2+2$ of them meet the interval of radius $2n_0\alpha/\kappa$ around the real
+part of a given eigenvalue. Hence there are at most $14n_0^2$ children, and at most one more exit than children. The parts themselves are not counted. They need not be polynomially many, and this is why consecutive parts that are not children are merged.
+If $\tau_{i+1}\le\exp(-2t^{-1.06})$, then $\alpha\|G^\sharp\|\le\rho\exp(-t^{-1.06})<\kappa$ and there are no children. So there are
+$O(1+\log(1/t))$ levels, and the number of output intervals is at most $\exp(C(1+\log(1/t))^2)$.
+
+\emph{One filtration.} As in \cite{qd:companion} we prescribe the index of an initial cell and a list of indices of children, numbered in the order of the energy, and
+follow only this list. The number of lists has the bound just given. All choices are determined by the stored data, the core values and earlier replies,
+so \cite[(49)]{qd:companion} applies at each pivot. The estimates \cite[(61), (62)]{qd:companion} for one heat, the reversal counts,
+the concentration inequality \cite[(63)]{qd:companion} and \cite[(64)]{qd:companion} hold for each rule that chooses the pivot in this way.
+
+\emph{The physical tests.} We compare the estimates of \cite[Section 9]{qd:companion}, which hold off an event of probability at most
+$\exp(-t^{-10^{-11}})$ for one list, with the tests of (R8).
+\begin{itemize}
+\item \emph{Passive bounds.} The initial
+values are at most $A_\circ$, respectively $A_\circ H^{1/4}$, and the changes are smaller by a factor that tends to zero with the disorder. The result stays below $\frac{15}8A_\circ\le2\kappa A_\circ$, respectively $\frac{15}8A_\circ H^{1/4}$.
+\item \emph{Rows and pairs at block boundaries.} The centered sums are at most $\frac1{100}t^{s/2}$, and all other contributions are
+$o(t^{s/2})$. The test allows $\kappa t^{s/2}$.
+\item \emph{Hilbert--Schmidt norm.} The centered sums are at most $\frac1{10}t^{(-1-.5\delta)/2}$, and the
+other contributions are smaller by a power of $t$. The test allows $\kappa t^{-1-.5\delta}$ for the square.
+\item \emph{Diagonal.} By \cite[(65)]{qd:companion} the change of the diagonal is $a''+b''$ with
+$\|a''\|_2^2\le\frac1{16}t^{-1+.58\delta}$ and $\|b''\|_\infty\le Ct^{.32\delta}$. The change to block freezing adds to $a''$ a vector whose two-norm is smaller by a power of $t$. For small $t$ we have $Ct^{.32\delta}\le t^{.31\delta}$. So the distance of the $i$th entry to the disk of radius
+$t^{.31\delta}$ is at most $|a''_i|$, and the sum of squares of the residuals is at most $(\frac1{16}+o(1))t^{-1+.58\delta}<\kappa t^{-1+.58\delta}$.
+\item \emph{Budget.} The sum in \cite[(57)]{qd:companion}, including a proposed next primary, is $o(t^{-1+.26\delta})$.
+\end{itemize}
+Conversely an accepted prefix satisfies the tests of \cite{qd:companion}, since $\kappa\le1$, and hence \cite[(50), (56), (57)]{qd:companion}.
+
+\emph{The maximum score.} By \cite[Section 9, ``The maximum score'']{qd:companion} the sum of the changes of one score at the heats between two prefixes is at most $\frac23\ell$
+off the exceptional event. That argument uses the tests at the prestate, in particular $m_i\le8\ell$, and not the rule for the pivot. Between two successive events of the kind listed at
+\eqref{qd:scorebase} each score is therefore at most
+\[
+ \tfrac94\ell+t^{2500}+\tfrac23\ell<2.92\,\ell<\tfrac{15}4\ell\le4\kappa\ell ,
+\]
+also inside a block. So the score tests are not the first to fail.
+
+\emph{The number of heats.} Let $\Phi=\sum m_i^2-10\ell\sum m_i$ as in \cite{qd:companion}. A move of the parameters does not decrease any score, and all
+scores are in $[0,\frac94\ell]$ before and after it. The function $x^2-10\ell x$ decreases on this interval, so a move does not increase $\Phi$. Changes of the representative cost
+less than $t^{2000}$ in total. The derivation of the drift bound \cite[(71)]{qd:companion} uses the following about the scores before a heat at $x$. All of them are at most $8\ell$. Their sum is at most $r_*$, whence
+$\sum_im_i^4\le512\,r_*\ell^3$. At a primary the heated score contributes $-m_x^2\le-4\ell^2$, since $m_x\ge2\ell/\kappa\ge2\ell$. That $m_x$ is maximal is not used. So the drift bound holds, and with
+$-10\ell r_*\le\Phi\le0$ the bound for the probability of $N$ heats follows as in \cite{qd:companion}.
+
+\emph{Termination.} In each level at most two moves are not followed by a heat, namely the last move of $b$ and the last move of $\tau$. The number of heats is less than
+$N$, so each branch is finite.
+
+Together, a numerical failure on a prescribed list before a spatial one implies one of the exceptional events of \cite[Section 9]{qd:companion}. The union over the lists gives
+the bound $\exp(-t^{-10^{-12}})$. The remaining assertions of \cite[Proposition 9.1]{qd:companion} are the bounds of the accepted tests, transferred to the whole interval by
+\cite[(58)]{qd:companion}, and the completion estimate.
+\end{proof}
+
+\subsection{Commit and second reset}
+
+The estimates of \cite[Section 10]{qd:companion} have as hypotheses the state after the first reset, the bounds \cite[(50), (51)]{qd:companion} on each successful output cell, and the
+separation of the components. They hold for every subset of successful groups. So \cite[(72), (73)]{qd:companion} and the comparison of the forms hold, with constants that do not
+depend on $\kappa$. An unsuccessful group keeps the data from before the trial, and its contacts become pending. The second reset is treated as the first, with the exponents of \cite[Section 10]{qd:companion}. By \cite[Section 10, ``Second reset and uniform constants'']{qd:companion} the constants
+that are not restored lose in one stage, with sweep, commit and both resets, at most a factor $1+O_w(t^{2\vartheta})$, which is less than the factor $1+t_j^\vartheta$ allowed in Subsection~\ref{qd:indass}. The displacements of the coordinates are bounded in the same place. This gives $\mathsf A$ at the stage boundary $j$. For $j>j_*$ there is no clearing, and the first reset
+ends the stage.
+
+So $\mathsf A(n)$ holds for all layers $n$ for which it is asserted. Up to the stage $j_*$ it concerns all assignments, and later those without a failure.
+
+\subsection{Probabilities}\label{qd:indprob}
+
+\emph{Up to the cutoff.} A tile has at most $t^{-C}$ output cells per input cell, and a clearing trial at most $\exp(C(1+z_j)^2)$. These are the bounds of
+\cite{qd:companion} with other constants, so \cite[(77)]{qd:companion} holds. For $j\le j_*$, Lemma~\ref{qd:indtile}(iii) and Lemma~\ref{qd:indclear} bound the conditional
+probability of a numerical failure for each input cell and history. In the case of a tile one adds the bounds for the at most $t^{-C}$ subintervals $c'$ of the input cell. By \cite[Lemma 11.2]{qd:companion} this gives \cite[(78)]{qd:companion}, with
+$\gamma<\min(k/10,10^{-12})$. The bounds \cite[(79), (80)]{qd:companion} concern reversals of signs and counts, which are not changed. A failure
+event of a label depends on the seeds in the ball \cite[(76)]{qd:companion}, since the radii are not changed. The proof of \cite[Lemma 11.3]{qd:companion} uses only
+these events, their supports and the rules for pending and provisional sites, so it applies word for word. The same is true of \cite[(82), (83)]{qd:companion}.
+
+\emph{After the cutoff.} A sample is discarded as in \cite{qd:companion}. Consider a vertex $v$ in a later layer $n+1$, and restrict the list of its input cells and histories to those that occur on some assignment without a
+prior discard. For each member $(c,h)$ choose such an assignment $\omega_0$. Then $\mathsf A(n)$ applies to
+$\omega_0$, and Lemma~\ref{qd:midpoint} can be used. Lemma~\ref{qd:indtile}(iii) bounds the probability of a numerical failure on the \emph{whole} cylinder of $h$. The cylinder may contain assignments on which some remote trial has failed before. For these no exact state is needed, since the
+stored trial at $v$ depends only on $h$ and on new replies. The bound \cite[(75)]{qd:companion} for this subcollection covers a first numerical failure. A first count alarm is covered by \cite[(80)]{qd:companion}, without any conditioning, and a pending site after the stage $j_*$ by
+\cite[Lemma 11.3]{qd:companion}. The three bounds, summed over the at most $CL_m^3$ labels of each stage, give \cite[(84)]{qd:companion}.
+
+\begin{proof}[End of the proof of Proposition~\ref{qd:construction}]
+Off the discard event $\mathsf A(n)$ holds for all these layers and all admissible energies, and no site is pending at the end. So the active sites are coupled at their last report and the terminals have
+their true values. The path estimate \cite[(74)]{qd:companion} follows from \cite[(82), (83)]{qd:companion} and the terminal metric, as in \cite{qd:companion}. The bounds listed in the proposition are contained in $\mathsf A(n)$ and in the statements above. None of the constants depends on
+$\kappa$, $\sigma$ or $m$.
+\end{proof}
+
+\subsection{Counterparts in the formal proof}\label{qd:indlean}
+
+The formal proof has the same structure, but it has no single theorem with the content of Proposition~\ref{qd:construction}. The following list gives the main counterparts, with the module in parentheses.
+
+\begingroup
+\small
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{}p{.27\textwidth}>{\raggedright\arraybackslash}p{.69\textwidth}@{}}
+\toprule
+Step & Names in Lean\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Factor, constants & \texttt{Factor} (\texttt{RunRules}), \texttt{exists\_consts3} (\texttt{MasterRepair3Skeleton}), \texttt{exists\_horSeq\_sweep} (\texttt{VarStepSweep})\\
+Rule (R1) & \texttt{siteOrder}, \texttt{firstSite} (\texttt{SiteOrder})\\
+Lemma~\ref{qd:midpoint} & \texttt{midRep\_spec} (\texttt{MidRep}), \texttt{sweep\_cell}, \texttt{stdRun\_cell} (\texttt{GapASchedCell}), \texttt{exists\_sameCell\_off} (\texttt{DiffuDel})\\
+Constants of the stages & \texttt{frac}, \texttt{frac\_le\_theta}, \texttt{bufOf\_ord} (\texttt{Buf0Family}), \texttt{r\_pre\_of\_core} (\texttt{Buf0Core})\\
+Start, rule (R5) & \texttt{mkMultiscaleStartData} (\texttt{ReplayDAG}), \texttt{stage0MeshCuts\_card\_le} (\texttt{Stage0Discharge})\\
+Rule (R4) & \texttt{matCuts\_osc}, \texttt{matCuts\_card} (\texttt{GreedyCuts}), \texttt{boxCuts\_card\_le} (\texttt{GapASchedCuts})\\
+Lemma~\ref{qd:indtile}(i), (ii) & \texttt{accept\_free}, \texttt{reject\_free} (\texttt{GapTransDec}), \texttt{soundPrefixes\_stored} (\texttt{GapTransInd})\\
+Lemma~\ref{qd:indtile}(iii) & \texttt{trialFail\_cond\_prob\_of\_fld} (\texttt{GapALTrialK}), \texttt{trialFailM\_piece\_prob\_of\_good} (\texttt{GapAPassGMain})\\
+Lemma~\ref{qd:indtile}(iv) & \texttt{exists\_steps\_of\_blocks} (\texttt{GapARetryRecFinal})\\
+First reset & \texttt{firstResetZ\_ball\_spec} (\texttt{GapAReset2Exec}), \texttt{storedReset\_precision\_ge} (\texttt{VarStepPrec}), \texttt{legal\_reset\_buffered} (\texttt{GapALegalNext})\\
+Rules (R6), (R7) & \texttt{initTab\_spec}, \texttt{childTab\_spec} (\texttt{HeatCells})\\
+Fixed history, moves & \texttt{heat\_cutBox\_woodbury\_motion}, \texttt{heat\_checkpoint\_score\_shift} (\texttt{HeatProcessExec3}), \texttt{rowScore\_le\_div}, \texttt{ridgeOf\_cases} (\texttt{RidgeRatio})\\
+Rule (R8), tests & \texttt{ExtTest.bounds} (\texttt{GapBIn6}), \texttt{richRun\_P4\_of\_not\_fail} (\texttt{GapB7c}), \texttt{richRun\_defect\_budget\_of\_not\_fail} (\texttt{GapB9b}), \texttt{richRun\_no\_numFail\_of\_not\_fail} (\texttt{GapB9c})\\
+Drift, number of heats & \texttt{heat\_step\_score\_and\_potential\_drift}, \texttt{heat\_tree\_schedule\_and\_address\_count} (\texttt{AdaptiveHeatClearing}), \texttt{lyapunov\_conditional\_markov\_duration\_tail} (\texttt{HeatDynamics})\\
+Lemma~\ref{qd:indclear}, result & \texttt{concrete\_heat\_fail\_prob\_le} (\texttt{HeatProcessExec4}), \texttt{clearing\_trichotomy}, \texttt{completed\_cell\_success} (\texttt{GapBIn16})\\
+Commit, second reset & \texttt{commitRows\_of\_pre} (\texttt{GapCRowPoint}), \texttt{commit\_legal\_two\_level} (\texttt{GapCLegalNextCommit})\\
+The induction & \texttt{Pin}, \texttt{pin\_zero}, \texttt{pin\_sweep}, \texttt{pin\_noclear}, \texttt{pin\_commit} (\texttt{GapCGluePin})\\
+Number of cells & \texttt{stdRun\_cutBd} (\texttt{GapASchedCuts3}), \texttt{stageReplayDAG\_cubic\_log\_treeBound} (\texttt{ReplayDAG})\\
+Pending sites, cutoff, paths & \texttt{pendWitness\_prob\_and\_split\_uniform}, \texttt{globalDiscardEvent\_prob\_le}, \texttt{concrete\_simultaneous\_path\_hitting\_survival\_bound} (\texttt{MasterRepairPending})\\
+\end{longtable}
+\addtocounter{table}{-1}
+\endgroup
+
+The formal proof differs from this appendix in some constants and in presentation. Cells are intervals that are closed on the right, given by finite sets of cuts. In the formal proof the bounds for $r_i$, $a_i$, $A_i$ and $a_i+1/r_i$, the spatial constant and the two constants of the broad form comparison depend on the stage. They approach
+their limits geometrically, with two levels in each stage. The other constants of the stage bounds, also the constant $C'$ of \cite[(5)]{qd:companion}, are the same in every stage. The only test of the scores is the bound $8\kappa\ell$, and the scores are followed from the base $\frac52\ell$ with an increment of at most $5\ell$ between two moves. In the block tests the bounds have other
+constant factors and are divided by $\kappa$, not multiplied by it. Further differences are listed in Subsection~\ref{qd:leandiff}.

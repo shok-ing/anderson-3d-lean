@@ -1,0 +1,246 @@
+\section{The spectral statement}\label{anderson:intro}
+
+On $\ell^2(\mathbb Z^3)$ let
+\[
+ (H_\sigma f)(x)=-\sum_{|h|_1=1}f(x+h)+\sigma X_x f(x),
+ \qquad
+ \mathbb P(X_x=1)=\mathbb P(X_x=-1)=\tfrac12,
+\]
+with the $X_x$ independent. Write $\mathbf 1_D(H_\sigma)$ for the spectral
+projection of $H_\sigma$ on a Borel set $D$. The dispersion relation of the
+free operator is $-2\sum_{j=1}^3\cos k_j$.
+
+\begin{theorem}\label{anderson:main}
+For every compact interval $J\subset(-6,6)$ there are a deterministic
+open interval $I$ with $J\subset I\subset\overline I\subset(-6,6)$ and
+a number $\sigma_0(J)>0$ such that for each fixed $0<\sigma<\sigma_0(J)$,
+almost surely
+\[
+ I\subset\operatorname{spec}H_\sigma,\qquad
+ \mathbf 1_I(H_\sigma)\ell^2(\mathbb Z^3)
+          \subset\mathcal H_{\mathrm{ac}}(H_\sigma).
+\]
+Here $\mathcal H_{\mathrm{ac}}$ is the subspace of vectors with spectral
+measure absolutely continuous with respect to Lebesgue measure.
+In particular every nonempty open subinterval of $I$ has nonzero
+spectral projection.
+\end{theorem}
+
+The choice of $J$ may include $0$ and the critical values $\pm2$ of the
+dispersion relation. The threshold can depend on the distance to the two
+band edges. For each fixed disorder in the stated range, the outcome
+excludes mass on every Lebesgue null subset of $I$ simultaneously.
+The event of full probability can depend on the disorder.
+Our support assertion concerns spectral projections and
+imposes no pointwise lower bound on individual spectral densities.
+
+\subsection{Related work and proof strategy}
+
+Several recent manuscripts, none of them refereed yet, treat absolutely
+continuous spectrum at weak disorder for other laws. For independent uniform potentials,
+\cite[Theorem 1.1]{anderson:uniform} gives pure absolute continuity in
+each fixed dimension at least three on a particular open interval near the
+lower free edge. A Lean 4 formalization of the uniform-law theorem is
+available \cite{anderson:xulean}. Lean 4 code is also public for the theorem of
+\cite{anderson:henriksson} on bounded densities of compact support, described
+below. For uniform potentials, Pei \cite[Theorem 1.1]{anderson:pei} transfers
+the theorem of \cite{anderson:uniform} to finite-range hopping whose symbol has
+a unique nondegenerate minimum. For Gaussian potentials, Theorem A of
+Barez and Long \cite{anderson:gaussian} gives pure absolute continuity on any
+prescribed compact subset of the open free band in three dimensions. A research
+draft of Yang and Yin \cite[Corollary 2.3]{anderson:yangyin} presents a proposed
+proof for compact bulk intervals in dimensions at least three; its authors state
+that they have not yet verified every step. Henriksson
+\cite[Theorem 1]{anderson:henriksson} treats independent potentials with a common
+bounded, compactly supported density in dimensions at least three, on a
+particular open interval near the lower free edge. For small disorder the same
+preprint proves that the second moment of a wave packet started at the origin
+tends to infinity, that both ends of the spectrum are localized, which gives two
+transport mobility edges, and that the regular electrical response at positive
+temperature has a positive lower bound \cite[Theorems 7 and 8]{anderson:henriksson}. Goel
+\cite[Theorem 1.1]{anderson:goel} treats doubling laws on compact uniformly perfect
+sets, including laws on Cantor sets, on any compact interval in the open free band
+in dimensions at least three. The laws in
+that work may be singular, but atomic laws are excluded.
+
+For two-point laws, Liu, Shi and Zhang \cite[Theorem 1.1]{anderson:binary}
+obtain a nonzero absolutely continuous component in sufficiently high
+dimension at large disorder, for the equiprobable law written there with one
+value at zero. In a different regime, a scaling limit in which the disorder
+tends to zero, Erd\H{o}s, Salmhofer and Yau \cite[Theorem 2.1]{anderson:esy} prove
+that the averaged Wigner distribution converges to the solution of a heat equation.
+Fair signs satisfy their moment hypotheses. That theorem does not concern
+the spectral type at fixed disorder.
+
+Here the law has two atoms, the dimension is three, the disorder is weak but
+fixed, and we exclude all singular spectrum on the indicated interval. To our
+knowledge, this is the first purely absolutely continuous result at fixed
+weak disorder on $\mathbb Z^3$ for a Bernoulli law. The works
+\cite{anderson:yangyin,anderson:goel,anderson:henriksson,anderson:xulean,anderson:esy,anderson:pei}
+are cited for context and comparison. None of their results is used in the
+proof.
+
+We use the finite-volume strategy of \cite{anderson:uniform}, especially
+its split coordinates, Schur comparisons and preparation of groups of
+sites by exterior observations. For the entrywise square $K$ defined
+in Section~\ref{anderson:design}, the contraction of $(I+K)/2$ and
+its propagation by Schur complements follow the approach of
+Barez and Long \cite[Proposition 33 and Section 7]{anderson:gaussian}.
+Our argument tracks the additional changes of phase caused by switching
+from physical to substitute observations. We use the binary observation
+coordinates of Liu, Shi and Zhang \cite[Section 3, especially Lemma 3.3]{anderson:binary}.
+In their fixed-energy experiment \cite[Section 4.1]{anderson:binary}
+the marks form an independent set in a graph whose vertices are pairs
+of a site and a time.
+We use independent sign-change coins and keep the same realization
+throughout the energy interval. We prove the estimates needed here
+independently of the spectral conclusions of those works.
+
+A fixed-energy estimate that fails with small probability can miss all
+of a sample's singular mass. The uniform model admits conditional
+spectral averaging over a single site \cite[Section 9]{anderson:uniform}.
+The two-point law gives no such Lebesgue average. We will instead
+integrate a finite-volume bound over energy for each sample. Put
+$\mathbb T_L=(\mathbb Z/L\mathbb Z)^3$ and let $H_{\sigma,L}$ denote the
+same operator there with periodic hopping. A forward path has increments in
+\[
+ \mathcal V=\{e_1,2e_1,e_1+e_2,e_1-e_2,e_1+e_3,e_1-e_3\}.
+\]
+Here $e_j$ denote coordinate unit vectors and $\delta_x$ will denote a site
+basis vector.
+
+\begin{proposition}\label{anderson:endpoint}
+Fix $I$ as above. For each sufficiently small fixed positive $\sigma$
+there are deterministic $t_m\downarrow0$, dyadic $L_m\ge t_m^{-20}$,
+and events of probability $1-o_m(1)$ on extensions of the finite sample
+spaces with the following properties. On the extension the signs have
+their original product law before any conditioning. On each such event,
+at every $E\in I$ outside a deterministic finite set depending on $m$,
+there is a set of sites $A=A(E)$ and a diagonal $V=V(E)$ supported
+on $A$ for which
+\begin{equation}\label{anderson:mask}
+ \begin{aligned}
+ &\|V\|\le C t_m,\qquad \Im V|_A\ge c t_m I_A,\\
+ &U=(H_{\sigma,L_m}-E-V)^{-1}\ \text{exists},\qquad
+          \sup_{i\in A}\Im U_{ii}\le C .
+ \end{aligned}
+\end{equation}
+The constants $c,C$ are uniform in $m$, the sample and $E$. For every
+$x$ and positive integer $n$ there is one event $Y_{m,n}(x)$ for the
+whole interval, containing the failure of the preceding event, with
+\[
+ \lim_{n\to\infty}\limsup_{m\to\infty}
+           \max_{x\in\mathbb T_{L_m}}\mathbb P(Y_{m,n}(x))=0.
+\]
+At each such energy the same pair $A(E),V(E)$ works simultaneously
+for all $x,n$. Whenever $Y_{m,n}(x)$ does not occur, every forward
+path of $n$ steps from $x$, including its endpoints, meets $A(E)$.
+\end{proposition}
+
+Section~\ref{anderson:spectrum} deduces Theorem~\ref{anderson:main}
+from this proposition. The essential estimate bounds the mass of large
+Poisson diagonals by the mass on sites admitting an exceptional forward
+path, with a constant independent of $n$. The integrated cost of each
+such site is at most $\pi$ since we have a single exceptional event over
+the whole interval.
+
+The construction of Proposition~\ref{anderson:endpoint} occupies the
+intervening sections. We interpolate between zero and the true binary
+potential by martingales with a deterministic schedule of variances.
+A complex correction supplies damping on the sites still being updated.
+A late change of sign can be large compared to the remaining standard
+deviation. We install the true values in a neighborhood of such a change,
+removing the sites from the damped set. If estimates fail in a tile we keep
+the information, revert the numerical changes and use substitute updates.
+We subsequently prepare small groups of outstanding sites for exact
+installation. The two local calculations are
+Propositions~\ref{anderson:matrix-result} and~\ref{anderson:heat-result}.
+Their inputs at a possible first failure, including uniformity in the
+torus volume, are justified in Sections~\ref{anderson:sweep}
+and~\ref{anderson:commit}. Section~\ref{anderson:replay} constructs the
+common probability estimates over energy. The continuous calculation
+and the piecewise constant data used for decisions have different roles
+throughout the proof.
+
+\input{design.tex}
+\input{geometry.tex}
+\input{start.tex}
+\input{forms.tex}
+\input{reset.tex}
+\input{matrix.tex}
+\input{sweep.tex}
+\input{heat.tex}
+\input{commit.tex}
+\input{replay.tex}
+\input{spectrum.tex}
+
+\section*{Lean proof and use of AI systems}
+\addcontentsline{toc}{section}{Lean proof and use of AI systems}
+
+A Lean 4 proof of Theorem~\ref{anderson:main} is available at
+\url{https://github.com/shok-ing/anderson-3d-lean/tree/v1}.
+
+This work was produced by AI systems. The proof and the paper were written
+mainly by GPT~6.3 Astra, with contributions by Gemini Neon. Claude updated the
+discussion of related work and the bibliography. The Lean proof was written by
+Gemini Neon and Claude.
+
+The author directed the work through custom agentic tooling. The work has not
+undergone human review. Lean checks the proof of the theorem as it is stated in
+Lean, but it does not check that this statement is equivalent to the result in
+the paper.
+
+\begin{thebibliography}{9}
+\bibitem{anderson:gaussian}
+S.~Barez and C.~D.~Long,
+\emph{Extended states and localized tails in the three-dimensional Gaussian
+Anderson model}, preprint, 2026,
+\href{https://hexagonmath.org/pdf/2612.00538v1}{Hexagon Math 2612.00538v1}.
+
+\bibitem{anderson:binary}
+S.~Liu, Y.~Shi and Z.~Zhang,
+\emph{Absolutely continuous spectrum for the Anderson--Bernoulli model at
+large disorder and quantum percolation in high dimensions}, preprint, 2026,
+\href{https://hexagonmath.org/pdf/2612.03331v2}{Hexagon Math 2612.03331v2}.
+
+\bibitem{anderson:uniform}
+OpenAI, \emph{Absolutely continuous spectrum for weak-disorder Anderson
+models in dimensions at least three},
+\href{https://github.com/openai/math/tree/main/preprints/Absolutely-Continuous-Spectrum-for-Weak-Disorder-Anderson-Models-in-Dimensions-at-Least-Three-September-23-2026}{preprint of 23 September 2026}.
+
+\bibitem{anderson:yangyin}
+F.~Yang and J.~Yin,
+\emph{Delocalization and bulk universality for the Gaussian Anderson model in
+dimensions $d\ge3$}, research draft, 16 December 2026,
+\url{https://yangf75.github.io/3D-Anderson-delocalization.pdf}.
+
+\bibitem{anderson:goel}
+D.~Goel,
+\emph{Gaussian random waves and random-matrix energy levels survive fractal
+disorder in 3D+ Anderson models}, preprint, version 1, 20 December 2026,
+\href{https://zenodo.org/records/25442596}{Zenodo 25442596}.
+
+\bibitem{anderson:henriksson}
+A.~Henriksson,
+\emph{Random Schr\"odinger operators in the Anderson model. Delocalization,
+conductivity and mobility edges at weak disorder}, preprint, revised 22 December 2026,
+\href{https://zenodo.org/records/25516937}{Zenodo 25516937}. Lean 4 code:
+\url{https://github.com/ad-he-nx/anderson-ac-lean}.
+
+\bibitem{anderson:xulean}
+Y.~Xu, \emph{anderson-ac-lean4}, Lean 4 formalization,
+October 2026, \url{https://github.com/cadamcat/anderson-ac-lean4},
+commit \texttt{2724759} of 15 October 2026.
+
+\bibitem{anderson:esy}
+L.~Erd\H{o}s, M.~Salmhofer and H.-T.~Yau,
+\emph{Quantum diffusion for the Anderson model in the scaling limit},
+Ann. Henri Poincar\'e \textbf{8} (2007), no.~4, 621--685,
+\href{https://arxiv.org/abs/math-ph/0502025}{arXiv:math-ph/0502025}.
+
+\bibitem{anderson:pei}
+Y.~R.~Pei,
+\emph{Absolutely continuous spectrum for weakly disordered Anderson models with
+finite-range hopping}, preprint, version 1, 9 December 2026,
+\href{https://zenodo.org/records/25007886}{Zenodo 25007886}.
+\end{thebibliography}

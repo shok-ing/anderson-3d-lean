@@ -1,0 +1,332 @@
+\section{The theorem}\label{qd:intro}
+
+On $\ell^2(\mathbb Z^3)$ let
+\[
+ (H_\sigma f)(x)=-\sum_{|h|_1=1}f(x+h)+\sigma X_x f(x),
+ \qquad
+ \mathbb P(X_x=1)=\mathbb P(X_x=-1)=\tfrac12,
+\]
+with the $X_x$ independent. The spectrum of $H_0$ is $[-6,6]$. Write
+$\mathbf 1_I(H_\sigma)$ for the spectral projection of $H_\sigma$ on a Borel
+set $I$ and $\mu_\psi=\mu_\psi^{\sigma,X}$ for the spectral measure of a
+vector $\psi$, so that
+$\langle\psi,f(H_\sigma)\psi\rangle=\int f\,d\mu_\psi$ and $\mu_\psi$ has
+total mass $\|\psi\|^2$. For $D>0$ let
+\[
+ \mathfrak g_D(y)=(4\pi D)^{-3/2}\exp\!\left(-\frac{|y|^2}{4D}\right),
+ \qquad y\in\mathbb R^3,
+\]
+be the centered Gaussian density with variance $2D$ in each coordinate.
+
+A \emph{packet} with energies in an open interval $I$ is a random vector
+$\psi=\psi(X)\in\ell^2(\mathbb Z^3)$ that depends measurably on the signs
+$X=(X_x)$ and satisfies $\mathbf 1_I(H_\sigma)\psi=\psi$ almost surely. We
+require no normalization, no moment of $\|\psi\|$ and no localization of
+$\psi$ in space.
+
+\begin{theorem}\label{qd:main}
+For every compact interval $J\subset(-6,6)$ there are a deterministic open
+interval $I$ with $J\subset I\subset\overline I\subset(-6,6)$ and a number
+$\sigma_0(J)>0$ such that for each fixed $0<\sigma<\sigma_0(J)$ there is a
+deterministic Borel function $D:I\to(0,\infty)$ with the following property.
+For every packet $\psi$ with energies in $I$ and every bounded continuous
+function $\Phi:\mathbb R^3\to\mathbb R$,
+\begin{equation}\label{qd:limit}
+ \sum_{x\in\mathbb Z^3}\bigl|(e^{-\mathrm iTH_\sigma}\psi)(x)\bigr|^2\,
+     \Phi\!\left(\frac{x}{\sqrt T}\right)
+ \;\longrightarrow\;
+ \int_I\int_{\mathbb R^3}\Phi(y)\,\mathfrak g_{D(E)}(y)\,dy\,d\mu_\psi(E)
+\end{equation}
+in probability as $T\to\infty$.
+\end{theorem}
+
+For a packet of norm one the left side is the expectation of $\Phi$ under the
+quantum mechanical law of the position at time $T$ on the scale $\sqrt T$. The
+theorem identifies its limit up to the function $D$. A part of the packet at
+energy $E$ spreads like a heat kernel with diffusion constant $D(E)$, and the
+energies are mixed with the weights $d\mu_\psi(E)$. These weights belong to the
+sample and to the packet, while $D$ does not depend on the sample. The limit has
+total mass $\|\psi\|^2$, so no mass escapes the scale $\sqrt T$. Letting $\Phi$ decrease to the indicator of the origin shows that
+no mass stays behind on a smaller scale.
+
+\subsection{The order of the quantifiers}
+
+The interval $J$ is given first. It may consist of one point, and it may contain
+$0$ and the critical values $\pm2$ of the free dispersion relation. The interval
+$I$ and the threshold $\sigma_0$ depend on $J$ only. We give no value for the
+threshold. The disorder $\sigma$ is then fixed for good, and $D$ depends on it.
+Only afterwards the packet and the test function are chosen, and only $T$ tends
+to infinity. Thus for each packet, each $\Phi$ and each $\varepsilon>0$ the
+probability that the two sides of \eqref{qd:limit} differ by more than
+$\varepsilon$ tends to zero as $T\to\infty$ through the real numbers. The set of
+exceptional samples may depend on the packet, on $\Phi$ and on $T$.
+
+The function $D$ matters only up to null sets of the averaged spectral measure
+$\nu_\sigma(B)=\mathbb E\langle\delta_0,\mathbf 1_B(H_\sigma)\delta_0\rangle$ on
+$I$, because almost surely $\mu_\psi$ vanishes on every given null set of
+$\nu_\sigma$, for all $\psi$. That $D$ is positive \emph{everywhere} is therefore
+a choice of a version. In this paper ``almost every energy'' in a statement
+about $D$ refers to $\nu_\sigma$, and never to Lebesgue measure.
+
+\subsection{Further consequences}\label{qd:further}
+
+For a packet $\psi$ put
+\[
+ X_T(\psi)=\sum_{x\in\mathbb Z^3}|x|^2\,
+ \bigl|(e^{-\mathrm iTH_\sigma}\psi)(x)\bigr|^2\in[0,\infty].
+\]
+
+\begin{theorem}\label{qd:lower}
+In Theorem~\ref{qd:main} the interval, the threshold and the function $D$ can be
+chosen such that, in addition, $D$ is bounded on $I$ for each
+$\sigma<\sigma_0(J)$ and, for every packet $\psi$ with energies in $I$ and every
+$\delta>0$,
+\[
+ \lim_{T\to\infty}\mathbb P\left(
+   \frac{X_T(\psi)}{T}<6\int_I D\,d\mu_\psi-\delta\right)=0 .
+\]
+The number $6\int_I D\,d\mu_\psi$ is finite, and almost surely it is positive when $\psi\ne0$.
+\end{theorem}
+
+The words ``almost surely'' in the last sentence refer to the event that $\psi$ lies in the range of
+$\mathbf 1_I(H_\sigma)$. For a packet of norm one, $X_T(\psi)$ is the mean square displacement from the origin. In
+general it is the second moment of the position about the origin, and it scales with $\|\psi\|^2$. In words, this
+second moment grows at least linearly, in probability, with slope $6\int_I D\,d\mu_\psi$. We prove no upper bound of order $T$. The
+quotient $X_T(\psi)/T$ may be larger than this slope, and it may be infinite.
+
+\begin{remark}\label{qd:finite}
+The bound is one-sided. It holds in probability and in a single sample, that is,
+$X_T$ is not averaged over the disorder and the slope depends on the sample. The
+second moment is taken about the origin. The upper bound for $D$ is a number
+chosen after $J$, $I$ and $\sigma$, together with $D$. It does not depend on the
+energy, the packet or the time.
+
+Where $X_T(\psi)=\infty$ the bound is trivially true, so we give packets for which
+it compares finite numbers. Let $F$ be smooth with compact support and
+$\psi=F(H_\sigma)\delta_y$ for a site $y$. Then $X_T(\psi)<\infty$ for every
+sample and every real $T$. Indeed let $N_R$ be multiplication by $\min(|x|,R)$.
+The commutator $[H_\sigma,N_R]$ has entries of modulus at most one between
+neighbors and no others, so its norm is at most $6$, and differentiation of
+$e^{\mathrm isH_\sigma}N_Re^{-\mathrm isH_\sigma}$ gives
+$\|N_Re^{-\mathrm isH_\sigma}\varphi\|\le\|N_R\varphi\|+6|s|\,\|\varphi\|$
+for $\varphi\in\ell^2(\mathbb Z^3)$. Write $F(H_\sigma)=\int\widehat F(s)
+e^{-\mathrm isH_\sigma}\,ds$ with $\widehat F(s)=\frac1{2\pi}\int F(E)e^{\mathrm isE}dE$, which decreases rapidly. Then
+\[
+ X_T(\psi)^{1/2}=\sup_R\|N_Re^{-\mathrm iTH_\sigma}\psi\|
+ \le\int|\widehat F(s)|\,\bigl(|y|+6|s|+6|T|\bigr)\,ds<\infty .
+\]
+This bound grows like $T^2$ after squaring. It is not a bound of order $T$. If the support of
+$F$ lies in $I$, then $\psi$ is a packet with energies in $I$. For $y=0$ and $F\ne0$, still with support
+in $I$, it is nonzero with positive probability. Indeed $\mathbb E\|\psi\|^2=\int|F|^2d\nu_\sigma$, and this is positive because $\nu_\sigma$ charges every open subinterval of $I$, by
+Corollary~\ref{qd:cor}(ii), whose proof does not use this remark. To get norm one almost surely,
+take $F$ supported in a given open subinterval and $F=1$ on a smaller one,
+enumerate $\mathbb Z^3$ once and for all, let $y=y(X)$ be the first site with
+$F(H_\sigma)\delta_y\ne0$, and normalize $F(H_\sigma)\delta_y$. Such a site exists almost
+surely, since otherwise the spectral projection of the smaller interval would vanish,
+against Corollary~\ref{qd:cor}. For these packets the slope is
+positive almost surely and Theorem~\ref{qd:lower} is a statement about finite numbers.
+\end{remark}
+
+\begin{corollary}\label{qd:cor}
+Let $I$, $\sigma$ and $D$ be as in Theorem~\ref{qd:lower}.
+\begin{enumerate}
+\item If $\mathbb E\|\psi\|^2<\infty$, the convergence in \eqref{qd:limit} also
+holds in $L^1$ of the probability space.
+\item For every nonempty open interval $I'\subset I$ there is a packet with
+energies in $I'$ that has norm one almost surely, for instance the normalized
+vector $\mathbf 1_{I'}(H_\sigma)\delta_y$ with the first site $y$ for which it does
+not vanish. We do not show that a packet with a sharp cutoff has finite second moment.
+\item Let $I_1,I_2$ be two intervals and $D_1,D_2$ two functions that both
+satisfy the conclusion of Theorem~\ref{qd:main} at the same $\sigma$. Then
+$D_1=D_2$ at $\nu_\sigma$-almost every energy of $I_1\cap I_2$.
+\end{enumerate}
+\end{corollary}
+
+The bound on $D$ may depend on $\sigma$ and on $I$. It again refers to a suitable
+version of $D$.
+
+\subsection{What is new}\label{qd:new}
+
+The rigorous results on diffusion for the Anderson model that we know fall in two
+groups. In the first the disorder tends to zero while the time grows, and the
+limit is a Gaussian law or a heat equation whose coefficient is that of the
+weak-coupling limit. In the second the disorder is fixed, and the scale
+$\sqrt T$ is established without a limiting law. Beside these, the preprint \cite{qd:henriksson} states
+that packets spread at fixed disorder, without a rate. Theorem~\ref{qd:main} is about
+fixed disorder and identifies the limit.
+
+To our knowledge, this is the first theorem that identifies the limiting shape of
+the position distribution at fixed disorder as $T\to\infty$ on $\mathbb Z^3$, for
+any distribution of the single-site potential. To our knowledge, it
+is also the first theorem on diffusion at fixed disorder in the Anderson model on
+$\mathbb Z^3$ for a potential that takes only two values. The
+averaged diffusive limit at vanishing disorder was known for a class of laws that
+contains fair signs \cite{qd:esy}. We do not claim the first proof of diffusion in
+the Anderson model, nor the first one without an upper limit on the time.
+Subsection~\ref{qd:related} describes the earlier work.
+
+\subsection{What is not proved}\label{qd:not}
+
+The theorem leaves the following open, and nothing in this paper should be read as
+an answer.
+\begin{itemize}
+\item \emph{Mean square displacement.} We do not prove that $X_T(\psi)/T$
+converges, nor any upper bound for it. Weak convergence of the law on the scale
+$\sqrt T$ does not control the second moment.
+\item \emph{The diffusion constant.} We give no formula for $D(E)$, no
+continuity in $E$, no lower bound that is uniform in $E$, no two-sided bounds and
+no asymptotics as $\sigma\to0$. The proof gives a variational description over a
+random environment that we do not compute.
+\item \emph{Density of states.} We do not prove that the density of states is
+positive at Lebesgue-almost every energy of $I$.
+\item \emph{Starting at a single site.} The initial state must have its energies
+in $I$. We say nothing about $\delta_0$ itself, which has energies near and
+beyond the band edges.
+\item \emph{Almost sure convergence.} The convergence is in probability, for one
+packet and one test function at a time. We do not construct one event of
+probability one, neither for all times nor for all packets, and we give no rate.
+\item \emph{Paths.} We prove no convergence of processes to Brownian motion.
+\item \emph{Other models.} We treat fair signs on $\mathbb Z^3$ only. Other laws,
+unfair signs, other dimensions and other lattices are not covered.
+\item \emph{Strong disorder and band edges.} The threshold $\sigma_0(J)$ is not
+explicit and may tend to zero as $J$ approaches $\pm6$. We prove nothing for
+larger disorder, near the band edges, or about a mobility edge.
+\end{itemize}
+
+\subsection{Related work}\label{qd:related}
+
+Among the works of this subsection only \cite{qd:esy} is refereed. The others,
+and the companion paper \cite{qd:companion}, are preprints. We report what they state
+and have not checked their proofs beyond the parts that we use.
+The versions cited are those that were current on 22 December 2026.
+
+\emph{Vanishing disorder.} Erd\H{o}s, Salmhofer and Yau \cite{qd:esy} proved that
+for coupling $\lambda\to0$ and times of order $\lambda^{-2-\kappa}$, with a small
+$\kappa>0$, the averaged Wigner distribution converges to the solution of a heat
+equation. Fair signs satisfy their moment hypotheses. The preprint of Black, Drogin
+and Hern\'andez \cite{qd:bdh} states, for Gaussian potentials, time-averaged diffusion
+up to polynomially long times in $\lambda^{-1}$. The preprint of Fu and Wang
+\cite{qd:fuwang} states results at fixed times in such a range, including the exact
+mean square displacement to leading order. The preprint of Fu \cite{qd:fu} considers a
+block Anderson model. The preprint of Goel \cite[Theorem 1.1]{qd:goel} states, for
+uniformly distributed potentials in dimensions at least three and for energies in a
+narrow band near the bottom of the free spectrum, that the limit is a Gaussian mixture
+along every sequence with $\lambda_n\to0$ and $T_n\lambda_n^2\to\infty$, with no upper
+limit on $T_n$.
+
+\emph{Fixed disorder.} The same preprint \cite[Theorem 1.2]{qd:goel} states, for the
+same uniform law and band and at fixed small $\lambda$, that the position is of order
+$\sqrt T$. The statement consists of tightness, a lower bound on the mass at distance
+of order $\sqrt T$, a linear lower bound on the averaged mean square displacement, and
+bounds on time-averaged quantiles and on the conductivity. No limiting law is
+identified, and Remark 1.3 there names the exact limits as open.
+
+The preprint of Henriksson \cite{qd:henriksson} is about potentials with a common bounded
+density of compact support, in dimensions at least three and at fixed weak disorder. It
+states purely absolutely continuous spectrum on an open interval near the lower edge
+of the free spectrum (Theorem 1). For a packet that starts at the origin and is filtered by a
+continuous real function of the energy that does not vanish identically on this
+interval, it states that the second moment almost surely tends to infinity. It gives no
+rate. It also states dynamical localization near both ends of the spectrum and
+two transport mobility edges (Theorem 7), and a positive lower bound for the regular part
+of the electrical response at fixed positive temperature as the switching rate tends to
+zero (Theorem 8). According to the preprint these results are verified in Lean~4. It says that
+no finite dc limit and no diffusion constant is obtained. Laws with atoms, and so fair signs, are not covered.
+
+\emph{Spectrum.} The preprint \cite{qd:uniform} proves purely absolutely continuous
+spectrum at fixed weak disorder for uniform potentials near the lower band edge. For
+fair signs on $\mathbb Z^3$ and any compact interval in the open free band the companion
+paper \cite{qd:companion}, also a preprint, proves it as its main theorem. That paper
+contains a longer list of preprints on the spectrum for other laws.
+
+\subsection{Sources of the method}\label{qd:credit}
+
+We distinguish between works whose arguments are used here and works that are cited for
+comparison only.
+
+\emph{Used.} The finite-volume construction with successive observations of the
+potential, a complex damping on the sites still being updated, and a recursion for the
+squared Green function goes back to the OpenAI preprint \cite{qd:uniform}. The companion
+paper \cite{qd:companion} adapts it to fair signs. For this it also uses the
+contraction of the entrywise square from Barez and Long \cite{qd:gaussian} and the
+binary observation coordinates of Liu, Shi and Zhang \cite{qd:binary}. We use these two
+works only through the companion paper. We rerun its construction with
+modified rules, described in Section~\ref{qd:input}.
+
+From Goel \cite{qd:goel} we use methods and no theorem. The passage from time-averaged
+to deterministic times in Section~\ref{qd:time} follows his Section~4. We use his
+subadditive commutator function and Laplace inversion, adapted to an energy shift that
+is only measurable. The use of a telescoped inverse form tested on plane waves in
+Section~\ref{qd:hom} is also motivated by his Section~3, and the recovery of deleted
+sites in Section~\ref{qd:damping} is close to his Lemma~5.1. What differs at fixed
+disorder is the starting point of the comparison. His errors are small with the
+disorder. We freeze the recursion at a late stage, where the errors are small with the
+clock of that stage. The price is a random medium, for which we need a limit law and a
+homogenization theorem.
+
+The sweep estimate of Section~\ref{qd:sweep} uses a matrix form of Freedman's
+inequality \cite{qd:tropp}. For the weaker version that suffices here the companion paper contains
+a proof, see \cite[Lemma 2.1]{qd:companion}.
+
+\emph{Not used.} The works
+\cite{qd:esy,qd:bdh,qd:fuwang,qd:fu,qd:henriksson}
+are cited for context and comparison. None of their results is used in the proof.
+
+\subsection{Strategy of the proof}\label{qd:strategy}
+
+\emph{The recursion.} For a large torus the companion paper replaces the potential by
+martingales that start at zero and end at the true signs. At clock $t$, which runs from
+$\lambda^2\approx\sigma^2$ down to a small final value, most sites are still active and
+carry a complex diagonal with imaginary part of order $t$. Let $g$ be the Green matrix
+on active sites and $F=t|g|^{\circ2}$ the entrywise square with weights. In one stage the
+clock drops from $t$ to $qt$ and, up to small errors,
+\begin{equation}\label{qd:rec}
+ F_+=q\,(1-wF)^{-1}F,\qquad w=1-q .
+\end{equation}
+The companion paper proves this comparison for quadratic forms. To identify a limit we need it for the
+kernel itself, together with rows that record the phases of $g$ and with couplings to
+bounded local observables, in a norm that is uniform over all bounded test functions.
+This is the sweep estimate, Theorem~\ref{qd:sweepthm}.
+
+\emph{Freezing.} The recursion \eqref{qd:rec} is affine in $F^{-1}$, namely $F_+^{-1}=q^{-1}(F^{-1}-w)$. Iterating it from a
+late stage $s$ to the end shows that the final kernel is the inverse form of a frozen
+Dirichlet form with conductances $c_{xy}\propto p_xp_yF_{xy}$ at stage $s$, plus a mass
+term. The accumulated error is a power of the clock $t_s$ and tends to zero as
+$s\to\infty$. It does not involve the size of the disorder.
+
+\emph{The environment.} The conductances of stage $s$ are random. They depend on the
+torus and on the horizon $n$ of the construction. To homogenize them we need
+that, for fixed $s$ and $n\to\infty$, their law converges to an ergodic stationary law on
+$\mathbb Z^3$. The construction makes many decisions by comparing computed numbers, and
+at a tie an arbitrarily small change of the horizon may alter the outcome. We show that
+for a generic value of one numerical factor in the decision rules, and a generic step,
+no tie occurs in the limit. This is the subject of Section~\ref{qd:law}.
+
+\emph{Homogenization and collapse.} Tested on slow plane waves the kernel converges to
+$\bigl(1+k\cdot A(E)k/\mu(E)\bigr)^{-1}$ with a deterministic positive matrix $A(E)$ and a
+deterministic number $\mu(E)>0$. Couplings to local observables collapse to
+constants (Sections~\ref{qd:hom} and~\ref{qd:response}).
+
+\emph{The true resolvent.} The final Green matrix has a diagonal that is not constant and
+lives on active sites only. We compare it with the resolvent of $H_\sigma$ itself at a
+constant complex shift $z(E)$. The shift is obtained as a ratio of two limits, and
+its finiteness uses a count of small singular values
+(Section~\ref{qd:damping}).
+
+\emph{Deterministic times.} The comparison yields the averaged resolvent profile
+$(1+\xi\cdot D\xi/2)^{-1}$ on $\mathbb Z^3$. The symmetries of the lattice make $D$ a multiple of
+the identity. A subadditivity argument then removes the average over time, and an
+approximation argument treats general packets (Sections~\ref{qd:abel}
+and~\ref{qd:time}).
+
+\subsection{Organization}
+
+Section~\ref{qd:input} lists what is taken from the companion paper and which of its rules
+are changed. Section~\ref{qd:horizons} fixes horizons with a variable step and the order of
+all choices. Section~\ref{qd:good} collects the properties of the construction that
+the analytic part uses, in the notion of a good run. Sections~\ref{qd:sweep}
+and~\ref{qd:law} prove that good runs exist. Sections~\ref{qd:hom} to~\ref{qd:time} derive
+Theorem~\ref{qd:main} from good runs. Section~\ref{qd:cors} proves Theorem~\ref{qd:lower}
+and Corollary~\ref{qd:cor}. Section~\ref{qd:lean} describes the formalization, and Section~\ref{qd:ai}
+states how AI systems were used. Appendix~\ref{qd:induction} contains the induction for the modified rules of
+Section~\ref{qd:input}.

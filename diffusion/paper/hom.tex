@@ -1,0 +1,241 @@
+\section{Homogenization of the final kernel}\label{qd:hom}
+
+In Sections~\ref{qd:hom} to~\ref{qd:damping} a good run on $I$ is given. We write $t=T_n$ for the
+final clock, omit the index $n$, and mark objects at the final stage $M_n$ by no index or by
+the index $m=M_n$. So $g=g_{M_n}$, $p=p_{M_n}$, $F=F_{M_n}$. Constants depend only on the
+constants of the run. The number $\theta$ is that of (G3), and we put
+\[
+ \epsilon_s=\sum_{j\ge s}e_j ,\qquad\alpha=\alpha_{n,s}=t/t_{n,s}.
+\]
+For fixed $s$ we have $\alpha\to0$ as $n\to\infty$. All limits are for $n\to\infty$ in first
+mean unless stated otherwise.
+
+\subsection{Asymptotically local fields}
+
+Let $b=b_n(\omega,E,x)$ be bounded functions. We call $b$ \emph{asymptotically local} if for
+each $\varepsilon>0$ there is a finite sum $G=\sum_i\beta_i(E)G_i$ with bounded measurable
+$\beta_i$ and continuous $G_i$ on $\mathcal X$ such that
+\[
+ \limsup_{n\to\infty}\mathbb E\int_I\mathbf 1_{S_n}\langle|b-G(\xi_n)|\rangle\,dE
+ \le\varepsilon .
+\]
+By \eqref{qd:lawconv} the approximating functions $G$ form a Cauchy family in
+$L^1(d\mathbf P_E\,dE)$ as $\varepsilon\to0$, and we denote their limit by $b_*$. Finitely many
+asymptotically local fields and their translates have jointly convergent averages: if $\Phi$ is
+continuous then
+\[
+ \langle\Phi(b^{(1)},\dots,b^{(k)})\rangle\longrightarrow
+ \mathbf E_*\Phi(b^{(1)}_*,\dots,b_*^{(k)})\quad\text{in first mean},
+\]
+where $\mathbf E_*$ is the expectation under $\mathbf P_E$, a function of $E$. Continuous
+functions, products and translates of asymptotically local fields are asymptotically local.
+
+The mask $\mathbf 1_{D_m}$, the functions $p$ and $d$, zero off $D_m$, and $W$ and $X^{(n)}$ are
+asymptotically local. For the mask, $W$ and $X^{(n)}$ this is part of (G5), and $d=\Im W$. For
+$p$ note that $|p-p_s|\le C\epsilon_s$ on $D_m$ by (G2). We put
+\[
+ \mu=\mu(E)=\mathbf E_*p_*^2 .
+\]
+This lies between two positive constants, because $c\le p\le C$ on a set of density at least $c$.
+
+\subsection{Statement}
+
+\begin{theorem}\label{qd:homthm}
+There is a measurable function $A$ on $I$ with values in the real symmetric $3\times3$
+matrices such that $c\theta^{-1}|k|^2\le k\cdot A(E)k\le C\theta^{-1}|k|^2$ for almost every
+$E$ and all $k$, and such that the following holds. Let $\vartheta_n$ be frequencies of the
+torus with $\vartheta_n/\sqrt{T_n}\to k\in\mathbb R^3$, and let
+$U(x)=e^{i\vartheta_n\cdot x}$. For every asymptotically local field $b$ supported in the active
+set,
+\begin{equation}\label{qd:homeq}
+ \Bigl\|F(Ub)-Up\,\frac{\mathbf E_*[p_*b_*]}{\mu+k\cdot Ak}\Bigr\|_2\longrightarrow0
+\end{equation}
+in first mean.
+\end{theorem}
+
+The theorem concerns the final kernel, whose range tends to infinity with $n$. The proof
+expresses this kernel by the kernel of a fixed stage $s$ and a mass term. This is possible
+because the recursion \eqref{qd:affine} is affine. Then it uses qualitative homogenization in an
+ergodic environment at fixed $s$, and lets $s\to\infty$ at the end.
+
+\subsection{Reduction to a fixed stage}
+
+Iterate \eqref{qd:affine} from $s$ to $m$. All terms are nonnegative, the numbers $p_j$ differ
+from $p$ by a factor $1+O(\epsilon_s)$ on $D_m$, and the weights add up to $\alpha$ and
+$1-\alpha$. Hence on neutral charges on $D_m$
+\[
+ X_m(z)=(1+O(\epsilon_s))\Bigl(\alpha X_s(z)+(1-\alpha)\sum p_x^{-2}|z_x|^2\Bigr).
+\]
+The form $\mathcal E_m$ is the dual of $X_m$, and the dual of a sum is an infimal convolution. So
+$\mathcal E_m$ differs by a factor $1+O(\epsilon_s)$ from
+\begin{equation}\label{qd:proxy}
+ \mathcal Q_s(f)=\inf_v\Bigl\{\alpha^{-1}\mathcal E_s(v)
+      +(1-\alpha)^{-1}\sum_{x\in D_m}p_x^2|f_x-v_x|^2\Bigr\},
+\end{equation}
+where $v$ runs through the functions on $D_s$. Since $\mathcal Q_s(f)\le C\|f\|^2$ for
+$\alpha\le\frac12$, the matrices of the two forms differ by $O(\epsilon_s)$ in operator norm. By
+(G2) the matrix of $\mathcal E_m$ is
+$\operatorname{diag}(d_x\Im g_{xx})-pFp=p^2-pFp+O(e_m)$. The matrix of $\mathcal Q_s$ maps $f$ to
+$p^2(f-v)/(1-\alpha)$ with the minimizer $v$. Take $f=Ub/p$. Then
+\begin{equation}\label{qd:Fpv}
+ \|F(Ub)-pv\|_2\le C(\epsilon_s+\alpha),
+\end{equation}
+where $v$ minimizes
+$\alpha^{-1}N^{-1}\mathcal E_s(v)+(1-\alpha)^{-1}\|Ub-pv\|_2^2$.
+
+We extend $\mathcal E_s$ to functions on the whole torus by
+\[
+ \mathcal A_s(v)=\mathcal E_s(v)+\sum_{x\notin D_s}|v_x-v_{\pi(x)}|^2 ,
+\]
+where $\pi(x)$ is a nearest active site, chosen by an order of the displacements that does not
+depend on $x$. The minimum above does not change, since the added terms vanish for
+$v_x=v_{\pi(x)}$. There are constants with
+\begin{equation}\label{qd:ell}
+ c_s\|\nabla v\|^2\le\mathcal A_s(v)\le C_s\|\nabla v\|^2 .
+\end{equation}
+The upper bound holds since the weights $t\,d_xd_{x+v}|g_{x,x+v}|^2$ are summable with weight
+$1+|v|^2$ and $|x-\pi(x)|\le r_s$. For the lower bound, the dual form of the upper bound in
+\eqref{qd:broad} says that
+$\mathcal E_s(v)\ge c\inf\{\|z\|^2+(\theta t_s)^{-1}\|\nabla u\|^2\}$, where the infimum is over
+all decompositions $v=z+u$ on $D_s$ with $u$ defined on the torus. For the optimal one, $v-u$ is
+bounded in $\ell^2(D_s)$ by $\|z\|$, and on other sites by telescoping from $\pi(x)$. So
+$\|v-u\|^2\le C_s\mathcal A_s(v)$ on the torus, and the gradient is bounded on $\ell^2$.
+
+Next we replace $p$ and $b$ by fields of a fixed stage. Let $P=\mathbf 1_{D_s}p_s$ and
+$\tilde b=\mathbf 1_{D_s}G(\xi_n)$ with $G$ as in the definition of an asymptotically local field.
+We may assume $|G|\le\sup|b|$. Indeed the composition of $G$ with the projection of $\mathbb C$ to the disk of this radius is continuous on $\mathcal X$ for each $E$, and it is not farther from $b$. By the Weierstrass approximation theorem, applied to polynomials in the $\beta_i$, $G_i$ and their conjugates, it is a uniform
+limit of finite sums as in the definition. So the constants below do not depend on $G$.
+Let $\tilde v$ be the minimizer of
+\begin{equation}\label{qd:frozen}
+ J_n(v)=\alpha^{-1}N^{-1}\mathcal A_s(v)+(1-\alpha)^{-1}\|U\tilde b-Pv\|_2^2 .
+\end{equation}
+The minimizers are bounded, $|v|\le\max|b/p|$ and $|\tilde v|\le\max|\tilde b/P|$ over the
+active sites, since at a point of maximal modulus the Euler equation expresses the value as an
+average of other values and of the datum. For bounded functions the two mass terms differ by at
+most $C\langle|p-P|+|b-\tilde b|\rangle$. As both functionals are quadratic, it follows that
+\begin{equation}\label{qd:replace}
+ \|pv-P\tilde v\|_2^2\le C\langle|p-P|+|b-\tilde b|\rangle .
+\end{equation}
+
+\subsection{The frozen problem}
+
+Now $s$ and $G$ are fixed, and all marks in $J_n$ are continuous functions of $\xi_n$. By
+\eqref{qd:lawconv}, applied to a countable dense family of test functions, every subsequence has a
+further subsequence along which for almost every $(\omega,E)$ the empirical averages on retained
+pairs converge. So we may fix a pair $(\omega,E)$ and a subsequence for which
+$\langle G'(\xi_n)\rangle\to\int G'd\mathbf P_E$ for all continuous $G'$. Write
+$\mathcal A_s(v)=\frac12\sum_{x,u}c_{x,u}|v_{x+u}-v_x|^2$ with symmetric weights that include the
+added terms. As functions on $\mathcal X$ the weights are $c_{0,u}$. They are continuous and have
+a tail in $u$ that is uniformly small. Let $S_u$ denote the translations on $L^2(\mathbf P_E)$ and
+define the symmetric matrix $A_s$ by
+\begin{equation}\label{qd:As}
+ k\cdot A_sk=\frac{\tau_s}2\inf_\phi\,\mathbf E_*\sum_uc_{0,u}\,|k\cdot u+(S_u-1)\phi|^2 ,
+\end{equation}
+where $\phi$ runs through the real continuous functions on $\mathcal X$. A countable dense set of
+$\phi$ suffices, so $A_s$ is measurable in $E$.
+
+\begin{lemma}\label{qd:frozenlemma}
+With $\mu_s=\mathbf E_*P^2$ and $\hat c=\mathbf E_*[P\tilde b]/(\mu_s+k\cdot A_sk)$ we have
+$\|P(\tilde v-U\hat c)\|_2\to0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bound for the minimum.} For $c\in\mathbb C$ and a real continuous $\phi$ take
+$v_x=U(x)\,c\,(1+i\sqrt t\,\phi(\xi_n(x)))$. For fixed $u$ the quotient
+$\overline{U(x)}(v_{x+u}-v_x)/\sqrt t$ equals $ic\,(k\cdot u+(S_u-1)\phi)(\xi_n(x))+o(1)$, and it is
+bounded by $C(1+|u|)$. Since $\alpha^{-1}t=t_s\to\tau_s$, the tail bound gives
+\[
+ \limsup\min J_n\le|c|^2\,\frac{\tau_s}2\,\mathbf E_*\sum_uc_{0,u}|k\cdot u+(S_u-1)\phi|^2
+     +\mathbf E_*|\tilde b-Pc|^2 .
+\]
+Take the infimum over $\phi$.
+
+\emph{Lower bound.} Let $w=\overline U\tilde v$. The functions $w$ are bounded, and by
+\eqref{qd:ell} the functions
+\[
+ \gamma_j(x)=\overline{U(x)}(\tilde v_{x+e_j}-\tilde v_x)/\sqrt t
+\]
+are bounded in the normalized $\ell^2$ norm. After passing to a subsequence there are $w_*$ and
+$\gamma_{j,*}$ in $L^2(\mathbf P_E)$ with $\langle w\,G'(\xi_n)\rangle\to\mathbf E_*[w_*G']$, and
+similarly for $\gamma_j$, for all continuous $G'$. Translations act compatibly. Since
+$\|\nabla w\|_2=O(\sqrt t)$, the limit $w_*$ is invariant, hence a constant $c$ by ergodicity. From
+\[
+ \gamma_j(x)=\frac{w_{x+e_j}-w_x}{\sqrt t}+\frac{e^{i\vartheta_j}-1}{\sqrt t}\,w_{x+e_j}
+\]
+we get $\gamma_{j,*}=ick_j+\zeta_j$, where $\mathbf E_*\zeta_j=0$ and
+$(S_l-1)\zeta_j=(S_j-1)\zeta_l$ with $S_j=S_{e_j}$. We claim that $\zeta$ is in the $L^2$ closure of
+the gradients $((S_j-1)\phi)_j$. Indeed the component $\zeta'$ of $\zeta$ orthogonal to this closure
+satisfies the same relations and $\sum_l(S_l-1)^*\zeta'_l=0$. As translations commute,
+$\sum_l(S_l-1)^*(S_l-1)\zeta'_j=0$ for each $j$. So $\zeta'_j$ is invariant with mean zero, and
+$\zeta'=0$. By telescoping along a path, the weak limit of
+$\overline{U(x)}(\tilde v_{x+u}-\tilde v_x)/\sqrt t$ is $ick\cdot u+\zeta(u)$, where $\zeta(u)$ is the
+limit of $(S_u-1)\phi$ along a sequence of functions $\phi$ whose gradients converge to $\zeta$.
+Weak lower semicontinuity of the norm, applied to finitely many $u$ with the continuous weights
+$\sqrt{c_{0,u}}$, gives
+\[
+ \liminf\alpha^{-1}N^{-1}\mathcal A_s(\tilde v)\ge|c|^2\,k\cdot A_sk .
+\]
+Here one divides by $ic$ if $c\ne0$ and uses that the real part of the resulting complex gradient
+is admissible in \eqref{qd:As}. Also
+$\liminf\|U\tilde b-P\tilde v\|_2^2\ge\mathbf E_*|\tilde b-Pc|^2$. Together with the upper bound, $c$
+minimizes $|c|^2k\cdot A_sk+\mathbf E_*|\tilde b-Pc|^2$. So $c=\hat c$, and
+$\|\tilde b-Pw\|_2^2\to\mathbf E_*|\tilde b-P\hat c|^2$. The averages
+$\langle\overline{\tilde b}Pw\rangle$ and $\langle P^2w\rangle$ converge to the values with $\hat c$ in
+place of $w$, and expansion of the square gives $\|P(w-\hat c)\|_2\to0$.
+\end{proof}
+
+\subsection{The limit in the frozen stage}
+
+Combine \eqref{qd:Fpv}, \eqref{qd:replace} and the lemma. For $b=p$ and every $s$, with
+$P=\mathbf 1_{D_s}p_s$,
+\begin{equation}\label{qd:Fp}
+ \limsup_{n\to\infty}\mathbb E\int_I\mathbf 1_{S_n}
+   \Bigl\|F(Up)-Up\,\frac{\mu_s}{\mu_s+k\cdot A_sk}\Bigr\|_2dE\le\epsilon'_s ,
+ \qquad\epsilon_s'\to0 .
+\end{equation}
+Here $\epsilon'_s$ depends on $\epsilon_s$ and $\delta_s$ only. The term $F(Up)$ does not depend on
+$s$, and $\|p\|_2\ge c$. So for any $s,s'$ the $L^1(I)$ distance of the two quotients is at most
+$C(\epsilon'_s+\epsilon'_{s'})$. Also $\mu_s\to\mu$ in $L^1(I)$. To conclude that $k\cdot A_sk$
+converges in measure we need an upper bound for it.
+
+\emph{Upper bound.} The dual form of the lower bound in \eqref{qd:broad} is
+$\mathcal E_m(f)\le C\inf\{\|z\|^2+(\theta t)^{-1}\|\nabla u\|^2\}$ over $f=z+u$ on $D_m$. With $z=0$
+and $u=U$ we get $N^{-1}\mathcal E_m(U)\le C\theta^{-1}|k|^2+o(1)$. On the other hand,
+\begin{equation}\label{qd:energylimit}
+ N^{-1}\mathcal E_m(U)=\langle p^2\rangle-\langle p\,\overline U\,F(Up)\rangle+o(1)
+ =\mu_s\,\frac{k\cdot A_sk}{\mu_s+k\cdot A_sk}+O(\epsilon'_s)+o(1)
+\end{equation}
+in first mean. For $|k|^2\le c'\theta$ with a small $c'$ the left side is at most $\mu_s/4$. So
+outside a set of energies whose measure tends to zero as $s\to\infty$ we obtain
+$k\cdot A_sk\le C\theta^{-1}|k|^2+o_s(1)$ for finitely many such $k$ that determine a quadratic form.
+Hence the matrices $A_s$ form a Cauchy family in measure. They converge in measure to a measurable
+$A$ with $k\cdot Ak\le C\theta^{-1}|k|^2$ almost everywhere, first for small $k$ and then for all $k$
+by homogeneity.
+
+\emph{Lower bound.} The dual form of the upper bound in \eqref{qd:broad} gives
+\[
+ \mathcal E_m(U)\ge c\inf_u\Bigl\{\sum_{x\in D_m}|U(x)-u(x)|^2+(\theta t)^{-1}\|\nabla u\|^2\Bigr\}.
+\]
+Let $|k_j|$ be maximal and divide the lines in direction $j$ into segments of length
+$l=\lfloor2\pi/|\vartheta_j|\rfloor$. Since $L\sqrt t\to\infty$, the remaining pieces have vanishing
+density. As $D_m$ has density at least $c$, a positive fraction of the sites lies in segments
+$\Sigma$ in which $D_m$ has density at least $c/2$. On such a segment let $\bar u$ be the mean of
+$u$. The points $e^{i\vartheta_jx}$ are evenly spaced on one turn of the circle, so at most
+$C\delta'l+1$ of them are within distance $\delta'$ of any given complex number. Therefore
+\[
+ \sum_{x\in\Sigma\cap D_m}|U-u|^2\ge\frac12\sum_{x\in\Sigma\cap D_m}|U-\bar u|^2
+      -\sum_{x\in\Sigma}|u-\bar u|^2\ge c\,l-Cl^2\sum_\Sigma|\nabla u|^2 .
+\]
+So the contribution of the segment to the infimum is at least $c\,l\min(1,(\theta tl^2)^{-1})$, and
+$N^{-1}\mathcal E_m(U)\ge c\min(1,\theta^{-1}|k|^2)-o(1)$. Insert this in \eqref{qd:energylimit}, let
+$s\to\infty$ and take $k$ small. This gives $k\cdot Ak\ge c\theta^{-1}|k|^2$ almost everywhere.
+
+\begin{proof}[End of the proof of Theorem~\ref{qd:homthm}]
+Let $b$ be asymptotically local. By \eqref{qd:Fpv}, \eqref{qd:replace} and
+Lemma~\ref{qd:frozenlemma} the norm in \eqref{qd:homeq}, with
+$\mathbf E_*[P\tilde b]/(\mu_s+k\cdot A_sk)$ in place of the limiting coefficient, has a limit
+superior in first mean that is as small as we like, if $s$ is large and $G$ is a good
+approximation. These coefficients are bounded and converge in measure to
+$\mathbf E_*[p_*b_*]/(\mu+k\cdot Ak)$. The matrix $A$ was defined with $b=p$ and does not depend on
+$b$. It depends only on the law $\mathbf P_E$ and the numbers $\tau_s$.
+\end{proof}

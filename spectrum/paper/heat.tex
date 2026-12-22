@@ -1,0 +1,1084 @@
+\section{Clearing one pending component}\label{anderson:heat}
+
+We describe a trial that installs a small component of pending sites,
+called the core. Installing it immediately could produce a large change
+on a surviving row. We first use the inverse to choose exterior sites
+where the core columns are concentrated. We will control this
+concentration by an expected decrease of a function of the row scores.
+We call one such exterior query and installation a heat. The proof
+controls the number of heats as well as the change of the inverse.
+All choices must work on an interval of energies, even near real parts
+of eigenvalues of the matrix with the core installed.
+
+\subsection{Local hypotheses and conclusion}
+
+Use the exponents of \eqref{anderson:params} and write
+\[
+ H=t^{1+\delta},\quad \ell=t^{1+e},\quad
+ N=\lfloor t^{-1-e_h}\rfloor,\quad r_*=t^{-\nu}.
+\]
+Here \(0<t\le\lambda^2\), \(t_f=t_m\le t^2\), and the reversal cap is
+\(B\) from Section~\ref{anderson:design}. The estimates hold for
+sufficiently small \(\lambda\) and \(t\), uniformly in \(t_f\).
+In this section \(d(i,j)=\operatorname{dist}(i,j)\).
+
+Take a cut of \(n\le t^{-30}\) sites of the torus with its internal
+edges, diameter at most \(t^{-10}\) and \(L>t^{-10}\). No cut edge
+touches a terminal. Assume the bound \eqref{anderson:metric-bound} on
+the terminal metric \(d_T\), in the form
+\(d_T(i,j)\ge d(i,j)/2-Ct^{-1.03}\). A disconnected pair can have
+infinite \(d_T\). The nonempty core \(\mathcal C\) consists of at most
+\(r_*\) initially active sites. The cut contains its entire
+\(2t^{-4}\)-neighborhood. Write \(A_0\) for the initial active set,
+\(R_0=A_0\setminus\mathcal C\) for the initial exterior actives and
+\(K=\{i\in A_0:d(i,\mathcal C)\le 2t^{-4}\}\).
+
+In this section \(G\) denotes the \emph{full cut inverse}, including
+terminal rows and columns, and \(h\) is in physical units,
+\[
+ H_y=-\operatorname{Adj}+\operatorname{diag}y,\qquad
+ G=(H_y-E)^{-1},\qquad h=\sqrt t\,G .
+\]
+On the input interval \(J_0\subset I\) all initial data except \(E\)
+are constant. The entries \(y_i\) are bounded, real at terminals,
+with \(-\Im y_i=t d_i\), \(d_i\asymp1\) at actives. A superscript
+\(0\) denotes the initial matrix. Suppose for fixed \(A_\circ\ge1\)
+that
+\begin{equation}\label{anderson:heat-entry}
+ \begin{aligned}
+  (1+d(i,j))^\beta|G^0_{ij}|&\le A_\circ &&(i,j\in K),\\
+  \|h^0_{i,A_0}\|_4&\le A_\circ H^{1/4} &&(i\in K).
+ \end{aligned}
+\end{equation}
+At each \(x\in K\setminus\mathcal C\) assume the coupled formula of
+\eqref{anderson:coordinates}, using the stored parameters, denoted
+here by \(r_x\). Thus
+\[
+ \begin{gathered}
+ y_x=a_x-tr_x,\quad a_x\in\mathbb R,\quad a_x^2+t=\lambda^2,\quad
+ |r_x|\lesssim1,\quad \Im r_x=d_x,\\
+ A_x=1+2a_xr_x-tr_x^2,\qquad |A_xG^0_{xx}-r_x|\le t .
+ \end{gathered}
+\]
+It suffices that the entry bounds hold off a finite set in \(J_0\).
+
+Read the bounded real final values on the core at entry, reusing any
+earlier answers. We require no distributional estimate on these values.
+On each prescribed execution we require the following conditional law
+at \emph{every} exterior query, including one whose reply causes a stop.
+If \(x\in K\setminus\mathcal C\) is the selected site and
+\(a_x+\Delta_x\) its final value, then
+\begin{equation}\label{anderson:heat-law}
+   (a_x+\Delta_x)^2+t_f=\lambda^2,\qquad
+                   \mathbb E_x\Delta_x=0 .
+\end{equation}
+Here \(\mathbb E_x\) conditions on the input transcript, including the
+core values, and the replies along the single execution up to the
+choice of \(x\). We specify the execution below. The same final values
+are used at every energy. Section~\ref{anderson:replay} verifies this
+law when the trial is reached.
+
+A block consists of one primary heat and its queue of extra heats.
+At a block boundary define \(G^{\rm fr}\) on \(R_0\times R_0\) as
+follows. For a pair with either site already heated, use its value
+just before the first block heating either endpoint. For a surviving
+pair use its current value. All these inverses are evaluated at the
+energy in question. Put
+\(\Delta G=G^{\rm fr}-G^0_{R_0R_0}\),
+\(\Delta h=\sqrt t\,\Delta G\).
+
+\begin{proposition}\label{anderson:heat-result}
+The trial below partitions \(J_0\), apart from finitely many endpoints,
+into at most \(\exp(C(1+\log(1/t))^2)\) intervals of fixed queries,
+replies and outcome. Failure leaves the numerical input unchanged and
+retains the replies. Spatial failure has priority and requires, at a
+late clock, more than \(B\) exterior sign reversals in a ball of radius
+\(10t^{-\chi}\). Conditional on the input transcript including the
+core replies, the probability of numerical failure somewhere in
+\(J_0\) is at most \(\exp(-t^{-10^{-12}})\).
+
+On success fewer than \(N\) exterior sites, all within distance
+\(t^{-4}\) of \(\mathcal C\), are installed at their true values,
+followed by the whole core. The following bounds hold on the entire
+successful interval. At every prefix before installing the core,
+\((1+d(i,j))^\beta|G_{ij}|\lesssim1\) for \(i,j\in K\), including
+newly terminal indices. At every block boundary,
+\begin{equation}\label{anderson:heat-before}
+ \begin{aligned}
+ \max_{i,j}(1+d(i,j))^\beta|\Delta G_{ij}|&\lesssim t^{s/2},\\
+ \max_i\big(\|\Delta h_{i:}\|_2+
+            H^{-1/4}\|\Delta h_{i:}\|_4\big)&\lesssim t^{s/2},\\
+ \|\Delta h\|_{\rm HS}^2&\lesssim t^{-1-.5\delta},\\
+ \operatorname{diag}(\Delta G)&=a'+b',\\
+ \|a'\|_2^2&\lesssim t^{-1+.58\delta},\qquad
+ \|b'\|_\infty\lesssim t^{.31\delta}.
+ \end{aligned}
+\end{equation}
+Write \(D G\) for the separate change on surviving active pairs when
+installing the core. Then
+\begin{equation}\label{anderson:heat-complete}
+ \begin{aligned}
+ \max_{i,j}|D G_{ij}|&\lesssim\ell/t,\qquad
+ \max_i t\sum_j|D G_{ij}|^2\lesssim\ell/t,\\
+ t\|D G\|_{\rm HS}^2&\lesssim |\mathcal C|/t,\qquad
+ \sum_i|D G_{ii}|^2\lesssim|\mathcal C|\ell/t^2,\\
+ \max_i\sum_j|\sqrt t\,D G_{ij}|^4&\lesssim\ell^3/t^2 .
+ \end{aligned}
+\end{equation}
+Both changes with an exterior endpoint outside \(K\) are negligible.
+We require no bound on the terminal block after core installation.
+\end{proposition}
+
+\subsection{Resolvents, scores and the spatial rule}
+
+We first establish the deterministic estimates used to construct the
+trial. Up to \(N+|\mathcal C|\) new terminal sites can reduce a shortest
+path length by at most \(2(N+|\mathcal C|)\), by testing an updated
+simple shortest path in the old metric. This preserves the assumed
+metric inequality with a changed constant, independently of the
+locations. For the next estimates assume that none of the new
+terminals touches the cut. We verify this successively below.
+
+We need two full inverse bounds, even for a matrix with a nearly
+singular terminal block. Uniformly for real \(E\),
+\begin{equation}\label{anderson:heat-full}
+ \|G\|\le\exp(t^{-1.06}),\qquad
+ \|G\|\le\frac{2n}{\operatorname{dist}(E,\operatorname{spec}H_y)}.
+\end{equation}
+Fix a uniform bound \(Y_*\) for the moduli of the initial and installed
+diagonals. Since \(\|H_y\|\le 6+Y_*\), for \(|E|>2(6+Y_*)\) the
+geometric series gives \(\|G\|\le 2/|E|\). For the first estimate
+it remains to consider \(|E|\le 2(6+Y_*)\). Write \((H_y-E)f=g\)
+and denote the current active set by \(A\). Then
+\(ct\|f_A\|_2^2\le\|f\|_2\|g\|_2\) by imaginary parts.
+For a terminal \(x\) use the equation at \(x+e_1\), which is in the
+cut. It bounds \(|f_x|\) by \(\|g\|_2+C\max_y |f_y|\) with successors
+\(x+e_1,x+2e_1,x+e_1\pm e_j\) for \(j=2,3\), omitting absent sites.
+Each terminal successor has zero distance from the preceding terminal,
+including the two-edge moves. A terminal chain of length
+\(\lceil C' t^{-1.03}\rceil\) would violate the metric bound for
+large fixed \(C'\), since the first coordinate advances by one or
+two and cannot wrap around this early. Hence
+\[
+  \|f\|_2\le\sqrt n\exp(C''t^{-1.03})
+                     (\|g\|_2+\|f_A\|_2).
+\]
+This proves invertibility and, substituting the imaginary-part bound
+and absorbing half of \(\|f\|_2\), the first estimate in
+\eqref{anderson:heat-full}.
+
+For any real \(E\) use the following local matrices, with \(W\) diagonal on \(A\)
+and a subscript on \(W\) denoting a principal block,
+\[
+ \mathscr D=-\Im H_y,\quad W=\sqrt{\mathscr D_{AA}},\quad F=G_{:A}W,\quad
+ S=I+2iWG_{AA}W .
+\]
+The inverse difference identity and symmetry give
+\begin{equation}\label{anderson:heat-ward}
+ \begin{gathered}
+ V=\Im G=G^*\mathscr D G=G\mathscr D G^*=FF^*\succeq0,\quad S^*S=I,\\
+ G^{\mathsf T}=G,\quad \|F\|\le\sqrt{\|G\|},\quad
+ \|G_{AA}\|\lesssim t^{-1}.
+ \end{gathered}
+\end{equation}
+Indeed \(T=WG_{AA}W\) has \(\Im T=T^*T\), so multiplication gives
+\((I+2iT)^*(I+2iT)=I\). For the last estimate use \(\|T\|\le1\)
+by unitarity.
+Expanding real and imaginary parts under the trace gives
+\[
+ \|G\|_{\rm HS}^2=\Re\operatorname{tr}(G^2)+2\operatorname{tr}(V^2)
+ \le |\operatorname{tr}(G^2)|+2|\operatorname{tr}G|^2 .
+\]
+Expressing both traces using eigenvalues counted with multiplicity
+gives the second estimate of \eqref{anderson:heat-full}.
+
+Before completing the core write \(A=\mathcal C\sqcup R\). At every
+step, including after an extra heat, recompute
+\begin{equation}\label{anderson:heat-score}
+ \begin{aligned}
+ X&=S_{R\mathcal C},\quad P=G_{:\mathcal C}W_{\mathcal C},\quad
+ M=X^*X+bI+\alpha P^*P,\\
+ m_i&=\|(XM^{-1/2})_{i:}\|_2^2
+    =\sup_{z\ne0}\frac{|(Xz)_i|^2}
+         {\|Xz\|_2^2+b\|z\|_2^2+\alpha\|Pz\|_2^2}
+                 \qquad(i\in R).
+ \end{aligned}
+\end{equation}
+The parameters are \(b\ge0\), \(\alpha=\rho\tau>0\) with \(\rho,\tau\)
+specified below. The full column matrix \(P\) is injective, so \(M\)
+is positive definite. We call \(m_i\) the score of \(i\).
+
+The active estimate of Lemma~\ref{anderson:ct} gives
+\begin{equation}\label{anderson:heat-tail}
+ |G_{ij}|\lesssim t^{-1}\exp(-ctd_T(i,j))\qquad(i,j\in A).
+\end{equation}
+Indeed exponential conjugation with weight \(\exp(ctd_T(i,\cdot))\)
+changes only the active-active matrix by a perturbation of norm
+\(O(ct)\), absorbed by \eqref{anderson:heat-ward} for small \(c\).
+Work within each connected component. For \(f=Pz\) let \(\psi\) be
+zero at terminal distance at most one from \(\mathcal C\), one elsewhere.
+Then \(\psi f=G[H_y,\psi]f\). Both endpoints of a varying edge are
+in \(R\) at terminal distance at most two. The right hand forcing
+\([H_y,\psi]f\) has norm at most \(C\|f_R\|_2\), also after conjugating
+by \(\exp(ctd_T(\mathcal C,\cdot))\). The same active inverse bound
+therefore gives
+\[
+ |f_i|\lesssim t^{-1}\exp(-ctd_T(i,\mathcal C))\|f_R\|_2
+   \qquad(i\in R,\ d_T(i,\mathcal C)>2).
+\]
+Components disjoint from the core have \(f=0\). Since \(Xz=2iW_R f_R\),
+the scores are negligible beyond distance \(t^{-4}/2\) from the core,
+even if \(X\) has arbitrarily small nonzero singular values.
+
+Whenever the maximum score is at least \(2\ell\), heat a maximizing
+site, with fixed tie breaking. This is a primary heat. A heat replaces
+the diagonal by the queried real value, making the site terminal.
+At a late clock, each answer reversing the current sign puts all
+remaining exterior actives within \(\lceil t^{-u}\rceil\) of that site
+on a queue. Drain the queue in fixed order, skipping duplicates, and
+apply the same reversal rule to these extra heats before any new
+primary or parameter change. There are no extras at early clocks.
+Stop at the first excess of \(B\) late reversals in any ball of
+radius \(10t^{-\chi}\), counting this execution alone.
+Before or at this stop every reached site in a block is within
+\((B+1)\lceil t^{-u}\rceil\) of its primary. Indeed the first \(B+1\)
+reversals in the block would already be in a single test ball.
+The primary is within \(t^{-4}/2\) by the score estimate at its
+prestate. All contacts are thus within \(t^{-4}\), away from the cut.
+This inductively validates the geometry and full inverse bounds above,
+including at a prospective stop and on installing the core.
+
+\subsection{Numerical tests}
+
+Read the following tests jointly, with a violation ending the trial on
+the current interval. On simultaneous spatial and numerical failures
+take the spatial outcome. At each query use the prospective updated
+matrix for the tests, before any rollback. Stop numerically upon
+reaching \(N\) heats. At late clocks impose the following additional
+upper limits throughout the execution,
+\[
+ \begin{array}{c|ccc}
+ &\text{reversals}&\text{extra heats}&\text{extra reversals}\\ \hline
+ \noalign{\vskip 3pt}
+ \text{limit}&t^{-.004}&t^{-.005}&t^{-10^{-9}} .
+ \end{array}
+\]
+For each \(i\in K\) record \(h_{iK}\), freezing the column of each
+pivot just before its own heat, while the other columns remain live.
+Continue even after \(i\) itself is heated. With this vector denoted
+by \(f_i^{\rm fr}\), the passive tests are
+\begin{equation}\label{anderson:heat-passive}
+ \max_{i,j\in K}(1+d(i,j))^\beta|G_{ij}|\le 2A_\circ,\qquad
+ \max_{i\in K}\|f_i^{\rm fr}\|_4\le 2A_\circ H^{1/4}.
+\end{equation}
+The first test uses live entries, including pairs of heated sites.
+At each completed block test the inequalities of
+\eqref{anderson:heat-before} separately with prefactor one, imposing
+the two row inequalities individually. For the diagonal decomposition,
+project each complex entry to the closed disk of radius \(t^{.31\delta}\)
+to obtain \(b'\), then test the residual \(a'\).
+Before each primary, stop without querying if including it would
+violate
+\begin{equation}\label{anderson:heat-budget}
+ \sum_{x\ {\rm primary}}|U_x|^2\le t^{-1+.26\delta},
+       \qquad U_x=A_xG_{xx}-r_x .
+\end{equation}
+Each summand is evaluated at its actual pre-query energy and retained.
+Finally require all scores to be at most \(4\ell\) at block boundaries
+and \(8\ell\) inside a block. Retest physical and score bounds after
+changing the representative energy, using the fixed history of queries
+and recomputing frozen entries at their specified prefixes. There are
+no representative changes within blocks.
+
+\subsection{Subdivisions and motion of a fixed history}
+
+First divide \(J_0\) into bands
+\[
+ d_0\le\min(1,\operatorname{dist}(E,\operatorname{spec}H_{y^0}))
+                                                   \le 2d_0
+\]
+with dyadic \(d_0\le1/2\), discarding or assigning tied endpoints.
+The first bound of \eqref{anderson:heat-full} bounds the reciprocal
+of the spectral distance by \(\exp(t^{-1.06})\), so only polynomially
+many bands occur. Except for the top band each is contained in a union
+of \(n\) intervals of length \(4d_0\) and has \(O(n)\) endpoints,
+by intersecting spectral disks with the real line. The top band has
+bounded length and \(O(n)\) endpoints. Split the components further
+into intervals of length at most \(\rho=t^{6000}d_0\), with only
+polynomially many resulting initial intervals in total. Keep \(\rho\)
+fixed on all descendants.
+
+On one such interval write \(\operatorname{osc}\) for the largest
+operator norm of a difference at two energies, taking a supremum.
+By \eqref{anderson:heat-full} and \eqref{anderson:heat-ward},
+\[
+ \rho\|G^0\|\le t^{5900},\qquad
+ \operatorname{osc} G^0_{A_0 A_0}\le t^{5800}.
+\]
+For the second bound apply the resolvent identity with the two
+outer active restrictions, each of norm at most
+\(C(\|G^0\|/t)^{1/2}\) at its own energy by \eqref{anderson:heat-ward}.
+
+Fix a list of heats through an accepted prefix or its prospective
+next step. With \(T\subset K\) the heated sites and \(V_T\) their
+diagonal change, at the energy of the test
+\[
+ \|(I+G^0_{TT}V_T)^{-1}\|=\|I-G_{TT}V_T\|\le t^{-40}.
+\]
+Indeed \eqref{anderson:heat-passive} bounds every entry in \(G_{TT}\)
+at an accepted state. One more exterior edit of size \(O(\lambda)\)
+preserves bounded entries up to a fixed factor by the rank-one inverse
+formula, since \(G_{xx}\) is bounded and \(\lambda\) is small.
+The oscillation bound on \(G^0_{TT}\) extends the displayed inverse
+bound with factor two to the initial interval by Neumann inversion.
+For this fixed list,
+\[
+ G=G^0-G^0_{:T}V_T(I+G^0_{TT}V_T)^{-1}G^0_{T:}.
+\]
+Both outer factors have norm at most \(C(\|G^0\|/t)^{1/2}\) and their
+initial active compressions have norm at most \(C/t\). The middle
+inverse oscillates by at most \(4t^{-80}\|V_T\|t^{5800}\).
+It follows throughout the initial interval that
+\begin{equation}\label{anderson:heat-move}
+    \rho\|G\|\le t^{5500},\qquad
+    \operatorname{osc}G_{A_0 A_0}\le t^{5500}.
+\end{equation}
+This applies separately to every reached prefix, since the argument
+starts at the representative of that prefix. Thus moving a fixed
+history within its initial interval costs at most \(t^{5000}\) in
+each tested physical record. Indeed the entries, including frozen
+entries at their original prefixes, change by at most \(t^{5500}\).
+The norms, factors \(H^{-1/4}\), distance weights, at most \(t^{-30}\)
+sites and at most \(t^{-2}\) edits leave this margin. A diagonal
+decomposition may put the transfer error into its bounded component.
+
+For a change of energy by \(w'\), prime the new matrices, keeping the
+edits and parameters fixed. The resolvent identity gives
+\[
+ \begin{aligned}
+ \|(X'-X)z\|_2&\le 2|w'|\sqrt{\|G'\|}\,\|Pz\|_2,\\
+ \|(P'-P)z\|_2&\le |w'|\|G'\|\|Pz\|_2 .
+ \end{aligned}
+\]
+For example, in the first inequality \(W_R G'_{R:}\) has norm at most
+\(\sqrt{\|G'\|}\) by symmetry and \eqref{anderson:heat-ward}.
+If \(|w'|\le\rho\) and \(|w'|\le t^{-40}\rho\sqrt\tau\), then by
+\eqref{anderson:heat-move} and \(\alpha=\rho\tau\) these changes in
+\(Xz,\sqrt\alpha Pz\) are at most \(t^{2600}\|M^{1/2}z\|_2\).
+The denominator in \eqref{anderson:heat-score} is the squared norm
+of the stacked vector \((Xz,\sqrt b\,z,\sqrt\alpha Pz)\).
+Normalizing this vector at each energy and taking suprema proves
+\begin{equation}\label{anderson:heat-score-move}
+                       |m'_i-m_i|\le t^{2500}.
+\end{equation}
+
+\subsection{Parameter schedule and completion}
+
+Use \(\tau_0=1\), \(\tau_1=t^{64}\) and \(\tau_{j+1}=\tau_j^2\)
+for \(j\ge1\). A level \(j\) interval has length at most \(\rho\tau_j\).
+Choose its representative by a deterministic measurable rule as in
+Section~\ref{anderson:replay}, avoiding excluded energies. On the
+initial interval at level zero start with \(\tau=1\), \(b=t^{-10}\),
+so \(m_i\le t^{10}\) by unitarity. Decrease \(b\) continuously to
+zero at fixed \(\tau\). Then, at every level \(j\), decrease \(\tau\)
+from \(\tau_j\) to \(\tau_{j+1}\) with \(b=0\). Throughout a decrease
+and at both endpoints process blocks while the maximum score is at
+least \(2\ell\), pausing the parameter change to do so. Treat the
+empty maximum as zero. At fixed matrix each score is a continuous
+nondecreasing rational function along the direction of decrease,
+by the inverse formula in \eqref{anderson:heat-score}. The first
+threshold or endpoint is thus measurable. The cap \(N\) prevents
+infinitely many interruptions.
+
+At the end of a level on which no failure has occurred, all scores
+are less than \(2\ell\) at its representative. Since
+\(\tau_j/\sqrt{\tau_{j+1}}\le t^{-32}\), they are at most
+\(2\ell+t^{2500}\) throughout this level interval by
+\eqref{anderson:heat-score-move}. Use the same list of edits everywhere
+in that interval, without reselecting earlier pivots. At failure end
+the whole current interval, keeping its contacts pending.
+
+Put \(\alpha=\rho\tau_{j+1}\). Let \(G^\sharp\) be the inverse after
+installing all the known core values, with the other data fixed.
+We show that the trial can finish wherever
+\begin{equation}\label{anderson:heat-finish}
+       \alpha\max(\|G\|,\|G^\sharp\|)\le t^{10}.
+\end{equation}
+Temporarily use \(D G\) for the full difference \(G^\sharp-G\).
+For the diagonal change \(V_{\mathcal C}\) on the core put
+\[
+ T_0=-W_{\mathcal C}^{-1}(I+V_{\mathcal C}G_{\mathcal C\mathcal C})^{-1}
+                     V_{\mathcal C}W_{\mathcal C}^{-1}.
+\]
+The inverse exists since both physical matrices are invertible.
+By the finite rank inverse identity,
+\[
+ \begin{aligned}
+ D G &= P T_0 P^{\mathsf T},\\
+ Z_0&=2iW_R(D G)_{RR}W_R=(2i)^{-1}X T_0X^{\mathsf T}.
+ \end{aligned}
+\]
+Thus \(Z_0\) has rank at most \(|\mathcal C|\) and norm at most two,
+as the difference of the new scattering matrix and a compression
+of the old one. Stack \(X,\sqrt\alpha P\) vertically into \(Y_0\).
+Then \(\|Y_0 T_0Y_0^{\mathsf T}\|\lesssim1\). Its two diagonal blocks
+are bounded by the scattering estimate and \eqref{anderson:heat-finish},
+and the mixed block has norm at most
+\[
+ 2\sqrt\alpha\|W_R(D G)_{R:}\|
+   \le 2\sqrt\alpha\big(\sqrt{\|G\|}+\sqrt{\|G^\sharp\|}\big)
+\]
+by \eqref{anderson:heat-ward}. The other mixed block is its transpose.
+The range projection \(Y_0M^{-1}Y_0^*\) has upper diagonal entries
+\(m_i\) since \(b=0\). The stacked product is unchanged by this
+projection on the left and its conjugate on the right. Hence
+\[
+ |(Z_0)_{ij}|\lesssim\sqrt{m_i m_j},\qquad
+ \|(Z_0)_{i:}\|_2^2\lesssim m_i .
+\]
+The sum of its absolute diagonal entries is at most its trace norm,
+bounded by \(2|\mathcal C|\), and its squared Hilbert--Schmidt norm
+is at most \(4|\mathcal C|\). Use \(m_i\lesssim\ell\) and
+\(W_{ii}\asymp\sqrt t\) to obtain \eqref{anderson:heat-complete}.
+For the diagonal squares multiply the diagonal maximum by the sum
+bound, and for the row fourth powers multiply the squared maximum
+by the squared row norm. Far rows have negligible scores by the
+relative estimate following \eqref{anderson:heat-tail}.
+
+The first inverse in \eqref{anderson:heat-finish} meets the condition
+by \eqref{anderson:heat-move}. For the second, exclude intervals of
+radius \(t^{-50}\alpha\) about the real parts of the eigenvalues of
+the known completed matrix. Outside them,
+\(\alpha\|G^\sharp\|\le2nt^{50}\le t^{10}\)
+by \eqref{anderson:heat-full}, so finish there. Inside, intersect
+with the parent, merge overlaps and subdivide into children of length
+at most \(\alpha\), continuing the same history at level \(j+1\).
+This produces at most \(Cn t^{-50}\) children and exit intervals
+combined. Once \(\tau_{j+1}\le\exp(-2t^{-1.06})\),
+\eqref{anderson:heat-full} gives \eqref{anderson:heat-finish}
+everywhere. Thus there are \(O(1+\log(1/t))\) levels and the product
+of the polynomial bounds, including the initial subdivisions, is at
+most \(\exp(C(1+\log(1/t))^2)\).
+
+\subsection{A single filtration}
+
+Prescribe one initial interval index and one list of child indices
+of the maximal possible depth, numbering children in energy order.
+Simulate only that list, terminating at an absent index, exit or
+failure. Each subdivision and next representative uses only the
+stored data, the core values and replies along the preceding history.
+In particular the completed matrix defining a child requires no new
+exterior answers. This defines a predictable sequence of choices for
+\eqref{anderson:heat-law}. We never condition on the existence of a
+prescribed descendant or on the outcome of a sibling.
+
+In every estimate use the increments at their actual representatives
+and include the full prospective numerical increment of the last
+query, even if the answer triggers a spatial or numerical stop.
+Then pad by zero after termination. This convention uses the full
+conditional distribution in \eqref{anderson:heat-law}. At a change of
+representative recompute the records of the fixed history, with the
+original freezing times. By \eqref{anderson:heat-move} these moves
+cost less than \(t^{4900}\) in total in the physical records, even in
+comparing chronologically observed pivot diagonals with frozen values.
+There is no reevaluation of past martingale increments at a later
+representative. Use \eqref{anderson:heat-score-move} for the current
+scores at the transition. All estimates below are for this single
+stopped execution.
+
+\subsection{One heat and the reversal counts}
+
+At the selected site \(x\), put \(\xi=\Delta_x+tr_x\), the physical
+diagonal change. For brevity write \(a_0=a_x,\ r=r_x,\ \Delta=\Delta_x\).
+The rank-one formula on all indices, including terminals, is
+\begin{equation}\label{anderson:heat-update}
+ h'_{ij}=h_{ij}+c h_{ix}h_{xj},\qquad
+ c=-\frac{\xi}{\sqrt t(1+\xi G_{xx})}.
+\end{equation}
+The binary law gives \(\Delta^2+2a_0\Delta=t-t_f\), so
+\[
+ \begin{aligned}
+ z=\frac{\xi}{A_x+r\xi}
+   &=\Delta+\frac{t_f r}{1+2a_0 r+r\Delta},\\
+ c&=-\frac{A_x}{\sqrt t}\frac{z}{1+zU_x},
+      \qquad U_x=A_xG_{xx}-r .
+ \end{aligned}
+\]
+All denominators apart from the indicated factor \(\sqrt t\) are
+bounded away from zero by \eqref{anderson:heat-passive} at the
+prestate, \(|\xi|+|\Delta|\lesssim\lambda\) and smallness of \(\lambda\).
+As \(\mathbb E_x\Delta^2=t-t_f\) and \(t_f\le t^2\),
+\(\mathbb E_x z=O(t^2)\), \(\mathbb E_x|z|^2=t+O(t^2)\).
+Replacing \(z/(1+zU_x)\) by \(z\) costs \(O(|U_x||z|^2)\).
+Thus at primaries and extras alike
+\begin{equation}\label{anderson:heat-moments}
+ \begin{aligned}
+ |c|&\lesssim\lambda/\sqrt t,
+       &|\mathbb E_x c|&\lesssim\sqrt t(|U_x|+t),\\
+ \mathbb E_x|c|^2&=|A_x|^2(1+O(t+|U_x|)),
+       &\mathbb E_x|c|^4&\lesssim t^{-1}.
+ \end{aligned}
+\end{equation}
+For the last estimate use the squared maximum times the second
+moment. At late clocks the conditional reversal probability is
+\[
+ \tfrac12\left(1-\sqrt{(\lambda^2-t)/(\lambda^2-t_f)}\right)
+ \lesssim t/\lambda^2\le t^{1-2a}.
+\]
+A nonreversal then satisfies \(|\xi|\lesssim t/\lambda\lesssim\sqrt t\).
+
+For a reversal indicator with conditional probability at most \(p\),
+the conditional exponential moment at one is at most
+\(\exp((\exp(1)-1)p)\). Iterating this bound on at most \(N\) slots
+costs exponent \(O(Nt^{1-2a})=O(t^{-.0038})\), so exceeding
+\(t^{-.004}\) reversals has probability at most \(\exp(-ct^{-.004})\).
+With the reversal count respected, the queue creates at most
+\(Ct^{-.004-3u}<t^{-.005}\) extras. Applying the same exponential
+estimate just at extra slots, selected before the answers and
+numbering at most \(\lceil t^{-.005}\rceil+1\) through a first stop,
+bounds the extra reversal failure probability by
+\(\exp(-ct^{-10^{-9}})\). These estimates charge no spatial failure.
+
+\subsection{Vector concentration and sums at pivots}
+
+For finite-dimensional real or complex \(\ell^p\), \(p=2,4\), we use
+the following maximal inequality. Let \(V_j\) be centered adapted
+increments with \(\|V_j\|_p\le D_*\) and
+\(\sum_j\mathbb E_{j-1}\|V_j\|_p^2\le V_*\) almost surely. Then
+\begin{equation}\label{anderson:heat-vector}
+ \mathbb P\left(\max_n\left\|\sum_{j\le n}V_j\right\|_p>z\right)
+   \le 2\exp\big(-c\min(z^2/V_*,z/D_*)\big).
+\end{equation}
+Indeed, for \(r=\|y\|_p\) the directional derivatives along \(v\)
+satisfy \(|r'|\le\|v\|_p\), \(rr''\le(p-1)\|v\|_p^2\) away from zero.
+For the latter, the second derivative of \(\sum|y_i|^p\) is bounded
+by \(p(p-1)\sum |y_i|^{p-2}|v_i|^2\), then use H\"older and concavity
+of the outer root. By \(\tanh z\le z\) for \(z\ge0\), the second
+derivative of \(\cosh(\theta r)\) is at most
+\(p\theta^2\|v\|_p^2\cosh(\theta r)\), also on a line through zero.
+For \(\theta D_*\le1\), along a jump the hyperbolic cosine grows
+by at most a factor \(\exp(1)\). Taylor's formula and centering
+bound its conditional expectation by its prevalue times
+\(\exp(C\theta^2\mathbb E_{j-1}\|V_j\|_p^2)\).
+Dividing by the product of these predictable factors gives a
+nonnegative supermartingale. Stop at the first crossing and use
+\(\theta=c'\min(z/V_*,1/D_*)\) for small fixed \(c'\).
+This proves \eqref{anderson:heat-vector}, with the zero-bound cases
+immediate. Centering a raw increment costs at most factors two and
+four in the jump and second moment estimates.
+
+For each \(i\in K\), the following sums use the actual pre-query
+observations at successive primaries, including a prospective last
+query,
+\begin{equation}\label{anderson:heat-pivots}
+ \sum_x |h_{ix}|^4\lesssim H,\qquad
+ \sum_x |h_{ix}|^2\lesssim\sqrt{NH}\le t^{.32\delta}.
+\end{equation}
+At the last prestate, \(f_i^{\rm fr}\) includes the previous pivot
+columns frozen before each corresponding query, as well as the
+current column. The cumulative cost of representative changes is
+less than \(t^{4900}\). Thus \eqref{anderson:heat-passive} gives the
+first inequality, and Cauchy--Schwarz the second. In particular these
+are pathwise bounds for sums of predictable terms. For \(x\) the
+current pivot, \eqref{anderson:heat-passive} bounds the live part
+of \(h_{xK}\) in fourth norm by \(2A_\circ H^{1/4}\). Its live
+columns outside \(K\) are negligible by \eqref{anderson:heat-tail}
+and the location bound. Also
+\[
+     t\sum_{j\in A}d_j|G_{xj}|^2=\Im G_{xx}\lesssim1 .
+\]
+
+\subsection{The diagonal and the pre-query budget}
+
+Start by tracking changes of the physical diagonal on \(R_0\cap K\)
+with each component frozen just before its individual heat. Thus a
+primary increment has the predictable mask \(i\in R\setminus\{x\}\)
+on these indices, with values \(c h_{ix}^2/\sqrt t\).
+Its two-norm is at most \(C|c|\sqrt{H/t}\). By
+\eqref{anderson:heat-moments} the jump and accumulated conditional
+second moment bounds are \(C\sqrt H/t\) and \(CNH/t\), respectively.
+Use \eqref{anderson:heat-vector} on centered primary increments at
+threshold \(t^{(-1+.58\delta)/2}/10\). The ratios of threshold to
+jump and squared threshold to variance are bounded below by constant
+multiples of \(t^{-.0021}\) and \(t^{-.0006}\).
+
+The sum of absolute conditional means in any coordinate is at most
+\(C\sum_x |h_{ix}|^2\lesssim t^{.32\delta}\) by the bounded prestate
+defect and \eqref{anderson:heat-pivots}. All nonreversing extras
+together cost \(O(t^{.495})\) in each coordinate by
+\eqref{anderson:heat-update}. Reversing extras cost at most
+\(C(t^{-10^{-9}}+1)\sqrt H/t\) in vector norm, using the count
+through the prospective step. Consequently, outside the stated
+concentration tail, the change vector at every prefix decomposes
+as \(a''+b''\) with
+\begin{equation}\label{anderson:heat-diagonal}
+ \|a''\|_2\le\tfrac14 t^{(-1+.58\delta)/2},\qquad
+ \|b''\|_\infty\lesssim t^{.32\delta}.
+\end{equation}
+Here the second term absorbs the errors of moving representatives.
+
+For each primary the defect is \(U_x^0+A_x(G_{xx}-G^0_{xx})\)
+at its own prestate. Earlier such differences are exactly the
+individual frozen diagonal entries up to the transfer error.
+Including a proposed next primary before querying it, their squared
+defect sum is therefore at most
+\[
+ C\big(t^{-1+.58\delta}+N(t^{.64\delta}+t^2)\big)
+       =o(t^{-1+.26\delta}).
+\]
+Indeed \(.64\delta-e_h=.0028>.26\delta\).
+Thus \eqref{anderson:heat-budget} cannot be the first failure on
+this event. The diagonal estimate itself used only boundedness of
+the defects, so the reasoning applies also at a proposed query
+stopped by this budget. Moving the freezing times back to the
+start of the block changes only the extra departures, at most
+\(t^{-.005}+1\) coordinates by a bounded amount each, from the
+passive tests at the two prestates. Their two-norm cost is absorbed
+in the first term of \eqref{anderson:heat-diagonal} with room in
+the block test.
+
+\subsection{Rows, pairs and the whole exterior matrix}
+
+Use three types of records on \(K\). Track each live entry of \(G\)
+with weight \((1+d(i,j))^\beta\), and each \(f_i^{\rm fr}\) in the
+two-norm and in the four-norm divided by \(H^{1/4}\). The latter
+records measure changes from the initial row. A bound on the
+two-norm of an entire live terminal row is unnecessary. Each row
+increment in either norm is at most \(C|c h_{ix}|\), because column
+\(x\) is frozen before the heat and the remaining live pivot row
+obeys the two bounds following \eqref{anderson:heat-pivots}.
+Its conditional mean has the same estimate with \(|\mathbb E_x c|\)
+in place of \(|c|\). Thus the primary second moments sum to
+\(O(t^{.32\delta})\) and the norms of their means sum to at most
+\[
+ C\left(t\sum_x(|U_x|+t)^2\right)^{1/2}
+       \left(\sum_x |h_{ix}|^2\right)^{1/2}
+   \lesssim t^{.29\delta}
+\]
+by \eqref{anderson:heat-budget} and \eqref{anderson:heat-pivots}.
+For the pair increment \(c h_{ix}h_{xj}/\sqrt t\) times its weight,
+the respective bounds are
+\[
+ C t^{\delta-20\beta},\qquad C t^{.32\delta-10\beta}.
+\]
+Indeed the weight is \(O(t^{-10\beta})\), the sum of squared products
+is at most \(CH\), and the sum of absolute products is at most
+\(Ct^{.32\delta}\), by Cauchy--Schwarz in \eqref{anderson:heat-pivots}.
+
+For each of these martingale estimates omit a late primary reversal
+within \(2t^{-\chi}\) of the row, or of either endpoint for a pair.
+This is a truncation of the raw increment before centering. It only
+decreases the raw second moments. The additional predictable bias is
+\(O(t^{1-2a-3\chi})\) in total, since the primary sites are distinct
+and there are \(O(t^{-3\chi})\) possible nearby sites. Indeed the
+normalized raw jump is at most \(C|\xi|\) for each record. For a
+pair this uses
+\[
+ 1+d(i,j)\le 2\max(1+d(i,x),1+d(j,x))
+\]
+and the two factors \(G_{ix},G_{xj}\) in the change of \(G_{ij}\).
+The same calculation leaves a distance gain on a retained late
+reversal, giving jump at most \(Ct^\theta\), where
+\(\theta=\chi\beta=10^{-8}\). Early jumps cost \(O(t^a)\) and
+late nonreversals \(O(\sqrt t)\). Apply \eqref{anderson:heat-vector}
+with threshold \(t^{s/2}/100\). After a polynomial union over all
+records, the centered retained primary sums stay below threshold
+at all prefixes except with probability at most
+\(\exp(-t^{-10^{-10}})\), for sufficiently small \(t\).
+
+At most \(2B+2\) nearby reversals, including extras, can actually
+contribute to any one record through the prospective stop. They
+cost at most \(C(2B+2)\lambda\). Far reversing extras and all
+nonreversing extras together cost
+\[
+ C\big((t^{-10^{-9}}+1)t^\theta+(t^{-.005}+1)\sqrt t\big).
+\]
+Choose \(\lambda\) small after \(A_\circ,B\) and then \(t\) small.
+This excludes a first crossing of \eqref{anderson:heat-passive},
+with slack for all representative changes, even for heated rows
+and pairs of heated endpoints.
+
+At a completed block boundary an exterior site still active has
+distance greater than \(\lceil t^{-u}\rceil\) from every earlier
+reversal center, by the queue rule. Thus a nearby reversal
+contributing to a surviving row or surviving pair costs at most
+\(Ct^{\beta u}\) in the corresponding test. Even their total
+is \(o(t^{s/2})\), as \(\beta u=10^{-25}>s/2\).
+For a lost pair stop at the boundary before the first block of
+loss. For a lost row use the boundary before its own block of loss,
+with the columns lost earlier already frozen. The maximal estimates
+cover all these prefixes without conditioning on survival. Replacing
+individual column freezing by block freezing changes at most
+\(t^{-.005}+1\) columns by \(O(\sqrt t)\) per entry in \(h\) units,
+using the two passive prestates. This costs
+\(O((t^{-.005}+1)^{1/4}\sqrt t/H^{1/4})\) in normalized four-norm
+and \(O((t^{-.005}+1)^{1/2}\sqrt t)\) in two-norm. Both are
+\(o(t^{s/2})\), proving the row and pair tests with room.
+
+For the Hilbert--Schmidt test first freeze each pair in \(R_0\cap K\)
+before its first individual departure. The increment mask is then
+predictable and the norm in \(h\) units is at most \(C|c|\), by
+the live two-norm at \(x\). The primary jump is at most \(Ct^{-1/2}\)
+and the second moment sum at most \(CN\). At threshold
+\(t^{(-1-.5\delta)/2}/10\), the two ratios in
+\eqref{anderson:heat-vector} are bounded below by constant multiples
+of \(t^{-.0014}\) and \(t^{-.0025}\), respectively. The sum of norms
+of means is at most
+\[
+ C\left(tN\sum_{x\ {\rm primary}}(|U_x|+t)^2\right)^{1/2}
+       \lesssim t^{-1/2-.05\delta}.
+\]
+Extras cost \(O(t^{-.005}+t^{-1/2-10^{-9}})\), also negligible
+relative to the threshold. Changing to block freezing costs \(O(1)\)
+in Hilbert--Schmidt norm per extra departure. Indeed assign a pair
+to its first individual departure. At both prestates all assigned
+indices were active, so each restricted column and its transpose
+have bounded two-norm by \eqref{anderson:heat-ward} and the passive
+diagonal bound.
+
+For pairs with a surviving endpoint outside \(K\), the factor to the
+pivot is negligible by \eqref{anderson:heat-tail}, and the other
+active factor is \(O(1/t)\). This works until the freezing time,
+with polynomially many entries and steps. It extends the estimates
+to all of \(R_0\). Even near the edge of \(K\), the initial
+fourth-norm bound of \eqref{anderson:heat-entry} includes the
+untested far columns. This finishes the physical estimates for
+\eqref{anderson:heat-before} through the joint stops.
+
+\subsection{Updating the scores with full columns}
+
+We now bound the remaining two causes of numerical failure, the score
+cap and the duration. All estimates use the prestate tests and the same
+stopped filtration. At fixed parameters define
+\[
+ J_c=S_{\mathcal C\mathcal C},\quad \Gamma=X^*X,\quad Q=P^*P,
+ \qquad \mathcal U=XM^{-1/2}.
+\]
+Thus \(M=\Gamma+bI+\alpha Q\) and
+\(\mathcal U^*\mathcal U\preceq I\). Write \(u_i=\mathcal U_{i:}\)
+for its rows, so \(m_i=\|u_i\|_2^2\). At a heat at \(x\), put
+\[
+ R'=R\setminus\{x\},\quad m=m_x,\qquad
+ v_i=h_{ix}\sqrt{d_i/d_x}\quad(i\in R'),\qquad
+ g=\mathcal U_{R':}^* v .
+\]
+The following estimate controls the cross term in the update,
+\begin{equation}\label{anderson:heat-cross}
+                         \|g\|_2\lesssim\sqrt{m/t}.
+\end{equation}
+To see this, write a bar for entrywise conjugation. Since \(G\)
+is symmetric, \eqref{anderson:heat-ward} implies
+\(\overline F S=F\) by expanding \(S\) and using
+\(2i\overline G\mathscr D G=G-\overline G\). Hence
+\(\overline P J_c=P-\overline{F_{:R}}X\).
+Also \(\Gamma=I-J_c^*J_c\) and
+\(\overline\Gamma=I-J_cJ_c^*\), by symmetry and unitarity. Therefore
+\[
+ \begin{aligned}
+ J_c^*\overline\Gamma J_c&=\Gamma-\Gamma^2\preceq\Gamma,\\
+ J_c^*\overline Q J_c&\preceq 2Q+2\|G\|\Gamma.
+ \end{aligned}
+\]
+Since \(\alpha\|G\|\le t^{5500}\) by \eqref{anderson:heat-move},
+we have \(J_c^*\overline M J_c\preceq3M\) and
+\(\|M^{-1/2}J_c^*\overline M^{1/2}\|\le\sqrt3\).
+Orthogonality of column \(x\) to the core columns of \(S\) gives
+\[
+ X^* S_{Rx}=-J_c^*X_{x:}^{\mathsf T},\qquad
+ \|\mathcal U^* S_{Rx}\|_2\le\sqrt{3m},
+\]
+since \(\overline M^{-1/2}X_{x:}^{\mathsf T}=u_x^{\mathsf T}\).
+Subtract the \(x\) term of norm at most \(\sqrt m\), and use
+\(S_{ix}=2i\sqrt t\,d_x v_i\) on \(R'\) to get
+\eqref{anderson:heat-cross}. Here the \(i\) in \(2i\) is the
+imaginary unit.
+
+Denote post-heat matrices by primes, before changing either parameter.
+By \eqref{anderson:heat-update},
+\begin{equation}\label{anderson:heat-score-update}
+ \begin{aligned}
+ Y&=X'M^{-1/2}=\mathcal U_{R':}+c v u_x,\\
+ D_0&=Y^*Y-\mathcal U^*\mathcal U\\
+    &=(|c|^2\|v\|_2^2-1)u_x^*u_x+c g u_x+\overline c\,u_x^*g^*,\\
+ Z&=\alpha M^{-1/2}(Q'-Q)M^{-1/2},\qquad D_1=D_0+Z,\\
+ M'&=M^{1/2}(I+D_1)M^{1/2},\qquad
+ m_i'=Y_{i:}(I+D_1)^{-1}Y_{i:}^*\quad(i\in R').
+ \end{aligned}
+\end{equation}
+In particular \(P'\) includes the newly terminal row \(x\).
+Write \(\|\cdot\|_{\rm tr}\) for the trace norm. The rank-one change
+has
+\[
+ \begin{aligned}
+ \|\sqrt\alpha(P'-P)M^{-1/2}\|_{\rm tr}
+ &=\left\|\frac{\sqrt\alpha c}{2i\sqrt{d_x}}G_{:x}u_x\right\|_{\rm tr}\\
+ &\lesssim \sqrt{\alpha\|G\|}\,\sqrt m/t .
+ \end{aligned}
+\]
+Here \(\|\sqrt{td_x}G_{:x}\|_2\le\sqrt{\|G\|}\) by
+\eqref{anderson:heat-ward}. Since
+\(\|\sqrt\alpha PM^{-1/2}\|\le1\), expanding the difference
+of Gram matrices and using \eqref{anderson:heat-move} gives
+\(\|Z\|_{\rm tr}\le t^{2000}\). This estimate needs no lower
+bound on the smallest singular value of \(P\).
+
+By the pivot estimates and \eqref{anderson:heat-ward},
+\[
+ \begin{aligned}
+ \|v\|_2^2
+ &=\frac{\Im G_{xx}}{d_x}-t|G_{xx}|^2
+           -\frac{t}{d_x}\sum_{j\in\mathcal C}d_j|G_{jx}|^2,\\
+ \|v\|_4^4&\lesssim H,\qquad \|v\|_2\lesssim1 .
+ \end{aligned}
+\]
+From \(\Im(r_x/A_x)=d_x(1+t|r_x|^2)/|A_x|^2\) and
+\eqref{anderson:heat-moments} we deduce
+\[
+ (\mathbb E_x|c|^2)\|v\|_2^2=1+O(\epsilon_x),\qquad
+                \epsilon_x=|U_x|+r_*t .
+\]
+Indeed \(G_{xx}=(r_x+U_x)/A_x\), and the subtracted terms are
+\(O(r_*t)\) by the live entry bound. With \(m\le8\ell\) and
+\(\|gu_x\|_{\rm tr}\lesssim m/\sqrt t\), equations
+\eqref{anderson:heat-moments} and \eqref{anderson:heat-score-update}
+now give
+\begin{equation}\label{anderson:heat-d0}
+ \begin{gathered}
+ \|D_0\|_{\rm tr}\lesssim\ell/t,\qquad
+ \|\mathbb E_x D_0\|_{\rm tr}\lesssim\ell\epsilon_x,\qquad
+ \mathbb E_x\|D_0\|_{\rm tr}^2\lesssim\ell^2/t .
+ \end{gathered}
+\end{equation}
+For the mean of the cross term we used the signed mean of \(c\).
+Both inverses \( (I+D_j)^{-1}\), \(j=0,1\), have norm at most two
+for small \(t\). Also \(\|Y\|^2\le1+C\ell/t\), and
+\(\|Y_{i:}\|_2^2\lesssim\ell\), because \(|cv_i|\lesssim\lambda\)
+by the passive bound or the far tail. Define \(\widehat m_i'\) by
+the last line of \eqref{anderson:heat-score-update} with \(D_0\)
+in place of \(D_1\). The inverse difference has trace norm at most
+\(4\|Z\|_{\rm tr}\), whence
+\begin{equation}\label{anderson:heat-zerror}
+ \sum_{i\in R'}|m_i'-\widehat m_i'|\lesssim t^{2000},\qquad
+ |m_i'-\widehat m_i'|\lesssim\ell t^{2000}.
+\end{equation}
+For the sum take the absolute diagonal sum after multiplication
+by \(Y,Y^*\) and bound it by the trace norm of that product.
+
+\subsection{The maximum score}
+
+Track the normalized changes \(L_i=(m_i'-m_i)/\ell\) for \(i\in R'\),
+putting zero at the heat removing \(i\) and subsequently. Only changes
+at heats enter this record. Up to additive \(O(t^{1900})\) errors
+from \eqref{anderson:heat-zerror},
+\begin{equation}\label{anderson:heat-row-score}
+ \begin{aligned}
+ |\mathbb E_x L_i|&\lesssim
+    \sqrt t(|U_x|+t)|v_i|+|v_i|^2+\ell\epsilon_x
+                +\ell |v_i|/\sqrt t+\ell^2/t,\\
+ \mathbb E_x |L_i|^2&\lesssim |v_i|^2+\ell^2/t .
+ \end{aligned}
+\end{equation}
+In fact the unnormalized change before correcting the inverse is
+\[
+ q_i=\|Y_{i:}\|_2^2-m_i
+     =2\Re(c v_i u_x u_i^*)+|c|^2 |v_i|^2 m .
+\]
+Equation \eqref{anderson:heat-moments} gives the first two terms
+for the mean of \(q_i/\ell\), and its second moment is
+\(O(|v_i|^2)\) by \(|cv_i|\lesssim\lambda\). For the correction
+\(f_i=\widehat m_i'-\|Y_{i:}\|_2^2\), expand
+\[
+ (I+D_0)^{-1}=I-D_0+D_0^2(I+D_0)^{-1}.
+\]
+The linear term at the old row, divided by \(\ell\), has mean
+\(O(\ell\epsilon_x)\). Replacing the old row by \(Y_{i:}\)
+there costs at most \(C|v_i|\mathbb E_x(|c|\|D_0\|_{\rm tr})\),
+which is \(O(\ell |v_i|/\sqrt t)\) by Cauchy--Schwarz.
+The normalized remainder in mean and the normalized correction
+in second moment cost \(O(\ell^2/t)\) by \eqref{anderson:heat-d0}.
+
+For a fixed row, over primaries before departure
+\(\sum_x |v_i|^2\lesssim t^{.32\delta}\)
+by \eqref{anderson:heat-pivots} or the far tail. Hence the sum of
+absolute means in \eqref{anderson:heat-row-score} is bounded by a
+constant times
+\[
+ \begin{aligned}
+ &t^{.29\delta}+t^{.32\delta}
+          +\ell\sqrt{Nt^{-1+.26\delta}}+\ell N r_*t\\
+ &\hspace{20mm}+\ell\sqrt{Nt^{.32\delta}/t}+N\ell^2/t=o(1).
+ \end{aligned}
+\]
+This uses \eqref{anderson:heat-budget} and Cauchy--Schwarz.
+The second moments sum to \(O(t^{.32\delta}+N\ell^2/t)
+=O(t^{.32\delta})\) since \(2e-e_h=.0034\).
+
+For the martingale bound truncate nearby late primary reversals
+within \(2t^{-\chi}\) of \(i\) as for the physical rows. The raw
+jump is at most \(C(|cv_i|+\ell/t)+O(t^{1900})\) by
+\eqref{anderson:heat-score-update} and \eqref{anderson:heat-d0}.
+Thus truncation costs \(O(t^{1-2a-3\chi})\) total predictable bias,
+and the retained jumps are \(O(t^\theta+\ell/t)\).
+By \eqref{anderson:heat-vector} at threshold \(1/10\), the centered
+retained primary sums on every prefix and every row stay below that
+threshold outside a tail of at most \(\exp(-t^{-10^{-10}})\).
+
+Actual nearby reversals including extras cost at most
+\(C(B+1)(\lambda+\ell/t)\). Far extra reversals cost
+\(C(t^{-10^{-9}}+1)(t^\theta+\ell/t)\). At nonreversing extras
+\(|c|\lesssim1\), hence \(\|D_0\|_{\rm tr}\lesssim\ell/\sqrt t\)
+by \eqref{anderson:heat-cross} and \eqref{anderson:heat-score-update}.
+Their combined cost is \(O((t^{-.005}+1)(\sqrt t+\ell/\sqrt t))\).
+The sum of normalized heat changes on each prefix of a surviving
+row is consequently at most \(1/3\) in absolute value, for sufficiently
+small \(\lambda,t\). Between any two prefixes it is at most \(2/3\).
+At initialization, at a representative change or just as a parameter
+decrease pauses, the scores are at most \(2\ell+t^{2500}\).
+Until the next such event this excludes reaching \(4\ell\), even
+within a queue. The argument controls all scores through the joint
+first stop.
+
+\subsection{A drift bound for the number of queries}
+
+Put
+\[
+ \mathcal A=\sum_{i\in R}m_i,\qquad
+ \mathcal P=\sum_{i\in R}m_i^2,\qquad
+ \Phi=\mathcal P-10\ell\mathcal A .
+\]
+Since \(\mathcal U^*\mathcal U\preceq I\), one always has
+\(\Phi\ge-10\ell r_*\). At any legal prestate \(\Phi\le0\).
+Decreasing a parameter cannot increase \(\Phi\) because each score
+is then nondecreasing and at most \(2\ell\). Representative moves
+cost less than \(t^{2000}\) in total by
+\eqref{anderson:heat-score-move} and the bounds on site and level counts.
+
+We claim that at a heat, including the prospective output that might
+trigger a stop,
+\begin{equation}\label{anderson:heat-drift}
+ \mathbb E_x\Delta\Phi\le
+ \begin{cases}
+ -\ell^2+C\ell^2 t^{-.014\delta}(|U_x|+t)
+                                      &\text{at a primary},\\
+ C\ell^2 t^{-.014\delta}              &\text{at an extra}.
+ \end{cases}
+\end{equation}
+By \eqref{anderson:heat-zerror} and the row bound after
+\eqref{anderson:heat-d0}, suppressing \(Z\) costs \(O(\ell t^{2000})\)
+in this estimate. With \(Z=0\), cyclicity of trace and
+\(Y^*Y=\mathcal U^*\mathcal U+D_0\) give
+\[
+ \Delta\mathcal A=\operatorname{tr}
+       \big((I-\mathcal U^*\mathcal U)(I+D_0)^{-1}D_0\big).
+\]
+The expectation is \(O(\ell\epsilon_x+\ell^2/t)\) by expanding
+to first order and using \eqref{anderson:heat-d0}.
+
+For \(\Delta\mathcal P\) the lost square contributes \(-m^2\).
+The remaining change is
+\[
+        \sum_{i\in R'}\big(2m_i(q_i+f_i)+(q_i+f_i)^2\big).
+\]
+We detail the bounds because the linear term in \(c\) has little
+exponent margin. Its mean contribution in \(\sum_i m_i q_i\)
+is at most
+\[
+ \begin{aligned}
+ &C\sqrt t(|U_x|+t)\sqrt\ell
+                   \left(\sum_i m_i^2 |v_i|^2\right)^{1/2}\\
+ &\qquad\le C\sqrt t(|U_x|+t)\ell(r_*\ell H)^{1/4}.
+ \end{aligned}
+\]
+Use the contraction \(\mathcal U^*\) on the vector with entries
+\(m_i v_i\), then Cauchy--Schwarz with
+\(\sum_i m_i^4\lesssim r_*\ell^3\) and \(\sum_i |v_i|^4\lesssim H\).
+Relative to \(\ell^2\), the exponent of the coefficient of
+\(|U_x|+t\) is \((\delta-3e-\nu)/4>-.014\delta\).
+The quadratic term in \(\sum_i m_i\mathbb E_x q_i\) and the sum
+\(\sum_i\mathbb E_x q_i^2\) together cost at most
+\[
+ C\left(\ell\sqrt{r_*\ell H}+\ell^2 H/t\right)=o(\ell^2).
+\]
+Indeed \(|u_x u_i^*|^2\le m m_i\),
+\(\sum_i m_i |v_i|^2\lesssim\sqrt{r_*\ell H}\), and
+\(\mathbb E_x |c|^4\lesssim1/t\). Both savings are strict since
+\(\delta>e+\nu\).
+
+For \(\sum_i m_i\mathbb E_x f_i\), take the term linear in \(-D_0\)
+first at the old rows. It costs \(O(\ell^2\epsilon_x)\) since
+\[
+ \|\mathcal U_{R':}^*\operatorname{diag}(m_i)_{i\in R'}
+                      \mathcal U_{R':}\|\lesssim\ell .
+\]
+Replacing these rows by \(Y\) in that term costs at most
+\[
+ C\ell^{3/2}\mathbb E_x(|c|\|D_0\|_{\rm tr})
+      \lesssim\ell^{5/2}/\sqrt t=o(\ell^2),
+\]
+using \(\|Y-\mathcal U_{R':}\|\lesssim |c|\sqrt\ell\)
+and the bounded norms of both matrices. The higher order terms
+and \(\sum_i\mathbb E_x f_i^2\) cost at most
+\(C\ell\mathbb E_x\|D_0\|_{\rm tr}^2\lesssim\ell^3/t\).
+For the squares, set \(D'=(I+D_0)^{-1}-I\). Then
+\[
+ \sum_i|Y_{i:}D'Y_{i:}^*|^2
+  \le\max_i\|Y_{i:}\|_2^2\,\|YD'\|_{\rm HS}^2
+  \lesssim\ell\|D_0\|_{\rm tr}^2 .
+\]
+Use \((q_i+f_i)^2\le2q_i^2+2f_i^2\). Since \(r_*t=o(1)\)
+and \(m\ge2\ell\) at a primary, the lost square absorbs all
+\(o(\ell^2)\) errors with room. At an extra \(U_x\) is bounded
+and \(-m^2\le0\). This proves \eqref{anderson:heat-drift}.
+
+\subsection{Duration and simultaneous probability}
+
+Condition on any reached prefix of the prescribed simulation before
+termination. Through the prospective last heat, the total positive
+error in \eqref{anderson:heat-drift}, divided by \(\ell^2\), is
+bounded pathwise by
+\[
+ C t^{-.014\delta}
+ \big(\sqrt{N t^{-1+.26\delta}}+Nt+t^{-.005}+1\big)
+       =o(r_*/\ell).
+\]
+Here \eqref{anderson:heat-budget} applies before each primary,
+and the extra count includes the possible crossing slot. The first
+term has order \(t^{-1-.00064}\), whereas \(r_*/\ell=t^{-1-e-\nu}\).
+Keep the prospective value of \(\Phi\) on a stop, without rolling it
+back in this calculation. Iterating conditional expectations over at
+most \(N\) steps, using the lower bound \(-10\ell r_*\), the
+nonpositive starting value and the deterministic costs of moving
+parameters and representatives, bounds the conditional expected
+remaining number of primaries by \(Cr_*/\ell\). Increasing \(C\)
+also covers all extras. This applies even immediately before any
+of the numerical caps.
+
+At successive multiples of \(\lceil2Cr_*/\ell\rceil\) queries,
+conditional Markov bounds the probability of continuing for another
+such block of queries by \(1/2\). Thus the probability of reaching
+\(N\) without an earlier stop is at most
+\[
+       C'\exp\big(-c t^{-(e_h-e-\nu)}\big).
+\]
+The exponent is positive. This argument uses the filtration of
+reached prefixes only.
+
+\begin{proof}[Conclusion of the proof of
+              Proposition~\ref{anderson:heat-result}]
+If a first numerical failure occurs before a priority spatial stop,
+one of the count, concentration or duration bounds above must have
+failed. Indeed the diagonal argument excludes the pre-query stop
+using only earlier tests, and the row and matrix estimates exclude
+physical failures using the bounds through that prestate. The score
+argument uses the same prestate and includes the prospective answer.
+These estimates have slack for the stated tests at all changes of
+representative. The combined numerical failure probability for a
+prescribed list is at most \(\exp(-t^{-10^{-11}})\) for small \(t\).
+Taking a union over at most \(\exp(C(1+\log(1/t))^2)\) lists gives
+the claimed probability on the entire input interval. No independence
+between lists is required. On a successful interval transfer all
+physical records by \eqref{anderson:heat-move} and use the completion
+estimate at the actual energy. The far endpoint estimates follow from
+the location bound and the two active tail arguments. This proves
+all the assertions.
+\end{proof}

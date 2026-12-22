@@ -1,0 +1,107 @@
+\section{Horizons with a variable step}\label{qd:horizons}
+
+\subsection{Why the step has to vary}
+
+A horizon $m$ of the construction ends at the clock
+$t_m=\sigma^2q^m/(1-q^m)$.
+With a fixed step $q$ these final clocks form a sequence whose consecutive ratios tend to
+$q$. A resolvent with a constant damping $\eta$ can then be compared with a final clock only up to a
+bounded factor, which is not enough to identify a limit. We keep the step
+constant within one horizon and let it vary from one horizon to the next. In this way each
+horizon is an ordinary horizon of Section~\ref{qd:input} and ends in the true fair signs,
+and no estimate for one stage has to be proved again.
+
+\begin{lemma}\label{qd:reach}
+Let $0<\alpha<\beta<1$, let $\mathcal Q$ be a dense subset of $(\alpha,\beta)$, and let
+$q_*\in(\alpha,\beta)$ and $\sigma,\varepsilon>0$. For all sufficiently small $s>0$
+there are $q\in\mathcal Q$ with $|q-q_*|<\varepsilon$ and an integer $m>1/\varepsilon$ such that
+the final clock $t_m=\sigma^2q^m/(1-q^m)$ satisfies $|t_m/s-1|<\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+We have $t_m=s$ exactly when $q^m=h$ with $h=s/(\sigma^2+s)$. Choose
+$m$ such that $h^{1/m}$ is as close to $q_*$ as possible. Since $\log h^{1/m}=(\log h)/m$ and
+$m\asymp|\log h|$, consecutive values of $h^{1/m}$ near $q_*$ differ by $O(1/m)$, so
+$|h^{1/m}-q_*|=O(1/m)$. Choose $q\in\mathcal Q$ with $|q-h^{1/m}|\le m^{-2}$. Then
+$q^m=h\,(1+O(1/m))$ and $t_m=s\,(1+O(1/m))$. If $s\to0$ then $m\to\infty$.
+\end{proof}
+
+\subsection{Uniform constants}
+
+Proposition~\ref{qd:construction} gives constants for each single step $q$, and so will the
+sweep estimate of Section~\ref{qd:sweep}. We need constants that are uniform along a
+sequence of steps. One could follow every constant through the construction
+and check that it is locally bounded in $q$. The following argument makes this unnecessary.
+
+Call a set $\mathcal Q\subset\mathbb R$ \emph{fat} in an open interval $V$ if $\mathcal Q\cap V'$ is
+not meagre for every nonempty open $V'\subset V$. A fat set is dense in $V$ and remains fat when a meagre
+set is removed.
+
+\begin{lemma}\label{qd:baire}
+\begin{enumerate}
+\item If a set that is fat in $V$ is the union of sets $\mathcal Q_1\subset\mathcal Q_2\subset\cdots$, then some
+$\mathcal Q_N$ is fat in some nonempty open interval $V'\subset V$.
+\item Let $\mathcal Q$ be fat in $V$, and let $f_1,f_2,\ldots$ be functions from $\mathcal Q$ to
+$\mathbb N$. There is a meagre set $Z\subset V$ with the following property. For each $q_*\in V\setminus Z$ there
+are open intervals $V_1\supset V_2\supset\cdots$ containing $q_*$, numbers $N_i$ and sets
+$\mathcal Q\supset\mathcal Q_1\supset\mathcal Q_2\supset\cdots$ such that $\mathcal Q_i$ is fat in $V_i$ and
+$f_i\le N_i$ on $\mathcal Q_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Some $\mathcal Q_N$ is not meagre. Let $O$ be the union of all open
+intervals with rational endpoints in which $\mathcal Q_N$ is meagre. Then $\mathcal Q_N\cap O$ is
+meagre. So $V\setminus O$ is not nowhere dense and, being relatively closed, contains a nonempty open
+interval $V'$. In every open subset of $V'$ the set $\mathcal Q_N$ is not
+meagre.
+
+(ii) Put $O_0=V$ and $\mathcal Q_0=\mathcal Q$. Suppose that $O_{i-1}$ is a dense open subset of $V$ and that on
+each component $V'$ of $O_{i-1}$ a set $\mathcal Q_{i-1}(V')\subset\mathcal Q\cap V'$ is given that is fat in $V'$. By (i),
+applied in all open subintervals, the open subintervals $V''$ of components in which
+$\{q\in\mathcal Q_{i-1}(V'):f_i(q)\le N\}$ is fat for some $N$ have a dense union. Choose a maximal disjoint
+family of them. Its union $O_i$ is dense, since otherwise the family could be enlarged. Let
+$Z=\bigcup_i(V\setminus O_i)$. For $q_*\notin Z$ let $V_i$ be the component of $O_i$ that contains
+$q_*$, with its set and its bound.
+\end{proof}
+
+\subsection{The order of the choices}\label{qd:order}
+
+We now fix all parameters. The order matters, because the exceptional sets of
+Section~\ref{qd:law} depend on the parameters chosen before.
+\begin{enumerate}
+\item[(1)] The compact interval $J$, then $I$ and $w_0$ as in Proposition~\ref{qd:construction}.
+\item[(2)] The constant $C_0$ in the stored reset \cite[Section 6]{qd:companion}, which fixes the number of iterations, enters stored
+values. We need the same value for all steps. For $q\in(1-w_0,1)$ let $C_0(q)$ be the least admissible integer value. By
+Lemma~\ref{qd:baire}(i) there is an integer $C_0$ with $C_0(q)\le C_0$ on a set of steps that is fat in some interval. Fix this $C_0$. It is admissible for all these steps, since
+every larger value is allowed. Now, for the construction with this $C_0$, let $N(q)$ be the least integer such that all constants
+of Proposition~\ref{qd:construction} can be taken at most $N(q)$ and all thresholds at
+least $1/N(q)$. A second application of Lemma~\ref{qd:baire}(i) gives an integer $N$, an interval
+$(\alpha,\beta)\subset(1-w_0,1)$ with $\beta<1$, and a set $\mathcal Q$ of steps with $N(q)\le N$ that is fat
+in $(\alpha,\beta)$.
+\item[(3)] Countably many further constants are needed, one for each finite list of measurement rows in
+Section~\ref{qd:sweep}. Lemma~\ref{qd:baire}(ii) gives a meagre set
+$Z\subset(\alpha,\beta)$.
+\item[(4)] The threshold $\sigma_0>0$, depending on $J$ and $N$. Then $\sigma\in(0,\sigma_0)$.
+\item[(5)] The limit step $q_*\in(\alpha,\beta)$, outside $Z$ and outside a countable set that depends
+on $\sigma$. The point $q_*$ need not belong to $\mathcal Q$.
+\item[(6)] The factor $\kappa\in(\frac{15}{16},1)$, outside a countable set that depends on
+$\sigma$ and $q_*$. The same $\kappa$ is used at all horizons.
+\item[(7)] The sequence of horizons: steps $q_n\to q_*$, numbers of stages $m_n\to\infty$, and
+sides $L_n$, such that for each $i$ all but finitely many $q_n$ belong to the set $\mathcal Q_i$ of
+Lemma~\ref{qd:baire}(ii), such that $4\beta^{m_n}\le\frac9{16}\sigma^2$ for all $n$, which is the condition on the horizon in Proposition~\ref{qd:construction}, uniformly in the step, and such that the final clocks $T_n$ have the following property. For each $\varepsilon>0$ and all sufficiently small $s>0$ there is an $n$ with
+$|T_n/s-1|<\varepsilon$.
+\item[(8)] The first stage $j_0$ of the analysis, large enough that finitely many inequalities of
+the form $Ct_{j}^{a}\le\frac14$ hold from there on.
+\end{enumerate}
+A sequence as in (7) exists. Apply Lemma~\ref{qd:reach} with $\varepsilon=1/i$ and with the set $\mathcal Q_i\cap V_i$ to
+finitely many numbers $s$ in geometric progression with ratio $1+1/i$, in an interval between two
+consecutive thresholds of that lemma, and enumerate the horizons obtained. The finitely many with a small $m_n$ are omitted. It follows that for each list of
+measurement rows one constant serves all members of the sequence.
+
+Clocks converge at each fixed stage,
+\[
+ t_{n,j}=\frac{\sigma^2q_n^j}{1-q_n^{m_n}}\longrightarrow\tau_j=\sigma^2q_*^j,
+\]
+and the convergence need not be monotone. None of the constants below depends on
+$\kappa$ or on $n$.

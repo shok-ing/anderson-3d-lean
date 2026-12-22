@@ -1,0 +1,619 @@
+\section{A single realization for all energies}\label{anderson:replay}
+
+We now pass from the estimates at a specified trial input to events
+that cover an entire energy interval. Two issues are important.
+An interval can depend on earlier replies at the very site to be
+queried. Also, a failure in a remote tile must not force all local
+estimates to pay for the size of the torus. We keep the full history
+leading to each local input and count these histories with their
+probabilities.
+
+Number a sweep by its \emph{ending} index \(j\), so the ordinary
+clock is \(t_{j-1}\) and the clearing clock is \(t_j\). Let
+\[
+ j_*=\max\{j:z_j\le z_m/2\},\qquad W_j=t_j^{-K_0}.
+\]
+Here \(W_j\) is a radius, distinct from the entries \(W_{ij}\).
+For all sufficiently large \(m\) we have \(1\le j_*<m\).
+We condition throughout on the common grid translation, uniform on
+the finite torus. All bounds will be uniform in that translation.
+Write \(\mathcal B(x,r)\) for a torus ball.
+
+\begin{proposition}\label{anderson:replay-result}
+For sufficiently small disorder there is a discard event
+\(\mathcal D_m\) of probability \(O(t_m^{A_{\rm tail}/2-61})\).
+Off this event, simultaneously for all \(E\in I\) outside a
+deterministic finite set, the algorithm ends with every terminal at
+its true value and every active site coupled at its last report.
+Its active set \(A(E)\) satisfies \eqref{anderson:mask} with
+\(V_i=t_m r_i\) on \(A(E)\) and zero elsewhere.
+
+For \(4n+4<L_m\) and every site \(x\) there is one event
+\(Y_{m,n}(x)\supseteq\mathcal D_m\) for the whole interval, with
+\begin{equation}\label{anderson:replay-path}
+\begin{aligned}
+ \mathbb P(Y_{m,n}(x))\le \mathbb P(\mathcal D_m)
+  &+C n^{3-(1-2a-3u)/(3u)}\\
+  &+C n^{3-A_{\rm tail}/(2(1+e_h))}.
+\end{aligned}
+\end{equation}
+Off \(Y_{m,n}(x)\), every forward path of \(n\) steps from \(x\)
+meets \(A(E)\) at each of the indicated energies.
+\end{proposition}
+
+\subsection{Counting histories on open intervals}
+
+Use a finite directed graph in layers. A vertex receives the stored
+outputs of a fixed set of predecessors. Each output is constant on
+the cells of a finite partition of \(I\) into open intervals up to
+endpoints. The \emph{input cells} of the vertex are the nonempty
+intersections of one output cell from each direct predecessor. A
+vertex without predecessors has input \(I\). Keep every inherited cut,
+even between identical records.
+
+The random variables used by the graph are a finite array of
+independent coordinates of finite range. On an input cell a vertex
+may query them adaptively and cut the current cell into children.
+Each choice, including each subdivision, may use the input and all
+replies on the current branch. Each child inherits this history.
+No decision can use replies obtained only in a sibling. Reading a
+coordinate twice gives the same reply. At a fixed energy the graph
+is evaluated in order through the layers, each vertex using its own
+input cell for the calculation. In particular it does not use the
+smaller intersection that a later vertex might form.
+
+\begin{lemma}\label{anderson:replay-count}
+Suppose vertex \(v\) has at most \(b_v\) output cells per input
+cell on every assignment. Define
+\[
+ T_v=b_v\Big(1+\sum_{u\to v}T_u\Big).
+\]
+List the possible input cells of \(v\) together with their complete
+ancestral histories. For any fixed subcollection of this list, assume
+the probability of a specified failure anywhere on the input cell,
+with its history fixed and all unread coordinates given their original
+product law, is at most \(p_v\) for each member. Then the probability
+of such a failure on some occurring member is at most
+\begin{equation}\label{anderson:replay-sum}
+                p_v\Big(1+\sum_{u\to v}T_u\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A history records the evaluation of each strict ancestor once at a
+common point of the input cell. Include its own input and output
+intervals, the route of cuts, the queries and all replies, even
+those of a failed attempt. All of these are constant on the input
+cell since every intervening vertex retains every cut. There are
+only finitely many assignments. Thus the point may be taken outside
+the endpoints for all assignments at the earlier layers.
+
+For a listed interval and history let \(C\) be the cylinder fixing
+exactly the replies in that history. Occurrence of the listed pair
+implies \(C\). Conversely, under any completion of the unread
+coordinates, traverse the earlier layers at the chosen point.
+Induction gives the same intrinsic input interval at each ancestor.
+Along its route the same comparisons, replies and cuts follow.
+Subdivisions on other branches cannot enter the resulting output
+interval. Thus the complete listed pair occurs on \(C\). In
+particular conditioning on an occurring pair leaves every unread
+coordinate with its original independent law.
+
+For one assignment the output cell count at \(v\) is at most \(T_v\)
+by induction, since refinement on the real line adds at most the
+sum of the predecessor endpoint counts. The sum of the indicators
+of the cylinders over the full list is exactly the input cell count,
+bounded by \(1+\sum_{u\to v}T_u\). Taking expectations and summing
+\(p_v\mathbb P(C)\) over the subcollection proves
+\eqref{anderson:replay-sum}. The cylinders for different cells
+may overlap.
+\end{proof}
+
+\subsection{The local graph}
+
+Use all physical sign and flip coordinates of
+Section~\ref{anderson:design}. For each ordinary trial, indexed by
+its stage and tile, attach an independent random order and list of
+auxiliary signs, independent also of all physical coordinates. The
+order can be generated by independent uniform ranks among the
+remaining slots, exposed one at a time. Reuse the same coordinates
+at that label for all energies. Locate the private coordinates
+at a fixed corner of the tile. Global exact parameters serve
+for proofs of the bounds and are never passed through the graph.
+
+For each ordinary color take one layer of tile trials followed by
+a layer of site updates collecting the writes. The entire calculation
+for a tile is within distance \(O(t^{-6})\) of its corner at clock
+\(t=t_{j-1}\). This includes the tested rows, the extended potential
+space, the padded cut, the guards, the exploration and the failure
+enlargement. Boxes of the same color are disjoint. The promotion
+of provisional sites is a site operation at sweep end. Use one
+site layer per iteration of each stored reset, taking the old values
+simultaneously within \(O(t_j^{-4})\) of each site. All zero-distance
+classes meeting the specified neighborhoods can be found within
+these radii, with enlarged constants, by Lemma~\ref{anderson:metric}.
+
+At clearing use one potential trial vertex at each lattice site.
+Use the same pending snapshot at all these vertices. At a pending
+site explore the component formed at distance threshold \(t_j^{-8}\)
+until exhaustion or discovery of \(\lfloor t_j^{-\nu}\rfloor+1\)
+distinct sites. This takes information only out to distance
+\(C t_j^{-8-\nu}\), including the last neighbor search. An exhausted
+eligible component acts only at its least member in a fixed torus
+ordering. An oversized component makes no edits. The acting vertex
+uses its snapshot cut and the procedure of
+Proposition~\ref{anderson:heat-result}. Different acting components
+are separated by more than \(t_j^{-8}\), so their actual contacts
+and writes are disjoint. A following site layer collects the writes,
+including pending marks on failures. Schedule the second reset at
+every stage through \(j_*\), even when there are no acting cores.
+This avoids any dependence of a local operation on whether a
+remote vertex acts.
+
+For all layers use deterministic neighborhoods containing every
+possible input and write. Include as predecessors all earlier
+vertices that could have read a physical coordinate the current
+vertex can read, found by overlap of the possible contact regions.
+Retain their cuts along the current branch, even if the only
+additional information needed is the history of a query. Inactive
+vertices pass through the prescribed records without removing cuts.
+Two vertices of the same layer can have overlapping potential read
+regions. At a common energy they never make conflicting physical
+queries, by the color and snapshot rules. They make their decisions
+without consulting one another.
+
+These rules give at most \(t_j^{-C}\) direct predecessors for each
+vertex at stage \(j\). Indeed there are \(O_w(1+z_j)\) stages up
+to \(j\) by \eqref{anderson:schedule}, each with \(O_w(1+z_j)\)
+layers, and all direct predecessors are within \(t_j^{-10}\) of
+the vertex for small disorder. A clearing trial with all its internal
+steps counts here as one vertex. Following paths in this graph
+therefore puts every possible seed of a vertex at \(y\), including
+all ancestral seeds, in
+\begin{equation}\label{anderson:replay-radius}
+ \mathcal B(y,t_j^{-11})\subseteq\mathcal B(y,W_j/10).
+\end{equation}
+The factor \(C_w(1+z_j)^2\) in the maximum path length
+is absorbed by the extra power of \(1/t_j\).
+
+Initialization and each layer of a reset have at most a polynomial
+number of subdivisions per input, by Sections~\ref{anderson:start}
+and~\ref{anderson:reset}. Before an ordinary trial makes any new
+query, use the polynomial subdivision of Section~\ref{anderson:sweep}
+for oscillation at most \(t^{6000}\) of the entering cut active
+inverse. The trial, including any deterministic auxiliary search,
+then uses one representative per subinterval with no further cuts.
+The clearing vertex contributes at most
+\(\exp(C(1+z_j)^2)\) output cells per input including failed cells.
+Consequently the recursion of Lemma~\ref{anderson:replay-count}
+gives
+\begin{equation}\label{anderson:replay-complexity}
+                 \log T_v\le C_w(1+z_j)^3.
+\end{equation}
+In fact we may bound the sum over predecessors by their number
+times their largest bound. Each ordinary or reset layer then adds
+\(O_w(1+z_j)\) to the maximum logarithm, and the single clearing
+layer adds \(O_w((1+z_j)^2)\) per stage.
+
+At each layer, and at each internal depth of a clearing, choose
+representatives by a deterministic fraction of each interval.
+Avoid all earlier cut endpoints for \emph{all} assignments of the
+seeds and the principal spectra of the possible true Hamiltonians.
+This is possible recursively since the finite collection of
+possible intervals at this point is already specified, and only
+finitely many fractions are forbidden. This convention makes the
+representative a function of the interval without information about
+which other cuts actually occurred. For the final assertion call
+energies outside all such endpoints and excluded spectra admissible.
+Taking the union also over the possible grid translations gives a
+finite deterministic exceptional set at this horizon.
+
+\subsection{Conditional laws and the two uses of comparison}
+
+The graph so far describes the intended calculations on legitimate
+inputs. We may complete it on ill-defined local inputs by fixed
+default outputs. Impose deterministic caps on radius, number of
+contacts, depth of subdivision and number of children at each split
+according to the preceding bounds, using a default before a cap
+would be exceeded. Each cap is enforced on the current operation
+along the branch, without inspecting other branches. For the
+ordinary and reset subdivisions one can bound the number of roots
+before making any new query. For clearing use the bounds on the
+initial subdivision, each subsequent split and the number of levels
+in Section~\ref{anderson:heat}. The resulting graph always has the
+stated bounds. We show next that defaults do not affect the required
+operations, including a first failing trial.
+
+Consider an input cell and its ancestral history. By
+Lemma~\ref{anderson:replay-count}, all unqueried coordinates have
+the product law on its cylinder. On any single continuation the
+same argument applies to each prefix of new queries. In the ordinary
+trial the assignment of auxiliary sites is made before reading any
+private rank. Thus the next slot is uniform among those remaining,
+including slots that will be skipped, and an auxiliary sign used
+there is fair. To use the physical laws we must also check which
+parts of each site path are still unread.
+
+\begin{enumerate}
+\item At the start of sweep \(j\) a nonpending active site is coupled,
+and has exposed precisely through report \(j-1\), with report zero
+at initialization. Within the sweep a coupled update advances the
+exposure to \(j\). A site converted provisionally keeps the physical
+report at \(j-1\) and the same exposure even after its numerical
+auxiliary update. These statements concern the evaluated branch.
+\item A coupled root is outside the \(10BR\) guard of hard pending
+sites at tile entry. Even the exploration stopped at an excess
+remains within \(3BR\) of the root, since its first \(B+1\) centers
+are connected by links of length at most \(R\). It cannot reach a
+hard pending site. It may query a provisional site with its saved
+report, a coupled site before or after its slot, or the reversing
+root after its one-step reply. In each case the rest of the physical
+path is unread. Skip duplicate requests. For a root at its last
+report the continuation is empty.
+\item The sites queried in an accepted exploration become terminals.
+If the tile fails, all contacts, including those of a
+prospective excess, are in the tile or its \(3BR\) enlargement.
+After restoring the numerical input, these surviving sites become
+hard pending. The auxiliary search uses no physical randomness.
+Later trials cannot use these compromised posteriors for centered
+updates. At sweep end the surviving provisional sites also become
+pending.
+\item At the clearing snapshot, every active exterior site within
+\(2t_j^{-4}\) of an eligible core is nonpending by the separation
+rule. Its report has index \(j\) with no later exposure. Read
+the true core values first, reusing retained answers. These
+additional core replies leave the exterior suffixes independent.
+A prescribed branch inside the clearing chooses each new exterior
+site using only this information and earlier replies on the branch.
+Each such site is queried once, and no other core can query it.
+Success makes these contacts terminal. Failure leaves all contacts
+and the core pending, even if their numerical values were restored.
+\end{enumerate}
+
+This proves the exposure assertion by induction. It gives the
+one-step centered increments of variance \(wt_{j-1}\) in the
+ordinary trial and the conditional law of each longer request by
+the report martingale. In particular it gives \eqref{anderson:heat-law}
+at each clearing pivot. In following a prescribed list of children
+one stops if the next child is absent. No estimate conditions on
+the list being realized, on any other energy's answers or on avoiding
+a spatial alarm.
+
+To justify the inputs at a representative, induct through the layers
+up to and including stage \(j_*\), simultaneously for all assignments.
+The inductive assertion is the deterministic one at the current
+step of Sections~\ref{anderson:sweep}, \ref{anderson:heat}
+and~\ref{anderson:commit}, with \eqref{anderson:stage} at completed
+stages. It holds at every energy outside the exclusions made so far,
+starting with Section~\ref{anderson:start}. There are two different
+comparisons.
+
+\emph{Bounding the probability of a local rejection.}
+For one prescribed input history, fix any completion of the other
+coordinates. At a representative the earlier calculations in the
+ancestry are reproduced by the cylinder argument. The inductive
+assertion supplies a legal exact state on the full torus. A tile
+can be taken first in its color and a clearing uses the common
+snapshot. Fix this compatible state for the comparison. All earlier
+possible readers of the paths required by this trial occur in the
+ancestry. Hence past calculations there have used no part of a
+physical suffix still needed for a fresh reply. The input to the
+stored trial is the same over the entire cylinder. Its random
+calculation can be compared to the trial on this fixed state with
+independently sampled unread coordinates.
+
+In the ordinary case compare up to the first local rejection,
+using exactly the same discrete choices and answers in both trials.
+The bounds in Proposition~\ref{anderson:matrix-result} apply through
+the prospective step at a first global crossing. Before a priority
+count alarm, the inner estimates imply passage of the stored tests,
+including the divisor at that step, by Section~\ref{anderson:sweep}.
+Conversely every passing prefix gives the outer estimates, excluding
+an earlier global crossing. Thus a numerical rejection before a
+priority count alarm requires failure of the inner bounds. This
+gives probability at most \(\exp(-t_{j-1}^{-k/10})\) at the prescribed
+representative. The same comparison with only auxiliary slots,
+and with the conversions required after a failure, guarantees a
+passing choice in the finite search. Its existence uses a
+hypothetical independent order and signs. Its implementation is
+deterministic and makes no new cuts.
+
+For clearing the earlier assertion supplies the required cut bounds
+on the input interval outside the earlier finite exclusions, by
+Section~\ref{anderson:commit}. Conditional on the core replies,
+Proposition~\ref{anderson:heat-result} bounds numerical failure
+anywhere on this entire interval by \(\exp(-t_j^{-10^{-12}})\).
+The bound is uniform in those replies. It already includes the
+sum over possible prescribed lists of children.
+
+\emph{Continuing after the stored decision.}
+For each assignment use its own exact outside data at the actual
+energy of interest. A passing stored trial, possibly the deterministic
+retry, gives the outer bounds through every accepted ordinary prefix
+at this energy, by the comparison on the entire incoming subinterval.
+The deterministic induction in Section~\ref{anderson:sweep} therefore
+continues. For a successful clearing the physical estimates hold on
+the whole output cell. Only those estimates need to transfer. The
+pivot choices at the representative remain fixed. The simultaneous
+commit of Section~\ref{anderson:commit} uses the subset of successful
+cores, reverting failed trials and retaining their information.
+The stored and exact resets of Section~\ref{anderson:reset} restore
+the required bounds. Thus the induction holds on all assignments
+through \(j_*\), irrespective of the number of rollbacks.
+
+Let \(\mathcal N_j(y)\) denote numerical failure of the initial trial
+at a specified label \(y\) somewhere on its open cells, for
+\(j\le j_*\). Use separate labels for ordinary corners and clearing
+anchors. In Lemma~\ref{anderson:replay-count} allow the polynomial
+sum over pre-query subintervals for each ordinary input. Since the
+logarithm in \eqref{anderson:replay-complexity} is polynomial in
+\(1+z_j\), for some fixed \(c,\gamma>0\) we obtain
+\begin{equation}\label{anderson:replay-numerical}
+ \mathbb P(\mathcal N_j(y))\le \exp(-c t_j^{-\gamma}).
+\end{equation}
+Here one may take \(0<\gamma<\min(k/10,10^{-12})\) and decrease
+the disorder threshold. This event is measurable on the seeds in
+\eqref{anderson:replay-radius}. The compatible global state chosen
+for a probability bound is not part of the local decision rule.
+
+\subsection{Local events accounting for new pending sites}
+
+Call a site a new pending site of a failed trial if it is marked
+there, allowing an already pending site to be counted again.
+In particular include every site covered on an ordinary rollback,
+and the entire core and all contacted sites on a clearing failure.
+A provisional site promoted merely because it survived a guard
+will instead be traced to the hard pending site that caused the
+guard.
+
+For a site \(x\) let \(\mathcal U_j(x)\) be the event that at
+least one sign flip occurs there from index \(j-1\) through the
+horizon, starting with the transition from \(j-1\) to \(j\).
+Use the empty event unless \(\lambda>t_j^a\), a deterministic
+condition necessary for either operation in this stage to be late.
+When the condition holds,
+\(q^{j-1}=t_j/(q\lambda^2)\le q^{-1}t_j^{1-2a}\). In particular
+\(j\ge2\) for small disorder. Since
+\(1-\sqrt{1-v}\le v\) on \([0,1]\), the flip formula gives
+\begin{equation}\label{anderson:replay-flip}
+ \mathbb P(\mathcal U_j(x))
+ \le \sum_{h=j-1}^{m-1}p^{\rm flip}_h
+ \le C_w t_j^{1-2a}
+\end{equation}
+in the late case. Here \(1-q^{h+1}\) is bounded below by \(1/2\).
+Every reversal counted by either rule, at any energy, implies
+\(\mathcal U_j\) at that site. This includes an ordinary root
+whose final sign reverses back, as well as a swallowed provisional
+site tested against its saved physical report.
+
+For each lattice center \(y\), let \(\mathcal S_j(y)\) be the event
+that \(B+1\) distinct sites of \(\mathcal B(y,Ct_j^{-\chi})\)
+satisfy \(\mathcal U_j\). Every spatial count failure requires such an
+event. Centers of an acting exploration are removed, so distinct
+counts in a trial involve distinct sites. In an exploration
+interrupted for its own size, the first \(B+1\) centers are within
+\((B+1)\lceil t_{j-1}^{-u}\rceil\) of the root, smaller than
+\(t_j^{-\chi}\) for small disorder. The same localization holds
+with \(t_j\) for an interrupted heat queue. Enlarging \(C\) also
+covers balls in the separate trial counts. By independence across
+sites and a union over choices,
+\begin{equation}\label{anderson:replay-spatial}
+ \mathbb P(\mathcal S_j(y))
+ \le (C_w t_j^{1-2a-3\chi})^{B+1}\le e^{-Pz_j}.
+\end{equation}
+The last inequality follows from the choice of \(B\) in
+Section~\ref{anderson:design}.
+
+For each \(j\le j_*\), use the events
+\(\mathcal N_j(y),\mathcal S_j(y)\) as local failure events.
+There are at most a fixed number per lattice center. Each has
+probability at most \(e^{-Pz_j}\) by
+\eqref{anderson:replay-numerical} and \eqref{anderson:replay-spatial},
+and depends only on seeds within \(W_j/10\) of \(y\). Thus a
+deterministic selection with disjoint support balls has product
+probability, also across stages, conditionally on the grid
+translation. Every new pending site due to a failure lies within
+\(C_B e^{(8+\nu)z_j}\) of a center of one of these events. Indeed
+this bounds the ordinary tile diameter and its rollback enlargement
+as well as the clearing core diameter and contact radii.
+
+\subsection{Tracing pending sites back through the stages}
+
+\begin{lemma}\label{anderson:replay-pending}
+For \(j\le j_*\) and each \(x\), there is an event
+\(\mathcal P_j(x)\), supported on the seeds in
+\(\mathcal B(x,W_j)\), with
+\[
+                 \mathbb P(\mathcal P_j(x))\le e^{-A_{\rm tail}z_j}.
+\]
+It contains the event that \(x\) is pending after clearing at stage
+\(j\) at some admissible energy.
+\end{lemma}
+
+\begin{proof}
+At initialization take the empty event. For \(j\ge1\), let \(r\)
+be the last earlier index with \(z_r\le\alpha_0 z_j\), if one
+exists. We describe a covering by events specified entirely by
+deterministic choices of sites and indices.
+
+Suppose first that \(x\) is pending at the stated time and energy.
+Either a clearing failed at that site, or it belongs to an oversized
+component in the snapshot before clearing. In the former case there
+is a local failure event at stage \(j\). In the latter, starting
+from \(x\), explore a connected collection of
+\(\lfloor e^{\nu z_j}\rfloor+1\) sites of this component. All are
+within \(Ce^{(8+\nu)z_j}\) of \(x\).
+
+Trace each explored site back to the preceding stage. If it was
+itself marked by a failure in this sweep, stop there. If inherited,
+keep the same site. If promoted from a provisional guard, move to
+one hard pending site causing that guard. This site was inherited
+or marked by a failure. In particular only one guard move is needed
+per stage, since provisional guards do not generate guards.
+Continue in this way, stopping also on any earlier failed clearing
+responsible for the current site. The total displacement along any
+such line is bounded by
+\[
+ C_B\sum_{i=1}^j t_{i-1}^{-u}\le C_{B,w}e^{u z_j}.
+\]
+Stop at the pending set immediately after stage \(r\) if that index
+exists and no more recent failure has been encountered. If \(r\)
+is absent or zero, every line must reach a failure since initially
+there are no pending sites.
+
+A failure reached before this stopping index in the backward
+traversal has a local event at an index \(i\le j\) with
+\(z_i>\alpha_0 z_j\) and center within \(W_j/2\) of \(x\). The
+same holds for the direct clearing failure. Include the union
+of all such local events in \(\mathcal P_j(x)\). Their supports
+lie inside \(\mathcal B(x,W_j)\).
+
+It remains to cover the case in which every explored site has
+an ancestor pending at \(r\ge1\). Greedily select ancestors
+separated by more than \(3W_r\). Each selected ancestor excludes
+at most
+\[
+ C_{B,w}(W_r+e^{u z_j})^3\le C'_{B,w}e^{\nu z_j/10}
+\]
+of the distinct explored sites, by the displacement bound and
+\(3\max(K_0\alpha_0,u)=\nu/10\). Consequently one can select
+\(b_j=\lfloor e^{\nu z_j/5}\rfloor\) such ancestors for sufficiently
+small disorder. All lie within \(W_j/2\) of \(x\). Their balls of
+radius \(W_r\) are mutually disjoint and lie in
+\(\mathcal B(x,W_j)\). Include in \(\mathcal P_j(x)\) the union,
+over all deterministic lists of \(b_j\) sites satisfying these
+location and separation conditions, of the intersections of their
+events \(\mathcal P_r\). This completes the recursive definition.
+
+Let \(Z_j=\sup_x\mathbb P(\mathcal P_j(x))\) at the fixed translation.
+The product bound for each deterministic list gives
+\begin{equation}\label{anderson:replay-induct}
+\begin{aligned}
+ Z_j\le {}&C_w(1+z_j)e^{3K_0z_j}e^{-P\alpha_0 z_j}\\
+          &+\big(C e^{3K_0 z_j}Z_r\big)^{b_j},
+\end{aligned}
+\end{equation}
+with the second term omitted for absent or zero \(r\).
+We did not condition on an actual ancestral selection. The first
+term is at most \(\tfrac12 e^{-A_{\rm tail}z_j}\) for small
+disorder by the choice of \(P\). In the second, maximality of \(r\)
+gives \(z_r\ge\alpha_0 z_j-|\log q|\). By induction and
+\(A_{\rm tail}\alpha_0>100K_0\), the base of the power is at most
+\(e^{-K_0 z_j}\) for small disorder. As \(b_j\to\infty\) with
+\(z_j\), this term is also at most \(\tfrac12 e^{-A_{\rm tail}z_j}\)
+uniformly once \(z_0\) is sufficiently large. This proves the lemma.
+\end{proof}
+
+Two more local coverings will be useful. A terminal installation
+by clearing at \(x\) requires a pending site in the incoming snapshot
+within \(t_j^{-4}\) of \(x\). By one backward step as in the lemma,
+this site comes either from the preceding pending set or from a
+failure in the present sweep. In either case the relevant site or
+failure center lies within \(W_j/2\) of \(x\). Taking the union of
+the corresponding \(\mathcal P_{j-1}\) and local failure events
+therefore gives a covering \(\mathcal C_j(x)\) satisfying
+\begin{equation}\label{anderson:replay-clearing}
+\begin{aligned}
+ \mathbb P(\mathcal C_j(x))
+ &\le C e^{3K_0z_j}\big(e^{-A_{\rm tail}z_{j-1}}+e^{-Pz_j}\big)\\
+ &\le e^{-A_{\rm tail}z_j/2}\qquad(1\le j\le j_*).
+\end{aligned}
+\end{equation}
+Here \(z_{j-1}=z_j-|\log q|\). An ordinary installation at \(x\)
+requires a reversal center within \(\lceil t_{j-1}^{-u}\rceil\).
+The union \(\mathcal O_j(x)\) of the events \(\mathcal U_j\)
+in this ball covers it for any \(j\le m\), and
+\begin{equation}\label{anderson:replay-ordinary}
+       \mathbb P(\mathcal O_j(x))\le C_w t_j^{1-2a-3u}.
+\end{equation}
+These are events for all admissible energies at once.
+
+\subsection{The cutoff and the path estimate}
+
+\begin{proof}[Proof of Proposition~\ref{anderson:replay-result}]
+Discard if a site is pending at any admissible energy after stage
+\(j_*\), and subsequently at the first layer with any failure at
+any admissible energy. The global discard decision is external to
+the graph. After \(j_*\) a failing vertex records its failure before
+any default output, and no retry is needed. We must bound a first
+failure without conditioning the site laws on survival.
+
+For each post-cutoff vertex restrict the list of
+Lemma~\ref{anderson:replay-count} to the input histories occurring
+on at least one assignment with no prior discard. Choose one such
+assignment per listed pair. Its earlier exact state is legal at the
+chosen representative by deterministic continuation on accepted
+steps. Indeed previous layers have passed at all admissible energies.
+If a representative is an endpoint of a later subdivision, the
+earlier open cells containing it still have admissible points and
+the same decisions throughout. The earlier comparisons hold there
+since the representative avoids all earlier exclusions. As before
+we can place the trial first in its color. Use this fixed compatible
+state to bound the probability of local numerical failure on the
+\emph{whole} cylinder of the listed pair. The stored input and the
+earlier physical exposures at its possible query sites are identical
+on this cylinder, including completions that would have triggered
+a remote discard. The comparison trial needs no estimate on the
+actual global state of those completions. Consequently
+\eqref{anderson:replay-sum} gives the bound
+\eqref{anderson:replay-numerical} for this subcollection, which covers
+a first numerical failure. A first count failure is covered directly
+by \eqref{anderson:replay-spatial}.
+
+By the pending lemma and a union over the at most \(C L_m^3\)
+labels per stage, the total discard probability satisfies
+\begin{equation}\label{anderson:replay-discard}
+\begin{aligned}
+ \mathbb P(\mathcal D_m)
+ &\le L_m^3 e^{-A_{\rm tail}z_{j_*}}
+    +C_w(1+z_m)L_m^3 e^{-Pz_{j_*}}\\
+ &=O(t_m^{A_{\rm tail}/2-61}),
+\end{aligned}
+\end{equation}
+using \(z_{j_*}\ge z_m/2-|\log q|\) and \(L_m^3\le8t_m^{-60}\).
+Off this event no new pending or auxiliary sites arise after the
+cutoff. All remaining active sites are coupled at their final
+reports and all terminal sites have their true values. The
+compact bounds on \(r_i\) and invertibility in
+Lemma~\ref{anderson:ct} give the first assertions of
+\eqref{anderson:mask} at \(t_m\). The final reset gives
+\(G_{ii}=r_i/A_i\) on the active set by \eqref{anderson:coordinates}.
+Since \(A_i\) is close to one, this proves the diagonal bound as well.
+
+Fix \(x,n\) with \(4n+4<L_m\). For the terminal families of
+Lemma~\ref{anderson:metric} retain only those of nominal size at
+most \(c_*n\), using bounds \(C_Bt_j^{-3u}\) for ordinary families
+and \(C t_j^{-1-e_h}\) for clearing families. We have absorbed the
+fixed clock ratio in the ordinary constant. In the resulting terminal
+metric distances are at least half the ordinary distance minus
+\(n/4\). Each step of a forward path between retained terminals costs
+zero, including a two-edge step, since its two edges touch the
+terminal endpoints. After \(n\) steps the first coordinate has
+advanced by between \(n\) and \(2n\), so the ordinary distance is
+at least \(n\) by the condition on \(L_m\). This rules out a path
+entirely in the retained terminals.
+
+Thus any all-terminal path requires an installation from an omitted
+family within distance \(2n\) of \(x\). Define \(Y_{m,n}(x)\) to be
+the union of \(\mathcal D_m\) and the events \(\mathcal O_j(y)\),
+\(\mathcal C_j(y)\) for \(y\in\mathcal B(x,2n)\) and stages of
+the corresponding omitted types. By \eqref{anderson:replay-clearing}
+and \eqref{anderson:replay-ordinary},
+\[
+\begin{aligned}
+ \mathbb P(Y_{m,n}(x)\setminus\mathcal D_m)
+ &\le C n^3\sum_{C_Bt_j^{-3u}>c_*n} t_j^{1-2a-3u}\\
+ &\quad{}+ C n^3\sum_{\substack{j\le j_*\\ C t_j^{-1-e_h}>c_*n}}
+                         t_j^{A_{\rm tail}/2}.
+\end{aligned}
+\]
+For \(p,b>0\) the sum of \(t_j^b\) over \(C t_j^{-p}>c_*n\)
+is at most \( (C/(c_*n))^{b/p}/(1-q^b)\), by the geometric
+progression. This gives \eqref{anderson:replay-path}. All bounds
+were uniform in the fixed translation, so they hold after averaging.
+\end{proof}
+
+For \(4n+4\ge L_m\) take \(Y_{m,n}(x)\) to be the whole space.
+Both powers of \(n\) in \eqref{anderson:replay-path} are negative.
+Taking first the upper limit as \(m\to\infty\) and then
+\(n\to\infty\) proves Proposition~\ref{anderson:endpoint}.

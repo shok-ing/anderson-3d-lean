@@ -1,0 +1,262 @@
+\section{Propagation under deletion of ports}\label{anderson:forms}
+
+We derive deterministic bounds for a prefix of a sweep assuming estimates
+for the sums of the signed records \eqref{anderson:jl}. We later obtain
+these estimates from local tests. The constants may depend on $w$, except
+in the physical estimates that determine its choice.
+
+\subsection{Fixed spaces and local extension}
+
+For the current ports write $x_i$ for the site of port $i$. Push a
+charge $z$ down to the lattice by adding at each site, padding by zero.
+Use $\Lambda^+(z)$ on the resulting charge. For $b=t_0t$ set
+\begin{equation}\label{anderson:potential}
+ \begin{aligned}
+ \mathcal E_b(f)&=\min_{f_i=\alpha_i+v_{x_i}}
+           \big(\|\alpha\|_2^2+b^{-1}\|\nabla v\|_2^2\big),\\
+ \mathcal E_b^*(z)&=\|z\|_2^2+b\Lambda^+(z),\qquad \sum_i z_i=0 .
+ \end{aligned}
+\end{equation}
+The gradient counts each positive lattice edge once.
+The first form is a squared norm modulo constants. Its dual squared
+norm is the second line, by maximizing
+$2\Re\langle z,f\rangle-\mathcal E_b(f)$ in $\alpha,v$ separately.
+Restricting $f$ cannot increase the first form and extending a charge
+by zero preserves the second. Likewise the inverse form of the Schur
+trace of a connected Laplacian to a nonempty subset equals its original
+inverse form on charges supported there. Minimize the energy over the
+other coordinates first in the dual variational formula. Here connected
+means that the kernel consists of constants.
+
+For any charge and at most two ports per site,
+\begin{equation}\label{anderson:sobolev}
+                  \Lambda^+(z)\lesssim\|z\|_1^{4/3}\|z\|_2^{2/3}.
+\end{equation}
+Indeed split the normalized frequencies at $r\in[L^{-1},1]$. Nonzero
+low frequencies contribute $O(r\|z\|_1^2)$ by shell counting with inverse
+symbol $O(|\xi|^{-2})$ in dimension three. The rest costs
+$O(r^{-2}\|z\|_2^2)$ by Plancherel. Take
+$r=(\|z\|_2/\|z\|_1)^{2/3}$ for nonzero $z$, increasing to $1/L$ if
+necessary at a bounded factor since the dimension is at most $2L^3$.
+In particular $|v_x-v_y|\lesssim\|\nabla v\|_2$ by duality with the
+difference of point masses. Telescoping on coordinate paths gives
+$\sum_x |v_{x+h}-v_x|^2\le |h|_1^2\|\nabla v\|_2^2$. Summing over shifts
+and bounding both $\alpha$ terms separately gives, for $r\ge1$,
+\begin{equation}\label{anderson:translation}
+       \sum_{\operatorname{dist}(x_i,x_j)\le r}|f_i-f_j|^2
+                           \lesssim r^5\mathcal E_b(f).
+\end{equation}
+
+We also need a localized version. Let a cube $Q$ of side $R$ be embedded
+with its fourfold enlargement, and let $v_Q$ be the lattice average.
+For weights $0\le m_i\le M$ on the ports in $Q$ with $\sum m_i\le N$,
+\begin{equation}\label{anderson:local-sobolev}
+ \sum_{x_i\in Q}m_i|f_i-v_Q|^2
+ \lesssim M\|\alpha\|_{2,Q}^2+
+          M^{1/3}N^{2/3}\|\nabla v\|_{2,4Q}^2 .
+\end{equation}
+To estimate the $v$ term, test against $\sqrt{m_i}g_i$ for a unit vector
+$g$, push to the lattice and subtract the constant charge on $Q$ with
+the same total. Its one-norm is at most $2\sqrt N$ and its two-norm is
+$O(\sqrt M)$ by orthogonal projection and bounded multiplicity.
+Apply \eqref{anderson:sobolev} to this corrected charge against
+$v-v_{4Q}$ cut off to zero outside $4Q$, unchanged on $Q$. A cutoff
+of Lipschitz constant $C/R$ gives gradient norm
+$O(\|\nabla v\|_{2,4Q})$ by cube Poincar\'e. The latter follows by
+telescoping the differences in each coordinate separately to give
+$\sum|u-\bar u|^2\le R^2\sum|\nabla u|^2$ on an interval of length $R$,
+and using successive coordinate averages, which are contractions.
+
+For tests on the tile cube $Q_0$ use \eqref{anderson:potential} on its
+initial ports with $v$ on $Q_1=4Q_0$ and gradient charged only on the
+internal edges of $Q_1$. Choose the minimizing linear decomposition
+modulo constants and subtract the mean of $v$ on $Q_1$. Extend $\alpha$
+by zero and cut $v$ off as above. This fixed linear extension to the
+global space has bounded norm and preserves the values on $Q_0$ modulo
+one constant. Conversely the sum of local squared norms of restrictions
+of a global potential is bounded by the overlap of the enlarged cubes
+times its global squared norm, by restricting a minimizing split. These
+facts hold with the same test maps through the entire trial, even when
+some ports disappear.
+
+\subsection{The real comparison}
+
+For port variables write $P,F,D$ as in Section~\ref{anderson:records}.
+The imaginary-part identity of Lemma~\ref{anderson:ct} gives
+\begin{equation}\label{anderson:ward}
+              (FP)_i=P_i+O(\sqrt{b_i}(|U_{x_i}|+t)).
+\end{equation}
+Indeed with the full normalized Green diagonal the sum on the left is
+$\sqrt{b_i}|A_{x_i}|\Im G_{x_ix_i}$. This uses total remaining mass
+$t_j/t$ at each physical site $j$, where $t_j$ in this expression denotes
+its local clock. Use \eqref{anderson:coordinates}, the formula for
+$\Im(r/A)$ and the $O(\sqrt{b_i}t)$ cost of changing the same-site
+entries. In particular at an exact stage boundary, with one port of
+mass one, $|K|p\le(1+Ct)p$ entrywise. The weighted Schur test and
+symmetry give $\|K\|\le1+Ct$.
+
+Use subscripts $\mathrm{phys}$ for the physical quantities entering a sweep
+and $0$ for those immediately after duplication.
+Let \(M_i=p_i(F_{\rm phys}p)_i=p_i^2(1+O(t))\). For initial duplicated
+charges \(z\), put \(z_{\Sigma i}\) equal to their sum at physical site
+\(i\). Then
+\begin{equation}\label{anderson:duplicate}
+ X_0(z)=X_{\rm phys}(z_\Sigma)+
+ \sum_i M_i^{-1}\left(\sum_{x_j=i}|z_j|^2/b_j-|z_{\Sigma i}|^2\right).
+\end{equation}
+Indeed write the potential as site averages \(\bar f_i=\sum_{x_j=i}b_j f_j\)
+plus fluctuations. The energy is \(D_{\rm phys}(\bar f)+\sum_i
+M_i\sum_{x_j=i} b_j |f_j-\bar f_i|^2\). Maximizing the dual functional
+proves \eqref{anderson:duplicate}. The parenthesis is nonnegative and gives
+a broad comparison and the sharp upper estimate with diagonal
+\((1+t^k)P_i^{-2}\), since \(M_i^{-1}\le(1+t^k)p_i^{-2}\) for small \(t\).
+
+Each real record $L_1$ is a survivor correction. Pad it with zeros on
+all earlier losses. A conversion leaves all conductances between
+distinct physical sites unchanged, since their weights use
+$\Im r_i\Im r_j|G_{ij}|^2$ times the masses and $t$. It changes the
+edge between its own ports by $O(t)$. The sum of these disjoint changes
+is $O(t)\mathcal E_b$ in absolute form, since the lattice part of $f$
+cancels at one site. Suppose that the partial sum of the padded $L_1$
+is bounded in absolute form by $\epsilon\mathcal E_b$ with
+$\epsilon=O(t^{a_*/2})$. Then the current $D$ is the trace of $D_0$
+perturbed by the entire sum, including conversions, \emph{inside} the
+trace. In fact each correction can be moved before all earlier
+eliminations because its rows and columns vanish at those pivots.
+The perturbed form on the starting space is connected and relatively
+within $1+O_w(\epsilon+t)$ of $D_0$ in both directions. By trace duality
+the same relative comparison holds for $X$ against $X_0$ on surviving
+neutral charges. Throughout the sweep $p_i$ is unchanged apart from
+relative $O(t^{5000})$ at conversion. Thus on every such prefix
+\begin{equation}\label{anderson:prefix-sharp}
+ \begin{aligned}
+ D(f)&\asymp_w\mathcal E_b(f),\\
+ X(z)&\le(1+O_w(t^k))\sum_i P_i^{-2}|z_i|^2+C_w t\Lambda^+(z).
+ \end{aligned}
+\end{equation}
+
+At a full sweep only reserves remain. The physical output charge form is \(q
+X_{\rm out}\), because \(P_{\rm res}=\sqrt q\,p_{\rm new}\) and \(T_{\rm
+res}=h_{\rm new}\). The unperturbed target for a physical survivor charge
+\(z\) is
+\begin{equation}\label{anderson:reserves}
+                    qX_{\rm phys}(z)+w\sum M_i^{-1}|z_i|^2 .
+\end{equation}
+Zero padding of entirely lost sites is understood. The lattice coefficient
+\(t_0 t\) becomes \(t_0qt\) and the sharper \(C't\) becomes \(C'qt\). The
+broad lower and upper diagonal constants follow by convex combination,
+enclosing the \(M_i^{-1}\) among the fixed constants. The sharp diagonal
+coefficient in \eqref{anderson:reserves} is at most \(1+qt^k+O(t)\) relative
+to \(p_{\rm new}^{-2}\). Subsequent relative errors of size
+\(O_w(t^{a_*/2})\), \(a_*/2>k\), can be paid from \((q^k-q)t^k\) with \(w\)
+fixed. Broad errors and those affecting \(C'\) are summable by \(\sum_j
+t_j^\alpha\le t_0^\alpha/(1-q^\alpha)\) for fixed \(\alpha>0\).
+
+\subsection{The three-step return}
+
+Suppose at a prefix that $|U_i|\lesssim t^{a_*}$, $H_i\lesssim H$,
+at least half the torus remains active, and
+\eqref{anderson:prefix-sharp} holds. Then for the port kernel and
+for the physical off-diagonal kernel $F^\circ$ respectively,
+\begin{equation}\label{anderson:cubic}
+           (F^3)_{ii}\lesssim_w t^kH,\qquad
+              ((F^\circ)^3)_{xx}\lesssim_w t^kH .
+\end{equation}
+Indeed fix a port $i$ and set $f_j=F_{ij}/P_j$,
+$A_{jk}=P_jF_{jk}P_k$, $M=\operatorname{diag}(A\mathbf1)$.
+We have $D=M-A$ and $M_{jj}/P_j^2=1+O(t^{a_*})$ by
+\eqref{anderson:ward}. Subtract the $M$-weighted mean $\bar f$ from
+$f$ to get $g$. Since row sums are bounded and the sum of squares in
+a row of $F$ is $O(H)$, including the $O(t^2)$ same-site terms,
+$|\bar f|\lesssim_w L^{-3}$ and the neutral charge $z=Mg$ satisfies
+$\|z\|_1\lesssim_w1$, $\|z\|_2^2\lesssim_w H$. Test at $g$ in the
+dual variational formula and apply \eqref{anderson:sobolev} to get
+\[
+ \begin{aligned}
+ \langle g,Mg\rangle+\langle g,Ag\rangle
+ &\le X(z)\\
+ &\le (1+O_w(t^k))\langle g,Mg\rangle+C_w t H^{1/3}.
+ \end{aligned}
+\]
+Since $A\mathbf1=M\mathbf1$, restoring the mean costs $O_w(L^{-3})$
+in $\langle f,Af\rangle=(F^3)_{ii}$. Now $tH^{1/3}+L^{-3}\lesssim t^k H$.
+Restricting the nonnegative triple sum to the reserve at each site
+gives the second assertion with the factor $q^{-3}$.
+
+\subsection{Complex comparison in a common choice of phases}
+\label{anderson:phase}
+
+The initial port matrix is $QK_{\rm phys}Q^T$, where $Q$ is the real
+isometry $v\mapsto(\sqrt w\,v,\sqrt q\,v)$. At each conversion the
+current matrix changes to $CKC+E$ with diagonal $C$ equal to one off
+the converted sites, and value $c_i=\ell_i/A_i$ on both ports of each
+converted site. The square in $K$ accounts for this factor. We have
+$|c_i-1|=O(\lambda)$, $\big||c_i|-1\big|=O(t^{5000})$ and $E$
+consists of disjoint same-site blocks of norm $O(t)$, from the
+diagonal convention. No site converts twice in a sweep.
+
+For a prefix let $C_*$ be the product of all conversions, with each
+extended by the identity to the full port space. It is the lift of a
+physical diagonal $D_c$. Write $C_{\rm past}$ for the product of the
+conversions up to the record being considered. Assume
+\[
+       \left\|\sum C_{\rm past}^{-1}J C_{\rm past}^{-1}\right\|
+                       \le\epsilon=O(t^{a_*/2}).
+\]
+Then the matrix at the prefix end is given by
+\begin{equation}\label{anderson:phase-schur}
+ \begin{aligned}
+  I-K_{\rm out}
+   &=\operatorname{Schur}_{\rm lost}
+          (I-QD_c K_{\rm phys}D_c Q^T-\mathcal R),\\
+  \|\mathcal R\|&\le(1+Ct^{5000})\epsilon+Ct .
+ \end{aligned}
+\end{equation}
+Indeed, solely in this algebraic calculation, replace each intermediate
+matrix by its congruence under the product of the conversions still to
+occur. At a deletion all those factors equal one on the eliminated set.
+Thus the Schur identity for $I-K$ holds with the new record
+$C_* C_{\rm past}^{-1}J C_{\rm past}^{-1}C_*$. At a conversion the
+two versions differ by the same block correction $E$, as all later
+conversions avoid these sites. Such corrections over the whole prefix
+have disjoint supports. Each correction, padded by zero on lost
+coordinates, can be inserted before all earlier eliminations.
+This proves \eqref{anderson:phase-schur} without predicting the set
+of future conversions in any probability estimate.
+
+Write $\mathcal T_V(R)=I-\operatorname{Schur}_V(I-R)$. If
+$\|(I+R)/2\|\le\rho_1<1$, all principal blocks of $I-R$ have inverse
+norm at most $[2(1-\rho_1)]^{-1}$ by a geometric series. Given
+survivor data $v$, extend to $u$ with $(Ru)_V=u_V$. Then
+$(Ru)_{V^c}=\mathcal T_V(R)v$. Applying the shifted norm bound to
+$u$ and canceling the squared deleted norm gives
+\[
+                 \|(I+\mathcal T_V(R))/2\|\le\rho_1 .
+\]
+The map $\mathcal T_V$ is Lipschitz on this ball with constant depending
+only on $\rho_1$, by the block formula and inverse difference identity.
+In particular if $\rho=.9$ bounds the initial physical shifted norm,
+\eqref{anderson:phase-schur} gives a shifted prefix bound
+$\rho+O(\lambda+\epsilon+t)$, since the complement of the range of
+$Q$ has initial shifted eigenvalue $1/2$. We may take
+$\rho_1=(1+\rho)/2$ for all these operations.
+
+At the full sweep endpoint first set $\mathcal R=0$. Eliminate both
+ports on every entirely lost site $V$. Splitting the two ports into
+the isometry direction and its orthogonal complement leaves the
+duplication of $T=\mathcal T_V(D_c K_{\rm phys}D_c)$. Next eliminate
+the first ports everywhere else. The resulting matrix is
+\[
+             qT+wqT(I-wT)^{-1}T=qT(I-wT)^{-1}.
+\]
+For $B_T=(I+T)/2$, its shift is
+\[
+ \frac{I+qT(I-wT)^{-1}}2
+       =[wI+(1-2w)B_T][(1+w)I-2wB_T]^{-1}.
+\]
+Since $\|B_T\|\le\rho+O(\lambda)$, the limiting upper bound on this
+norm is $[w+(1-2w)\rho]/[1+w-2w\rho]$, strictly below $\rho$ by
+$w(1-\rho)(2\rho-1)/(1+w-2w\rho)$. Restoring $\mathcal R$ costs
+$O(\epsilon+t)$ by the Lipschitz estimate for the full eliminated set.
+Thus for fixed $w$ and sufficiently small disorder the shifted bound
+improves by a fixed positive amount at every sweep end.

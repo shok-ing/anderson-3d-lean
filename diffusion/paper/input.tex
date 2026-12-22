@@ -1,0 +1,312 @@
+\section{The construction and its modified rules}\label{qd:input}
+
+This paper has to be read together with the companion paper \cite{qd:companion}. We
+do not repeat its estimates. We rerun its construction with modified decision
+rules, and we state every modified rule, the estimates that it touches, and the
+reason why each of them still holds. The outcome is a variant of the construction
+in \cite{qd:companion}, and not the same construction with one more parameter. For
+this reason the theorems of \cite{qd:companion} about its algorithm cannot simply be
+quoted. A reader who wants to check the construction needs the text of
+\cite{qd:companion} with the changes (R0) to (R9) below.
+
+Numbers such as ``\cite[Lemma 3.2]{qd:companion}'' refer to the version of the
+companion paper at the tag \texttt{v1} of the repository of the code, see the bibliography.
+
+Some letters are used in both papers with different meanings. In this section, in Appendix~\ref{qd:induction} and wherever an exponent
+of \cite{qd:companion} is quoted, the letters $\beta,a,s,k,\eta,\chi,u,e$ have their meaning from \cite[(2)]{qd:companion}, unless another meaning is given on the spot. The factor $\kappa$ of our rules has nothing to do with the coordinate $\kappa_i=a_i+1/r_i$ of \cite{qd:companion}, which we write
+out.
+
+\subsection{What is quoted}\label{qd:quoted}
+
+We use the notation of \cite[Section 2]{qd:companion}: the exponents
+$\delta,\eta,\beta,a,\chi,\nu,u,e,e_h,s,a_*,k$, the schedule
+$\lambda^2=\sigma^2/(1-q^m)$, $t_j=\lambda^2q^j$, the reports, the active and
+terminal sites, the coordinates $A_i,W_{ij},U_i,p_i$, the kernels $h,F,K$, and the
+quantities $S_i,H_i$. From \cite{qd:companion} we take the following.
+\begin{enumerate}
+\item \emph{A theorem.} \cite[Theorem 1.1]{qd:companion}: for a suitable
+interval $I\supset J$ and all small $\sigma$ the spectrum of $H_\sigma$ in $I$ is
+almost surely purely absolutely continuous, and $I$ lies in the spectrum. We use it in three places only. It makes
+$\mu_\psi$ and $\nu_\sigma$ absolutely continuous on $I$, it gives nonzero
+spectral projections in Corollary~\ref{qd:cor}, and it enters the
+proof that $D$ is positive (Section~\ref{qd:abel}). This theorem is about $H_\sigma$ and does
+not mention the algorithm, so no modification of rules concerns it.
+\item \emph{Deterministic facts} that do not depend on decision rules: the terminal
+metric \cite[Lemma 3.1]{qd:companion}, the bounds for the damped inverse
+\cite[Lemma 3.2]{qd:companion}, the comparison of a cut with the full torus
+\cite[(9)]{qd:companion}, the summation of tails \cite[Section 3.3]{qd:companion}, the
+initial state \cite[Proposition 4.1]{qd:companion}, the comparison of forms
+\cite[Section 5]{qd:companion} and the reset \cite[Lemma 6.1]{qd:companion}. The clauses on stored data and on
+subdivisions in \cite[Proposition 4.1 and Lemma 6.1]{qd:companion} are excepted. For them see (R4) and (R5).
+\item \emph{Estimates for one trial}: the ordinary trial
+\cite[Proposition 7.1]{qd:companion}, the passage from local tests to global bounds
+\cite[Section 8]{qd:companion}, the clearing trial
+\cite[Proposition 9.1]{qd:companion} and the commit of clearings
+\cite[Section 10]{qd:companion}.
+\item \emph{The induction over stages}: the count of histories
+\cite[Lemma 11.2]{qd:companion}, the pending sites
+\cite[Lemma 11.3]{qd:companion}, and the conclusion
+\cite[Proposition 11.1]{qd:companion}, including the path estimate
+\cite[(74)]{qd:companion}.
+\end{enumerate}
+Items (iii) and (iv) depend on the rules. We need them for the modified rules, in the
+following form.
+
+\begin{proposition}\label{qd:construction}
+Let $J\subset(-6,6)$ be compact. There are an open interval $I\supset J$ with
+$\overline I\subset(-6,6)$ and a number $w_0\in(0,\tfrac14)$ with the following property. For
+each $q\in[1-w_0,1)$ there are finite constants and a threshold
+$\sigma(q)>0$ such that, for every $\kappa\in[\tfrac{15}{16},1]$, every
+$0<\sigma<\sigma(q)$ and every horizon $m$ with $4q^m\le\frac9{16}\sigma^2$, the
+construction with step $q$ and with the rules \textup{(R0)} to
+\textup{(R9)} satisfies the bounds stated in
+\cite[(5), (18)--(20), Propositions 7.1, 9.1 and 11.1, Lemma 11.3]{qd:companion}
+at every energy of $I$ outside a finite set. The constants do not depend on
+$\kappa$, on $\sigma$ or on $m$.
+\end{proposition}
+
+The rest of this section gives the rules and, for each rule, the estimates that it affects. The proof of the proposition is written out in
+Appendix~\ref{qd:induction}. In (R2)
+to (R9) the letter $\kappa$ always denotes the same number. The reason for this factor is
+explained in Section~\ref{qd:law}: for all but countably many values of $\kappa$ none of the
+comparisons is a tie in the limit of long horizons. The factor enters answers to
+questions only, and never a stored value.
+
+The formal proof implements the
+rules with small differences in constants and in presentation, which are listed in
+Subsection~\ref{qd:leandiff}. The arguments below and in the appendix are written for the
+construction as described in the companion paper.
+
+\subsection{Two general remarks}
+
+\begin{lemma}\label{qd:greedy}
+Let $K$ be a compact interval and $\mathcal P$ a property of closed subintervals of $K$ that
+passes to closed subintervals. Suppose that for some integer $n\ge0$ all $2^n$ equal parts of
+$K$ have the property, and take the least such $n$. Going from left to right,
+join consecutive parts to a block as long as the block has the property. If
+$S\subset K$ is a finite set such that every closed subinterval of $K$ whose interior does not
+meet $S$ has the property, then there are at most $2|S|+1$ blocks.
+\end{lemma}
+
+\begin{proof}
+A block that is not the last, together with the first part of the next block, does
+not have the property. Its interior therefore contains a point of $S$. A given point
+is contained in the interior of at most two of these enlarged blocks.
+\end{proof}
+
+We call these blocks the \emph{greedy cells} of $K$ for $\mathcal P$. They
+replace partitions of the companion paper whose endpoints are roots of polynomials. The
+greedy cells are defined by finitely many yes-or-no questions, and Lemma~\ref{qd:greedy}
+bounds their number by that of the old cells. For inputs that come from a legal state an integer $n$ as in the lemma always
+exists below, because the properties compare a continuous function on $K$ with a
+positive number. The construction is also evaluated on other inputs, for which \cite[Section 11]{qd:companion} prescribes default outputs. We do the same: if no such $n$
+exists, or if the number of blocks exceeds the bound proved for legal inputs, the vertex gives the default output.
+
+The second remark concerns real energies. By \cite[Lemma 3.2]{qd:companion} the damped
+inverse exists at \emph{every} real energy, and the compression to active sites satisfies the
+stated bounds there. The same holds for the full cut inverse of
+\cite[(52)]{qd:companion}. Finite exceptional sets in \cite{qd:companion} serve
+to avoid endpoints of energy cells and eigenvalues of undamped matrices. The latter are
+not needed below.
+
+\subsection{Geometry}
+
+\paragraph{(R0) The grid.} The companion paper takes a uniform random translation of the
+grid of tiles and proves all bounds uniformly in it. We fix the translation to be zero. The side $L$ of
+the torus, the side of a tile and the number of residues per coordinate that define
+the colors are powers of two, and $L$ is the largest, so the colored grid is
+periodic on the torus. A translation by a multiple of the color period of all stages up to $j$ is
+an exact symmetry of the construction through stage $j$. No estimate is affected.
+
+\paragraph{(R1) The order of sites.} At several places the companion paper allows any fixed
+rule of selection: the coding of the permutation of slots of a tile, the
+enumeration of auxiliary orders and signs after a failure, the queue of a clearing
+trial, the choice among sites with equal claims, and the acting site of a pending component
+(``its least member in a fixed torus ordering''). We use one rule. A finite set $Q$ of
+sites of diameter less than $L/4$ has a lift to $\mathbb Z^3$ that preserves distances. It is unique up to a
+translation, and lexicographic order on the lift gives an order on $Q$ that does not depend
+on the lift. All selections use this order, and $\operatorname{first}(Q)$ is the first
+site. The sets that occur have diameter at most $Ct^{-8-\nu}$, which is less than
+$L/4$ for small $\sigma$ since $L\ge t_m^{-20}$. The rule commutes with all translations of the torus and does not
+depend on $L$. The proofs in \cite{qd:companion} hold for every such rule.
+
+\subsection{Representative energies}
+
+\paragraph{(R2) Midpoints.} Decisions on an energy cell are made at a representative
+energy. The companion paper takes a fraction of the cell that avoids all earlier cuts for all
+assignments of the random variables, and the spectra of the possible true Hamiltonians. This
+choice depends on a finite list that changes with the horizon. We take the midpoint of the
+cell.
+
+\emph{Affected}: the comparison of a stored trial with an exact trial in
+\cite[Section 8, ``Two implications at a possible crossing'']{qd:companion}, in
+\cite[Section 11, ``Conditional laws and the two uses of comparison'']{qd:companion} and in
+the part of the proof of \cite[Proposition 11.1]{qd:companion} that follows the cutoff. There
+a legal exact state on the full torus is needed that has the
+stored data of the given input history, and \cite{qd:companion} takes it at the representative energy. A midpoint $e$ may be an endpoint of a cell
+of some other vertex, and then the induction supplies no state at $e$. It is enough to take the exact state at another energy $E'$ of the same
+subinterval, outside a finite set. The stored trial is run at $e$ and the exact trial at $E'$. The comparison in \cite[Section 8]{qd:companion} allows two different energies
+of one subinterval, because the entering matrices of the cut vary by at most $t^{6000}$ on it. This is carried out in
+Subsection~\ref{qd:indrep}. A clearing trial uses stored data only. Its
+estimates need the entry bounds
+\cite[(48)]{qd:companion} only off a finite set, as stated there, and the bounds extend to all energies of the cell by continuity.
+
+\subsection{The ordinary sweep and the resets}
+
+\paragraph{(R3) Tests of a tile.} In the table \cite[(7)]{qd:companion} we replace each upper
+bound by the same bound divided by $\kappa$. Thus the test on $S_i$ reads
+$S_i\le t^{r-d}/(2\kappa)$, and the last one reads
+$\|(I+G^0_{SS}D_S)^{-1}\|\le t^{-100}/\kappa$. The two count alarms compare integers and do not change.
+
+\emph{Affected}: both implications between local tests and exact bounds in
+\cite[Section 8]{qd:companion}. (a) The inner bounds of an exact trial must imply the
+tests. They are one quarter of the displayed bounds, respectively $t^{r-d/2}$ and
+$t^{-80}$, and the comparison error is $t^{1000}$. Since $\kappa\le1$, the new tests
+are weaker than the old ones, and the implication remains. (b) Accepted tests must imply the
+outer bounds. These allow twice the displayed bounds and we have
+$1/\kappa\le16/15$. For $S_i$ the companion paper uses $S_i\le.6\,t^{r-d}$ on tested rows, and
+$\frac{16}{15}\cdot\frac12+o(1)<.6$. In the comparison after \cite[(45)]{qd:companion} one of the two inverse factors is now at most
+$\frac{16}{15}t^{-100}$, and the other one still at most $2t^{-100}$. The probability estimate \cite[Proposition 7.1]{qd:companion}
+is about the exact trial and its inner bounds, and does not change.
+
+\paragraph{(R4) Cuts before a trial and in a reset layer.} The companion paper cuts the current energy interval at
+level equations of the real and imaginary parts of the entries of a cut inverse, with mesh
+$\varepsilon=t^{6000}/(4n)$ before a trial and $\varepsilon=t^{10000}$ in a reset
+layer. We use instead the greedy cells for the property that the real and
+the imaginary part of each of these entries varies by at most $\kappa\varepsilon$ on the
+interval.
+
+\emph{Affected}: the oscillation bound and the number of cells. The oscillation is at most
+that of the companion paper since $\kappa\le1$. For the number apply Lemma~\ref{qd:greedy} with
+$S$ equal to the level cuts for the mesh $\varepsilon/2$. Between two consecutive ones each part varies by at most
+$\varepsilon/2\le\kappa\varepsilon$. The set $S$ is polynomially large in $1/t$ by
+the count of roots in \cite[Sections 6 and 8]{qd:companion}. Hence the complexity bound
+\cite[(77)]{qd:companion} holds with another constant.
+
+\paragraph{(R5) The initial mesh.} At the start we divide $I$ into $2^n$ equal parts, with the least $n$ for
+which $|I|2^{-n}\le\kappa t_0^{5004}$, and store on each part the solution of
+\cite[(10)]{qd:companion} at the midpoint. This solution is Lipschitz in $E$ with constant $O(t_0^{-2})$, so
+the stored value is accurate to $t_0^{5000}$. The number of parts is
+polynomial in $1/t_0$.
+
+\subsection{The clearing trial}
+
+We use the notation of \cite[Section 9]{qd:companion}. The initial matrix of the trial is $G^0$, the matrix with
+the core installed is $G^\sharp$, the scores are $m_i$ with parameters $b$ and
+$\alpha=\rho\tau$, and $\ell=t^{1+e}$, $H=t^{1+\delta}$, $N=\lfloor t^{-1-e_h}\rfloor$, $r_*=t^{-\nu}$, $\tau_0=1$, $\tau_1=t^{64}$,
+$\tau_{j+1}=\tau_j^2$.
+
+\paragraph{(R6) Initial cells.} The companion paper first divides the input interval into bands according to
+the distance to the spectrum of the initial matrix. We take the greedy cells for the property
+\[
+ |K'|\le\kappa\qquad\text{and}\qquad |K'|\,\sup_{E\in K'}\|G^0(E)\|\le\kappa\,t^{5900}
+\]
+of a closed interval $K'$, and set $\rho=|K'|$ on such a cell and on all its descendants.
+
+\emph{Affected}: the bounds $\rho\|G^0\|\le t^{5900}$ and
+$\operatorname{osc}G^0_{A_0A_0}\le t^{5800}$, and the number of initial cells. The first bound
+holds by definition. The second follows from it as before, by the resolvent identity and the two outer
+restrictions to active sites. No later argument uses a lower bound for $\rho$. An integer $n$ as
+in Lemma~\ref{qd:greedy} exists since
+$\|G^0(E)\|\le\exp(t^{-1.06})$ at every real energy, by \cite[(52)]{qd:companion}. For the number take
+for $S$ the endpoints of the cells in \cite{qd:companion}, which are polynomially
+many. On such a cell $|K'|\le t^{6000}d_0$ and
+$\|G^0\|\le2n/d_0$, so it has the property.
+
+\paragraph{(R7) Children.} Let a cell at level $j$ be finished up to $\tau=\tau_{j+1}$, and put
+$\alpha=\rho\tau_{j+1}$. Divide the cell into $2^n$ equal parts with the least $n$ for which their length is at most
+$\kappa\alpha$. A part is a \emph{child} if
+$\sup\|G^\sharp\|>\kappa/\alpha$ on it, where the norm is infinite at an energy at which the inverse
+does not exist. Maximal unions of consecutive parts that are not children are the
+\emph{exits}. The trial finishes on exits and continues on children at level $j+1$.
+
+\emph{Affected}: the completion argument \cite[(60)]{qd:companion}, the number of cells,
+and the end of the recursion. The completion argument uses
+$\alpha\max(\|G\|,\|G^\sharp\|)$ only through its boundedness, which bounds the blocks of the
+stacked matrix there. We have $\alpha\|G\|\le t^{5500}$ by \cite[(58)]{qd:companion}
+and $\alpha\|G^\sharp\|\le\kappa\le1$ on exits. A child contains an energy at which the distance to the spectrum of the completed matrix
+is at most $2n_0\alpha/\kappa$, where $n_0\le t^{-30}$ is the size of the cut. So it lies within
+$2n_0\alpha/\kappa+\kappa\alpha$ of the real part of an eigenvalue. If the
+cell was divided at all, the parts are longer than $\kappa\alpha/2$, and there are at most
+$Cn_0^2$ children. There is at most one more exit than there are children. This is why the exits are
+merged, since the number of parts need not be polynomial. The length of a child is at most
+$\rho\tau_{j+1}$, as the score comparison \cite[(59)]{qd:companion} requires. For
+$\tau_{j+1}\le\exp(-2t^{-1.06})$ there are no children by \cite[(52)]{qd:companion}. Thus the number of levels is
+$O(\log(1/t))$ and the bound $\exp(C(1+\log(1/t))^2)$ for the number of intervals remains.
+
+\paragraph{(R8) Tests of the clearing trial.} We multiply the following upper bounds of
+\cite[Section 9, ``Numerical tests'']{qd:companion} by $\kappa$: the two passive bounds
+\cite[(56)]{qd:companion}, which become $2\kappa A_\circ$ and $2\kappa A_\circ H^{1/4}$; the block tests, that is,
+\cite[(50)]{qd:companion} with prefactor $\kappa$; the budget \cite[(57)]{qd:companion}, which becomes
+$\kappa t^{-1+.26\delta}$; and the bounds for the scores, which become
+$4\kappa\ell$ at block boundaries and $8\kappa\ell$ inside a block. In the diagonal test each entry
+is projected to the closed disk of radius $t^{.31\delta}$, as in the companion paper, and the sum of squares of the residuals is tested against
+$\kappa t^{-1+.58\delta}$. The radius does not contain $\kappa$, so that $\kappa$ stands only on one side of each comparison. The limits on counts, on contacts and on reversals compare integers and do not change.
+
+\emph{Affected}: the claim that a trial which stops numerically must violate one of the
+probability estimates. An accepted trial satisfies the old bounds since $\kappa\le1$. Conversely the
+proof of \cite[Proposition 9.1]{qd:companion} gives, off its exceptional event, bounds with room.
+The passive quantities are at most $A_\circ(1+o(1))$ as the disorder tends to zero, and
+$2\kappa\ge\frac{15}8$. The block quantities are at most $\frac1{16}+o(1)$ times the bounds in \cite[(50)]{qd:companion}. The sum in the budget is $o(t^{-1+.26\delta})$. The
+scores are treated with the next rule.
+
+\paragraph{(R9) Pivots and motion of the parameters.} The companion paper heats a site of maximal score when
+the maximum is at least $2\ell$, and lowers $b$ and $\tau$ continuously until this
+happens. We proceed as follows. At the current parameters a site is \emph{hot} if
+$m_i\ge2\ell/\kappa$. If there are hot sites, heat the first one in the order (R1). If there is none, move the
+parameters, with the fixed ratio $\varrho=\frac{19}{20}$. While $b>0$, go to $(\varrho^kb,\tau)$ with the least $k\ge1$ for
+which this point has a hot site, and if there is no such $k$ go to $(0,\tau)$. Once $b=0$, go to
+$(0,\max(\varrho^k\tau,\tau_{j+1}))$ with the least $k\ge1$ for which there is a hot site, and if
+there is none go to $(0,\tau_{j+1})$, where the level ends.
+
+\emph{Affected}: every place where the companion paper uses that the scores are at most $2\ell$
+when the parameters rest.
+\begin{enumerate}
+\item \emph{Scores after a move.} With the matrix $M$ of \cite[(54)]{qd:companion} we have
+$M(\varrho b,\tau)\succeq\varrho M(b,\tau)$ and
+$M(0,\varrho\tau)\succeq\varrho M(0,\tau)$. A step of ratio $\varrho$ multiplies each score by at most
+$1/\varrho$. Before the last step no site was hot. So after a move all scores are at most
+\[
+ \frac{2\ell}{\kappa\varrho}\le 2\cdot\frac{16}{15}\cdot\frac{20}{19}\,\ell<2.246\,\ell<\tfrac94\ell .
+\]
+If no $k$ exists while $b>0$, the scores at $(0,\tau)$ are at most $2\ell/\kappa$ by continuity.
+\item \emph{End of a level.} Instead of $2\ell+t^{2500}$ the scores are at most
+$\frac94\ell+t^{2500}$ on the whole cell. The completion argument uses only
+$m_i\lesssim\ell$, and the constants in \cite[(51)]{qd:companion} change.
+\item \emph{The maximum score.} The argument in \cite[Section 9, ``The maximum score'']{qd:companion} bounds the
+normalized change of a score between two prefixes by $\frac23$, off its exceptional
+event. Starting from at most $\frac94\ell+t^{2500}$ the scores stay below
+$2.92\,\ell+t^{2500}$, and the tests allow $4\kappa\ell\ge3.75\,\ell$.
+\item \emph{The drift.} For $\Phi=\sum m_i^2-10\ell\sum m_i$ a move of the
+parameters increases every score within $[0,\frac94\ell]$, where
+$x^2-10\ell x$ decreases. So a move does not increase $\Phi$. At a primary heat the drift bound
+\cite[(71)]{qd:companion} uses that the heated score $m_x$ is at least $2\ell$, for the term $-m_x^2$. This holds since
+$2\ell/\kappa\ge2\ell$. Apart from this the derivation of \cite[(66)--(71)]{qd:companion} uses that all scores are at most $8\ell$ and that $\sum m_i\le r_*$, which gives
+$\sum m_i^4\le Cr_*\ell^3$. That the heated site has maximal score is not used.
+\item \emph{Termination.} Each interruption heats a site and there are fewer than $N$ heats.
+Between two interruptions the search is over a finite set in $\tau$. In $b$ it is over an infinite sequence, but takes at most one
+step to $(0,\tau)$.
+\end{enumerate}
+
+All other rules, constants, caps and exponents are those of \cite{qd:companion}. In particular
+integer sizes such as $\lceil t^{-u}\rceil$ and the choice of $L_m$ do not
+change. Their jumps are treated in Section~\ref{qd:law} by the choice of the step.
+
+\subsection{What the later sections use}\label{qd:used}
+
+We record the consequences in the notation of this paper. Let $\mathcal D_m$ be the event on which the
+construction is discarded. Then $\mathbb P(\mathcal D_m)=O(t_m^{A_{\rm tail}/2-61})$, a power of
+$t_m$ that can be made as large as we like. Off this event and outside a finite set of energies, at each stage boundary
+$j\le m$ there are an active set $D_j$, decreasing in $j$, a diagonal
+$W=t_jr$ on $D_j$ with $r$ in a fixed compact subset of the upper half-plane, and the inverse
+$g=((-\operatorname{Adj}+\operatorname{diag}y-E)^{-1})_{D_jD_j}$. For these we use the following.
+\begin{enumerate}
+\item The equation $U=0$, that is $g_{xx}=r_x/A_x$ on $D_j$ for coupled sites, and Ward's identity
+$\Im g=t_j\,g\,d\,g^*$ with $d=\Im r$.
+\item The inverse form comparison in \cite[(5)]{qd:companion}, in its broad form with two
+constants and with the coefficient $t_0t\Lambda^+$, and the decay of $g$.
+\item Bounds for one ordinary slot, one exploration, one reset and one clearing, as
+listed in Section~\ref{qd:sweep}.
+\item At the end, $D_m$ carries $V=t_mr$, all other sites have their true potential, and
+the path events of \cite[(74)]{qd:companion} do not depend on the energy.
+\end{enumerate}

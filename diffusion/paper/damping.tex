@@ -1,0 +1,214 @@
+\section{Removal of the variable damping}\label{qd:damping}
+
+The matrix $g$ belongs to the damping $t\,\Im W$, which varies from site to site and vanishes on
+terminal sites. We compare it with a resolvent of $H_n$ at a constant complex shift $tz(E)$. All
+matrices in this section act on the full torus. Let $P$ be the projection onto the active set, and
+\[
+ \mathsf B=t(H_n-E-tW)^{-1},\qquad b=P\mathsf BP=tg,\qquad d=\Im W .
+\]
+We write $d$ also for the diagonal matrix. We have $\|b\|\le1/c$ by (G2). There is no useful bound for
+$\|\mathsf B\|$, since terminal sites are not damped.
+
+\subsection{Counting singular values}
+
+For a family of matrices $T=T_n(\omega,E)$ let
+\[
+ \nu_\varepsilon(T)=\mathbb E\int_I\mathbf 1_{S_n}
+   \frac{\#\{\text{singular values of }T\text{ larger than }\varepsilon\}}{N_nt}\,dE .
+\]
+We call $T$ \emph{negligible} if $\nu_\varepsilon(T)\to0$ for each $\varepsilon>0$, and we use the same
+word for iterated limits. By the inequalities for singular values of sums and products, sums of
+negligible families are negligible, and $TT'$ and $T'T$ are negligible if $T$ is negligible and
+$\lim_{\mathsf K\to\infty}\limsup_n\nu_{\mathsf K}(T')=0$. If $\|T\|_{(2)}^2\to0$ in first mean, then
+$T$ is negligible.
+
+\begin{lemma}\label{qd:counts}
+We have $\nu_{\mathsf K}(\mathsf B)\le C\mathsf K^{-1/2}$ for $\mathsf K\ge1$ and
+$\nu_\varepsilon(\mathsf B)\le C/\varepsilon$ for $\varepsilon\le1$. Let $Y_r$ be the projection onto the
+set $J_r$ of all sites from which every directed path of $r$ steps meets the active set. Then
+$\mathsf B(1-Y_r)$ and $(1-Y_r)\mathsf B$ are negligible as $n\to\infty$ and then $r\to\infty$.
+\end{lemma}
+
+\begin{proof}
+The singular values of $\mathsf B$ larger than $\mathsf K$ correspond to a space of vectors $u$ with
+$\|(H_n-E-tW)u\|\le\frac t{\mathsf K}\|u\|$. The imaginary part of $\langle u,(H_n-E-tW)u\rangle$ gives
+$\|Pu\|\le C\mathsf K^{-1/2}\|u\|$, whence $\|(H_n-E)u\|\le Ct\,\mathsf K^{-1/2}\|u\|$. The dimension
+of the space is therefore at most the number of eigenvalues of $H_n$ within $Ct\,\mathsf K^{-1/2}$ of
+$E$. Its integral over $E$ is at most $CNt\,\mathsf K^{-1/2}$. For small $\varepsilon$ use
+$\|(H_n-E)u\|\le Ct\varepsilon^{-1}\|u\|$ directly.
+
+Let $\Pi$ be the projection onto the left singular vectors of $\mathsf B$ with singular values at most
+$\mathsf K$, and $\mathsf B'=\Pi\mathsf B$. With $\mathsf C_{\mathrm i}=t(H_n-E-\mathrm it)^{-1}$ the
+resolvent identity is $\mathsf B'=(\Pi+\mathsf B'(W-\mathrm i))\,\mathsf C_{\mathrm i}$, so
+\[
+ \|\mathsf B'(1-Y_r)\|_{(2)}^2\le\frac{C\mathsf K^2}{Nt}
+     \|\mathsf C_{\mathrm i}\mathbf 1_{U_r}\|^2_{\rm HS}.
+\]
+We used that the complement of $J_r$ is contained in $U_r$, a set which does not depend on $E$. The
+spectral theorem bounds the integral over $E$ by $C\mathsf K^2|U_r|/N$. The rank of the discarded part
+is controlled by the first claim. Let $n\to\infty$, $r\to\infty$, $\mathsf K\to\infty$ in this order.
+The other product is the transpose.
+\end{proof}
+
+\subsection{Terminal sites}
+
+The equation $(H_n-E)u=f$ at the site $x+e_1$ expresses $u(x)$ by the values of $u$ at $x+h$, where $h$
+runs through the steps $e_1,2e_1,e_1\pm e_2,e_1\pm e_3$, and by $f(x+e_1)$. For $x\in J_r$ iterate this
+along the directed paths and stop each path at its first active site. This gives matrices $A_r$ and
+$L_r$ with real entries, range at most $2r$ and norm at most $C_r$ such that
+\begin{equation}\label{qd:paths}
+ Y_r=A_rP+L_r(H_n-E),\qquad A_r=A_rP .
+\end{equation}
+At an active site the row of $A_r$ is the unit vector. The row of $A_r$ at a site of $J_r$ is the same
+for all larger $r$. The entries are polynomials in $E$ and in the potential near $x$, with coefficients
+that depend on the mask near $x$. So they are asymptotically local. From
+$(H_n-E)\mathsf B=t+tW\mathsf B$ and $W=PW$ we obtain, for fixed $r$ and $l$,
+\begin{equation}\label{qd:YBY}
+ Y_r\mathsf BY_l=A_r\,b\,A_l^{\mathsf T}+O_{r,l}(t),\qquad
+ P\mathsf BY_l=b\,A_l^{\mathsf T}+O_l(t)
+\end{equation}
+in operator norm. A matrix with norm $O(t)$ has $\|\cdot\|_{(2)}=O(\sqrt t)$.
+
+Define
+\[
+ m_l=\mathbf E_*\bigl[(A_l\,\Im g\,A_l^{\mathsf T})_{00}\bigr],\qquad
+ \omega_*=\mathbf E_*\bigl[W\,\Im g_{00}\bigr] .
+\]
+These are functions of $E$. The numbers $m_l$ increase with $l$, and $\mu\le Cm_l$, because $J_l$
+contains the active set. Also $\Im\omega_*=\mu$ and $|\omega_*|\le Cm_l$. The matrix
+$A_l^{\mathsf T}A_l$ is a real symmetric local matrix with $r_{A_l^{\mathsf T}A_l}=m_l$.
+
+\begin{proposition}\label{qd:finmass}
+The limit $m_\infty=\lim_lm_l$ is finite for almost every $E\in I$.
+\end{proposition}
+
+\begin{proof}
+Let $\zeta_l=\mu/m_l\le C$. By \eqref{qd:swap} the matrix $b(\zeta_lA_l^{\mathsf T}A_l-d)b$ tends to zero
+in $\|\cdot\|_{(2)}$ for each fixed $l$, and so by \eqref{qd:YBY}
+\begin{equation}\label{qd:bdb}
+ b\,d\,b=\zeta_l\,P\mathsf BY_l\mathsf BP+\text{a negligible matrix}.
+\end{equation}
+The left side has many singular values that are not small. To see this, let
+$T=\sqrt d\,b\,d\,b\sqrt d$. Then $\|T\|\le C$, and by Ward's identity
+\[
+ \frac1{Nt}\operatorname{Tr}|T|\le\|\sqrt d\,b\sqrt d\|_{(2)}^2
+   =\frac1N\sum_xd_x\Im g_{xx}\le C ,
+\]
+while $\|T\|_{(2)}^2\to\mu/2\ge c$. The singular values below $\varepsilon$ contribute at most
+$C\varepsilon$ to $\|T\|_{(2)}^2$. Hence there are constants $\varepsilon_*,c_*>0$ such that $b\,d\,b$
+has at least $c_*Nt$ singular values larger than $\varepsilon_*$, except on a set of retained pairs whose
+measure tends to zero.
+
+Let $\Lambda\ge1$ and $I_l(\Lambda)=\{E\in I:m_l(E)\ge\Lambda\}$. There $\zeta_l\le C/\Lambda$. By
+\eqref{qd:bdb} at least $c_*Nt-o(Nt)$ singular values of $\mathsf BY_l\mathsf B$ exceed
+$c\,\varepsilon_*\Lambda$, in the mean over retained pairs with $E\in I_l(\Lambda)$. The number of these is
+at most twice the number of singular values of $\mathsf B$ larger than $(c\,\varepsilon_*\Lambda)^{1/2}$.
+By Lemma~\ref{qd:counts}, after $n\to\infty$,
+\[
+ |I_l(\Lambda)|\le C\Lambda^{-1/4}
+\]
+with a constant that does not depend on $l$. Let $l\to\infty$ and then $\Lambda\to\infty$.
+\end{proof}
+
+Define the deterministic measurable function
+\begin{equation}\label{qd:z}
+ z(E)=\frac{\omega_*(E)}{m_\infty(E)} .
+\end{equation}
+It is bounded, and $\Im z=\mu/m_\infty>0$ for almost every $E$. No positive lower bound for $\Im z$ on
+$I$ is claimed.
+
+\subsection{Comparison with a constant shift}
+
+\begin{proposition}\label{qd:dampthm}
+Let $\mathsf C=t(H_n-E-tz(E))^{-1}$ and $\gamma>0$. Then
+\[
+ \mathbb E\int_{\{\Im z\ge\gamma\}}\mathbf 1_{S_n}\|P\mathsf CP-b\|_{(2)}^2\,dE\longrightarrow0 ,
+\]
+and
+\[
+ \lim_{r\to\infty}\limsup_{n\to\infty}\mathbb E\int_{\{\Im z\ge\gamma\}}
+   \mathbf 1_{S_n}\|\mathsf C-A_r\,b\,A_r^{\mathsf T}\|^2_{(2)}\,dE=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+First we show that $P\mathsf B(z-W)\mathsf B$ is negligible. We have
+\[
+ P\mathsf B(z-W)\mathsf B=P\mathsf B(z-W)\mathsf B(1-Y_r)+zP\mathsf B(1-Y_l)\mathsf BY_r
+     +P\mathsf B(zY_l-W)\mathsf BY_r .
+\]
+By Lemma~\ref{qd:counts} the first term is negligible as $n\to\infty$ and $r\to\infty$. For fixed $r$ the
+second is negligible as $n\to\infty$ and $l\to\infty$. By \eqref{qd:YBY} the third is
+$b(zA_l^{\mathsf T}A_l-W)bA_r^{\mathsf T}+O_{r,l}(t)$. The local matrix $Q=zA_l^{\mathsf T}A_l-W$ has
+\[
+ r_Q=zm_l-\omega_*=\omega_*\Bigl(\frac{m_l}{m_\infty}-1\Bigr).
+\]
+By \eqref{qd:swap} the limit superior of the integral of $\|\cdot\|_{(2)}^2$ of this term over $I$ is at
+most $C_r\int_I|\omega_*|^2(1-m_l/m_\infty)^2dE$. Since $|\omega_*|$ is bounded by $Cm_1$ and
+$m_1$ is bounded, this tends to zero as $l\to\infty$ by dominated convergence. So for a given
+$\varepsilon$ we choose first $r$, then $l$, then $n$.
+
+The resolvent identity gives $\mathsf C=\mathsf B(1+(z-W)\mathsf C)$ and
+\[
+ P\mathsf CP-b=P\mathsf B(z-W)\mathsf CP=P\mathsf B(z-W)\mathsf B\,(1+(z-W)\mathsf C)P .
+\]
+Since $\|\mathsf C\|\le1/\gamma$ on $\{\Im z\ge\gamma\}$, the difference $P\mathsf CP-b$ is negligible
+there. It is bounded by $C_\gamma$ in norm, and $\nu_\varepsilon(P\mathsf CP-b)\le C_\gamma/\varepsilon$
+by Lemma~\ref{qd:counts} and the spectral theorem. For a matrix $T$ with $\|T\|\le C_\gamma$ we have
+\[
+ \mathbb E\int\mathbf 1_{S_n}\|T\|_{(2)}^2dE=\int_0^{C_\gamma}2\varepsilon\,\nu_\varepsilon(T)\,d\varepsilon ,
+\]
+and dominated convergence proves the first claim.
+
+As in \eqref{qd:YBY}, \eqref{qd:paths} gives
+$Y_r\mathsf CY_r=A_rP\mathsf CPA_r^{\mathsf T}+O_{r,\gamma}(t)$. For the other parts of $\mathsf C$ use
+$\mathsf C\mathsf C^*=\mathsf C^*\mathsf C\le C_\gamma t^2((H_n-E)^2+t^2)^{-1}$. As in the proof of
+Lemma~\ref{qd:counts}, the integral of $\|\mathsf C(1-Y_r)\|_{(2)}^2$ is at most
+$C_\gamma\,\mathbb E|U_r|/N\le C_\gamma\pi_r$ for large $n$.
+\end{proof}
+
+\subsection{The profile on the torus}
+
+Let $v$ be a fixed finitely supported complex function on $\mathbb Z^3$, and $v_x=v(\cdot-x)$ on the
+torus. Let $\vartheta_n/\sqrt{T_n}\to k$ and let $\mathsf U$ be multiplication by
+$\psi(y)=e^{i\vartheta_n\cdot y}$.
+
+\begin{proposition}\label{qd:profile}
+For each $\gamma>0$, as $n\to\infty$,
+\begin{equation}\label{qd:profeq}
+ \mathbb E\int_{\{\Im z\ge\gamma\}}\frac1N\sum_x\frac{\Im z}t\Bigl|\overline{\psi(x)}
+   \langle\mathsf Cv_x,\mathsf U\mathsf Cv_x\rangle
+   -\frac{\|\mathsf Cv_x\|^2}{1+\mu^{-1}k\cdot Ak}\Bigr|\,dE\longrightarrow0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For all samples $\int t^{-1}\|\mathsf Cv_x\|^2dE\le C_\gamma$ by the spectral theorem. So the event
+$\mathcal D_n$ costs $C_\gamma\mathbb P(\mathcal D_n)$. The pairs off $\mathcal D_n$ that are not
+retained have measure $o(t)$, and on them we use $t^{-1}\|\mathsf Cv_x\|^2\le C_\gamma/t$. On retained
+pairs replace $\mathsf C$ by $A_rbA_r^{\mathsf T}$. As $\sum_xv_xv_x^*$ is a bounded matrix, the error is
+controlled by Proposition~\ref{qd:dampthm} and the Cauchy--Schwarz inequality.
+
+It remains to consider
+\[
+ t^{-1}\langle A_rbA_r^{\mathsf T}v_x,\mathsf UA_rbA_r^{\mathsf T}v_x\rangle
+   =t\,u_x^*\,g^*\,(A_r^{\mathsf T}\mathsf UA_r)\,g\,u_x ,\qquad u_x=A_r^{\mathsf T}v_x .
+\]
+Here $A_r^{\mathsf T}\mathsf UA_r=\psi A_r^{\mathsf T}A_r+O_r(\sqrt t)$. Since $g$ is symmetric, the
+complex conjugate of this expression has the form \eqref{qd:im21} with $Q=A_r^{\mathsf T}A_r$ and the
+frequency $-\vartheta_n$. Hence it equals
+\[
+ \psi(x)\,\bigl(u_x^*\Im g\,u_x\bigr)\frac{m_r}{\mu+k\cdot Ak}+o(1).
+\]
+For $\vartheta_n=0$ we get the same without the phase and with the denominator $\mu$. The two
+quantities in \eqref{qd:profeq} therefore have the same leading term, for each fixed $r$. No limit of
+$u_x^*\Im g\,u_x$ as $r\to\infty$ is needed.
+\end{proof}
+
+Note that
+\begin{equation}\label{qd:imres}
+ \frac{\Im z}t\,\|\mathsf Cv\|^2=\Im\langle v,(H_n-E-tz)^{-1}v\rangle .
+\end{equation}
+The matrix $\mu^{-1}A$ in \eqref{qd:profeq} will be combined with $\Im z=\mu/m_\infty$ to $A/m_\infty$. So
+the constant $\mu$, which depends on the way in which the damping is distributed, does not occur in the
+result.

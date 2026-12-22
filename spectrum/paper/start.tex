@@ -1,0 +1,160 @@
+\section{Initialization in the open free band}\label{anderson:start}
+
+Set $t=t_0$, with all sites active and coupled, $a_i=0$.
+Let $\langle\cdot\rangle_L$ denote normalized averaging over the
+periodic Fourier grid in $[-\pi,\pi)^3$. Put
+\[
+ d(k)=-2\sum_{\ell=1}^3\cos k_\ell,\quad
+ z=E+tr,\quad v=\Im z,\quad R(k)=(d(k)-z)^{-1},\quad A=1-tr^2.
+\]
+
+\begin{proposition}\label{anderson:initial}
+For some $r$ in a fixed compact rectangle of the upper half-plane we have
+\begin{equation}\label{anderson:free}
+                  r=A\langle R\rangle_L .
+\end{equation}
+Taking all $r_i=r$ gives \eqref{anderson:stage}, with strict slack
+in the shifted matrix and fourth-power bounds and with piecewise
+constant stored data on polynomially many intervals in $1/t$.
+\end{proposition}
+
+\begin{proof}
+For an integer $m$ define
+\[
+ b_m(\tau)=\int_{-\pi}^{\pi}
+        e^{imk+2i\tau\cos k}\,\frac{dk}{2\pi}.
+\]
+We need $|b_0(\tau)|\lesssim(1+\tau)^{-1/2}$ and
+$\sup_m|b_m(\tau)|\lesssim(1+\tau)^{-1/3}$ for $\tau\ge0$.
+On an interval with monotone phase derivative of modulus at least $b$,
+integration by parts costs at most $4/b$. If the second derivative
+has modulus at least $a$, remove the interval where the first derivative
+has modulus at most $\sqrt a$, of length at most $2/\sqrt a$. This
+gives the second derivative bound $O(a^{-1/2})$. Likewise for a third
+derivative of modulus at least $a$ remove the interval where the second
+derivative has modulus at most $a^{2/3}$ and obtain $O(a^{-1/3})$.
+Splitting into finitely many arcs on which either sine or cosine is
+bounded away from zero, using also monotonicity of the first derivative
+on subarcs for $m=0$, proves both estimates.
+
+The continuous Fourier mean is
+\[
+       g(z)=i\int_0^\infty e^{i\tau z}b_0(\tau)^3\,d\tau .
+\]
+It is bounded and continuous up to the real axis, and
+$t|g'(z)|\lesssim\sqrt t$ when $v\asymp t$. For $u$ in a slightly
+larger compact subinterval of $(-6,6)$ than $\overline I$, the layer
+$|d(k)-u|\le v$ contains a patch of volume at least $cv$ with all
+three sines bounded away from zero and with any prescribed signs.
+Indeed start with all cosines $-u/6$, vary the first two angles in
+small fixed intervals and choose the third to impose the layer condition.
+This patch contains at least $cvL^3$ grid points for $v\asymp t$ by
+counting possible last angles. Integration there gives a fixed positive
+lower bound for $\Im g(u+iv)$.
+
+Choose a rectangle $|\Re r|\le M$, $m_0\le\Im r\le M$ containing the
+limiting means $g(E+i0)$ in its interior with uniform margin. The errors
+in replacing the continuous means of $R,tR^2$ by the grid means are
+$O(L^{-1}t^{-2})$ by the gradient bounds. Hence the right side of
+\eqref{anderson:free} maps the rectangle strictly inside itself and
+has derivative $O(\sqrt t)$ there. Contraction gives the stated solution.
+Its Lipschitz constant in $E$ is $O(t^{-2})$ by the same contraction
+and the derivative bound with respect to $E$ at fixed $r$. A deterministic
+mesh of size $t^{5004}$ suffices for the stored value. The coordinate
+bounds can be fixed with enlarged margins from this rectangle.
+
+The inverse $G$ has multiplier $R$, and $W=AG-rI$. Taking the imaginary
+part of $r/A$ yields
+\begin{equation}\label{anderson:ward0}
+ t|A|^2\langle |R|^2\rangle_L=1+t|r|^2,\qquad F\mathbf1=\mathbf1 .
+\end{equation}
+The diagonal subtraction in $W$ removes exactly $t|r|^2$ from the
+row sum. Thus $\|K\|\le1$ and
+\[
+       \widehat K(\xi)=tA^2\langle R(k)R(\xi-k)\rangle_L-tr^2 .
+\]
+Replacing $A^2$ by one costs $O(t)$ by Cauchy--Schwarz and
+\eqref{anderson:ward0}. Both imaginary parts in the integrand are
+positive, whence
+\[
+ \begin{aligned}
+ \Re\widehat K(\xi)
+ &\le t\langle(\Re R)^2\rangle_L+O(t)\\
+ &=\tfrac t2\langle |R|^2\rangle_L+
+      \tfrac t2\Re\langle R^2\rangle_L+O(t)
+ \le \tfrac12+O(\sqrt t).
+ \end{aligned}
+\]
+It follows that $\|(I+K)/2\|\le\sqrt{.8}<.9$ for small $t$.
+At $E=0$ symmetry and uniqueness give $r$ purely imaginary, and shifting
+$k$ by $\pi\mathbf1$ gives $K_{0x}=-(-1)^{x_1+x_2+x_3}F_{0x}$.
+In particular $\widehat K(\pi\mathbf1)=-1$, explaining the shift.
+
+For spatial decay, uniformly in $m$ and $U\ge1$,
+$\int_U^{2U}|b_m(\tau)|^2\,d\tau\lesssim\log(2U)$. Indeed the image
+of $e^{imk}dk/(2\pi)$ under $u=2\cos k$ has absolute density at most
+$C(4-u^2)^{-1/2}$. The pieces within $1/U$ of the endpoints have total
+variation $O(U^{-1/2})$ while the rest has squared $L^2$ norm
+$O(\log(2U))$. Apply Plancherel to the latter. Using two such estimates
+with Cauchy--Schwarz and the uniform pointwise estimate on the third
+factor gives
+\[
+ \int_U^{2U}\prod_{j=1}^3|b_{x_j}(\tau)|\,d\tau
+       \lesssim U^{-1/3}\log(2U).
+\]
+For $m=|x|_\infty\ge4$ and $\tau\le m/4$ the phase derivative in a
+maximizing coordinate has modulus at least $m/2$ and all higher
+derivatives are $O(m)$. Three integrations by parts on the circle give
+$O(m^{-3})$ in that coordinate. In the infinite-volume Laplace formula
+the three factors replace $b_0^3$ above. Summing dyadic intervals gives
+\[
+           |G^\infty_{0x}|\lesssim(1+m)^{-1/3}\log(2+m).
+\]
+Exponential conjugation as in Lemma~\ref{anderson:ct}, using truncated
+distances on the full lattice, gives absolute convergence of periodization.
+By the inverse equation the periodized kernel is $G$. On centered
+representatives the nonzero translates contribute
+$O(t^{-1}\exp(-ctL))$. This gives the required spatial bound.
+Within distance $t^{-1/6}$ the fourth sum of a row of $h$ is
+$O(t^{3/2})$ by pointwise boundedness of $W$. Outside, the largest
+squared entry times the stochastic row sum gives
+$O(t^{1+1/9}\log^2(2/t))$. Both are $o(H)$.
+
+Finally $p=\Im r/|A|$ is constant and the symbol of $D$ is
+$p^2(1-\widehat F(\xi))$, where
+\[
+ \begin{aligned}
+ \widehat F(\xi)
+     &=t|A|^2\langle R(k)\overline{R(k+\xi)}\rangle_L-t|r|^2,\\
+ 1-\widehat F(\xi)
+     &=\tfrac t2|A|^2\langle |R(k)-R(k+\xi)|^2\rangle_L .
+ \end{aligned}
+\]
+The first line incurs grid error $O(L^{-1}t^{-2})$ upon passage to
+continuous means. Two Laplace integrals give factors
+$b_0(|s-u e^{i\xi_j}|)$ at times $s,u\ge0$. On centered frequencies
+the argument is comparable to $|s-u|+(s+u)|\xi_j|$, as follows by
+squaring. Using a largest coordinate to gain a factor
+$(1+(s+u)|\xi|)^{-1/4}$ leaves $(1+|s-u|)^{-5/4}$ from the product.
+The continuous mean of the product of resolvents times $t$ is bounded by
+\[
+ C t\int_0^\infty e^{-ct l}(1+l|\xi|)^{-1/4}\,dl
+            \lesssim \min(1,(t/|\xi|)^{1/4}).
+\]
+In particular $|\widehat F(\xi)|\lesssim t^{1/8}$ for $|\xi|\ge\sqrt t$.
+For $0<|\xi|<\sqrt t$ take the patch at $\Re z$ with sine signs
+matching $\xi$. Then $|d(k+\xi)-d(k)|\ge c|\xi|$ on it, by integrating
+the directional derivative. The two denominators in the difference are
+at most $Ct$ and $C(t+|\xi|)$. The second formula and the patch count
+give the lower bound in
+\[
+                 1-\widehat F(\xi)\asymp\min(1,|\xi|^2/t^2).
+\]
+For the upper bound use stochasticity and
+$|R(k)-R(k+\xi)|\le C|\xi|\,|R(k)|/v$.
+This proves the broad inverse comparison because the lattice Laplacian
+symbol is comparable to $|\xi|^2$. On the lower range we have
+$1+t^2/|\xi|^2\lesssim t/|\xi|^2$. On the upper range the inverse
+symbol is at most $p^{-2}(1+t^k)$ since $k<1/8$. This proves the
+sharp comparison as well.
+\end{proof}

@@ -1,0 +1,1797 @@
+import Anderson3D.MasterRepairCore
+
+/-!
+# Master repair, part 1: pending ancestry, clearing marks and global discard on `ReplayCore`
+
+Version for `ReplayCore` of the `StageReplayInputs`-dependent part of `PendingGeometry.lean`
+(`pendFlipLeavesRaw` … `concrete_simultaneous_path_hitting_survival_bound`)
+with `ReplayCore P H` (`MasterRepairCore.lean`) as the input.  The proofs are
+unchanged: they only use fields that `ReplayCore` keeps with the same names.  The declarations
+live in `Anderson3D.Multiscale.MasterRepair` and shadow the originals there; the
+`StageReplayInputs`-independent lemmas of `PendingGeometry` are reused directly.
+-/
+
+namespace Anderson3D.Multiscale.MasterRepair
+
+open scoped BigOperators ENNReal NNReal Matrix ComplexOrder
+open Filter MeasureTheory Set Topology
+open Anderson3D
+open Anderson3D.StageState
+open Anderson3D.Stage0Discharge
+open Anderson3D.StageTrans
+open AndersonTools
+
+noncomputable section
+
+/-- Purely flip-only direct spatial-alarm leaves covering stage `j` at site `x`. -/
+def pendFlipLeavesRaw (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H)
+    (j : ℕ) (x : Torus3D H.L) : Finset ((Torus3D H.L × Fin (H.m - 1)) → Bool) :=
+  let r := lookbackStage P H j
+  let stages := Finset.univ.filter fun s : Fin H.m =>
+    r < s.val + 1 ∧ s.val + 1 ≤ j ∧ (H.clock (s.val + 1)) ^ Freedman.aPar < H.lam
+  let sites := Finset.univ.filter fun y : Torus3D H.L =>
+    (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2
+  (stages ×ˢ sites).biUnion fun p =>
+    spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+      (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2
+
+/-- Numerical direct failure leaves covering stage `j` at site `x`. -/
+def pendNumLeaves (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H)
+    (j : ℕ) (x : Torus3D H.L) : Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal) :=
+  let r := lookbackStage P H j
+  let stages := Finset.univ.filter fun s : Fin H.m => r < s.val + 1 ∧ s.val + 1 ≤ j
+  let sites := Finset.univ.filter fun y : Torus3D H.L =>
+    (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2
+  (stages ×ˢ sites).biUnion fun p => I.sw.ordNumFail p.1 p.2 ∪ I.ht.heatNumFail p.1 p.2
+
+
+/-- Recursive concrete pending-ancestry covering witness `pendWitness P H I j x`. -/
+def pendWitness (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H)
+    (j : ℕ) (x : Torus3D H.L) : Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal) :=
+  if hj : j = 0 then ∅
+  else
+    let r := lookbackStage P H j
+    have _ : r < j := lookbackStage_lt P H (Nat.pos_of_ne_zero hj)
+    liftFlipEvent (PrivVal := I.PrivVal) (pendFlipLeavesRaw P H I j x) ∪
+      pendNumLeaves P H I j x ∪
+      if 1 ≤ r then
+        (eligibleAncLists P H j x).biUnion fun T =>
+          Finset.univ.filter fun ω => ∀ u ∈ T, ω ∈ pendWitness P H I r u
+      else ∅
+termination_by j
+
+/-- Ancestor-list part of `pendWitness` (stretched-exponentially small in `z_j`!). -/
+def pendAncPart (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H)
+    (j : ℕ) (x : Torus3D H.L) : Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal) :=
+  if j = 0 then ∅
+  else
+    let r := lookbackStage P H j
+    if 1 ≤ r then
+      (eligibleAncLists P H j x).biUnion fun T =>
+        Finset.univ.filter fun ω => ∀ u ∈ T, ω ∈ pendWitness P H I r u
+    else ∅
+
+/-- Non-flip-only (numerical + multi-ancestor) part of `pendWitness`:
+`pendWitness j x = liftFlipEvent (pendFlipLeavesRaw j x) ∪ pendNumPart j x`. -/
+def pendNumPart (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H)
+    (j : ℕ) (x : Torus3D H.L) : Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal) :=
+  if j = 0 then ∅
+  else pendNumLeaves P H I j x ∪ pendAncPart P H I j x
+
+lemma pendWitness_eq_flip_union_num (P : ScaleParams) (H : HorizonConfig P)
+    (I : ReplayCore P H) {j : ℕ} (hj : 1 ≤ j) (x : Torus3D H.L) :
+    pendWitness P H I j x =
+      liftFlipEvent (PrivVal := I.PrivVal) (pendFlipLeavesRaw P H I j x) ∪ pendNumPart P H I j x := by
+  have hj0 : j ≠ 0 := by omega
+  conv_lhs => rw [pendWitness]
+  simp only [dite_eq_right hj0, pendNumPart, pendAncPart, ite_eq_right hj0, Finset.union_assoc]
+
+/-- Support of `pendFlipLeavesRaw`: flip coordinates in `B₁(x, witnessRadius P H j)`. -/
+lemma pendFlipLeavesRaw_dependsOnlyOn (P : ScaleParams) (H : HorizonConfig P)
+    (I : ReplayCore P H) {j : ℕ}
+    (hchi_small : I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar) + 1 ≤
+      (H.clock j) ^ (-Freedman.K0Par) / 2)
+    (x : Torus3D H.L) :
+    ResetGeom.dependsOnlyOn
+      ((Finset.univ.filter fun u : Torus3D H.L =>
+          ResetGeom.torusL1Dist H.L x u ≤ witnessRadius P H j) ×ˢ
+        (Finset.univ : Finset (Fin (H.m - 1))))
+      (pendFlipLeavesRaw P H I j x) := by
+  intro f₁ f₂ hagree
+  simp only [pendFlipLeavesRaw, Finset.mem_biUnion, Finset.mem_product, Finset.mem_filter,
+    Finset.mem_univ, true_and]
+  refine exists_congr fun p => and_congr_right fun hp => ?_
+  refine spatialCountAlarmFlipEvent_dependsOnlyOn H.L H.m (p.1.val + 1) _ p.2 f₁ f₂ fun idx hidx => ?_
+  have h1 := (Finset.mem_filter.mp (Finset.mem_product.mp hidx).1).2
+  have hclk_le : H.clock j ≤ H.clock (p.1.val + 1) := clock_anti P H hp.1.2.1
+  have hpow_le : (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar) ≤ (H.clock j) ^ (-Freedman.chiPar) :=
+    Real.rpow_le_rpow_of_nonpos (H.clock_pos j) hclk_le (neg_nonpos.mpr Freedman.chiPar_pos.le)
+  have hR_le : (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar)) : ℝ) ≤
+      (H.clock j) ^ (-Freedman.K0Par) / 2 := by
+    have hc := Nat.ceil_lt_add_one
+      (show 0 ≤ I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar) by
+        have := I.sw.hCchi_ge1; have := H.clock_pos (p.1.val + 1); positivity)
+    have hm := mul_le_mul_of_nonneg_left hpow_le (le_trans zero_le_one I.sw.hCchi_ge1)
+    linarith
+  have htri : (ResetGeom.torusL1Dist H.L x idx.1 : ℝ) ≤ (witnessRadius P H j : ℝ) := by
+    have htriN : (ResetGeom.torusL1Dist H.L x idx.1 : ℝ) ≤
+        (ResetGeom.torusL1Dist H.L x p.2 : ℝ) + (ResetGeom.torusL1Dist H.L p.2 idx.1 : ℝ) := by
+      exact_mod_cast ResetGeom.torusL1Dist_triangle H.L x p.2 idx.1
+    have h1R : (ResetGeom.torusL1Dist H.L p.2 idx.1 : ℝ) ≤
+        (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar)) : ℝ) := by
+      exact_mod_cast h1
+    have hW : (H.clock j) ^ (-Freedman.K0Par) ≤ (witnessRadius P H j : ℝ) := by
+      unfold witnessRadius; rw [← exp_mul_zClock P H j Freedman.K0Par]; exact Nat.le_ceil _
+    linarith [hp.2]
+  exact hagree idx (Finset.mem_product.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+    by exact_mod_cast htri⟩, Finset.mem_univ _⟩)
+
+/-- Full spatial support of `pendWitness P H I j x` lies inside `B₁(x, witnessRadius P H j)`! -/
+theorem pendWitness_dependsOnlyOn (P : ScaleParams) (H : HorizonConfig P)
+    (I : ReplayCore P H)
+    (hchi_small : ∀ j : ℕ, I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar) + 1 ≤
+      (H.clock j) ^ (-Freedman.K0Par) / 2)
+    (h11_small : ∀ j : ℕ, (H.clock j) ^ (-11 : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2)
+    (hr_rad : ∀ j : ℕ, 1 ≤ lookbackStage P H j →
+      witnessRadius P H j / 2 + witnessRadius P H (lookbackStage P H j) ≤ witnessRadius P H j) :
+    ∀ (j : ℕ) (x : Torus3D H.L),
+      ResetGeom.dependsOnlyOn
+        (fullSpatialSupport (m := H.m) I.privSite
+          (Finset.univ.filter fun u : Torus3D H.L =>
+            ResetGeom.torusL1Dist H.L x u ≤ witnessRadius P H j))
+        (pendWitness P H I j x) := by
+  intro j
+  induction j using Nat.strongRecOn with
+  | ind j ih =>
+    intro x ω₁ ω₂ hagree
+    conv_lhs => rw [pendWitness]
+    conv_rhs => rw [pendWitness]
+    by_cases hj0 : j = 0
+    · simp [hj0]
+    · simp only [dite_eq_right hj0, Finset.mem_union]
+      have hflip_iff : ω₁ ∈ liftFlipEvent (PrivVal := I.PrivVal) (pendFlipLeavesRaw P H I j x) ↔
+          ω₂ ∈ liftFlipEvent (PrivVal := I.PrivVal) (pendFlipLeavesRaw P H I j x) := by
+        refine liftFlipEvent_dependsOnlyOn (PrivVal := I.PrivVal)
+          (pendFlipLeavesRaw_dependsOnlyOn P H I (hchi_small j) x) ω₁ ω₂ fun c hc => ?_
+        apply hagree c
+        unfold fullSpatialSupport
+        exact Finset.mem_union_left _ (Finset.mem_union_right _ hc)
+      have hnum_iff : ω₁ ∈ pendNumLeaves P H I j x ↔ ω₂ ∈ pendNumLeaves P H I j x := by
+        simp only [pendNumLeaves, Finset.mem_biUnion, Finset.mem_product, Finset.mem_filter,
+          Finset.mem_univ, true_and, Finset.mem_union]
+        refine exists_congr fun p => and_congr_right fun hp => ?_
+        have hsub : fullSpatialSupport (m := H.m) I.privSite
+              (Finset.univ.filter fun u : Torus3D H.L =>
+                (ResetGeom.torusL1Dist H.L p.2 u : ℝ) ≤ (H.clock (p.1.val + 1)) ^ (-11 : ℝ)) ⊆
+            fullSpatialSupport (m := H.m) I.privSite
+              (Finset.univ.filter fun u : Torus3D H.L =>
+                ResetGeom.torusL1Dist H.L x u ≤ witnessRadius P H j) := by
+          have hS : ∀ u : Torus3D H.L,
+              (ResetGeom.torusL1Dist H.L p.2 u : ℝ) ≤ (H.clock (p.1.val + 1)) ^ (-11 : ℝ) →
+              ResetGeom.torusL1Dist H.L x u ≤ witnessRadius P H j := fun u hu1 => by
+            have hclk_le := clock_anti P H hp.1.2
+            have hpow11 : (H.clock (p.1.val + 1)) ^ (-11 : ℝ) ≤ (H.clock j) ^ (-11 : ℝ) :=
+              Real.rpow_le_rpow_of_nonpos (H.clock_pos j) hclk_le (by norm_num)
+            have htri : (ResetGeom.torusL1Dist H.L x u : ℝ) ≤
+                (ResetGeom.torusL1Dist H.L x p.2 : ℝ) + (ResetGeom.torusL1Dist H.L p.2 u : ℝ) := by
+              exact_mod_cast ResetGeom.torusL1Dist_triangle H.L x p.2 u
+            have hW : (H.clock j) ^ (-Freedman.K0Par) ≤ (witnessRadius P H j : ℝ) := by
+              unfold witnessRadius; rw [← exp_mul_zClock P H j Freedman.K0Par]; exact Nat.le_ceil _
+            have hle : (ResetGeom.torusL1Dist H.L x u : ℝ) ≤ (witnessRadius P H j : ℝ) := by
+              linarith [hp.2, h11_small j]
+            exact_mod_cast hle
+          intro c hc
+          unfold fullSpatialSupport at hc ⊢
+          simp only [Finset.mem_union, Finset.mem_image, Finset.mem_product, Finset.mem_filter,
+            Finset.mem_univ, true_and] at hc ⊢
+          rcases hc with (⟨u, hu, rfl⟩ | ⟨⟨u, i⟩, hu, rfl⟩) | ⟨d, hd, rfl⟩
+          · exact Or.inl (Or.inl ⟨u, hS u hu, rfl⟩)
+          · exact Or.inl (Or.inr ⟨(u, i), ⟨⟨hS u hu.1, trivial⟩, rfl⟩⟩)
+          · exact Or.inr ⟨d, hS (I.privSite d) hd, rfl⟩
+        exact or_congr
+          (I.sw.ordNumFail_supp p.1 p.2 ω₁ ω₂ fun c hc => hagree c (hsub hc))
+          (I.ht.heatNumFail_supp p.1 p.2 ω₁ ω₂ fun c hc => hagree c (hsub hc))
+      have hanc_iff : (ω₁ ∈ if 1 ≤ lookbackStage P H j then
+            (eligibleAncLists P H j x).biUnion fun T =>
+              Finset.univ.filter fun ω => ∀ u ∈ T, ω ∈ pendWitness P H I (lookbackStage P H j) u
+          else ∅) ↔
+          (ω₂ ∈ if 1 ≤ lookbackStage P H j then
+            (eligibleAncLists P H j x).biUnion fun T =>
+              Finset.univ.filter fun ω => ∀ u ∈ T, ω ∈ pendWitness P H I (lookbackStage P H j) u
+          else ∅) := by
+        split_ifs with hr1
+        · simp only [Finset.mem_biUnion, Finset.mem_filter, Finset.mem_univ, true_and]
+          refine exists_congr fun T => and_congr_right fun hT => forall₂_congr fun u hu => ?_
+          have hr_lt := lookbackStage_lt P H (Nat.pos_of_ne_zero hj0)
+          have hu_dist : ResetGeom.torusL1Dist H.L x u ≤ witnessRadius P H j / 2 := by
+            have hTsub := (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hT).1).1
+            exact (Finset.mem_filter.mp (hTsub hu)).2
+          refine ih (lookbackStage P H j) hr_lt u ω₁ ω₂ fun c hc => hagree c ?_
+          have hS : ∀ w : Torus3D H.L,
+              ResetGeom.torusL1Dist H.L u w ≤ witnessRadius P H (lookbackStage P H j) →
+              ResetGeom.torusL1Dist H.L x w ≤ witnessRadius P H j := fun w h1 => by
+            have htri := ResetGeom.torusL1Dist_triangle H.L x u w
+            have hrad := hr_rad j hr1
+            omega
+          unfold fullSpatialSupport at hc ⊢
+          simp only [Finset.mem_union, Finset.mem_image, Finset.mem_product, Finset.mem_filter,
+            Finset.mem_univ, true_and] at hc ⊢
+          rcases hc with (⟨w, hw, rfl⟩ | ⟨⟨w, i⟩, hw, rfl⟩) | ⟨d, hd, rfl⟩
+          · exact Or.inl (Or.inl ⟨w, hS w hw, rfl⟩)
+          · exact Or.inl (Or.inr ⟨(w, i), ⟨⟨hS w hw.1, trivial⟩, rfl⟩⟩)
+          · exact Or.inr ⟨d, hS (I.privSite d) hd, rfl⟩
+        · simp
+      exact or_congr (or_congr hflip_iff hnum_iff) hanc_iff
+
+/-- **Greedy Ancestor-Separation Covering Theorem**:
+every pending event `I.cm.stagePendingEv j x` (`j ≤ H.J_clear`) is covered by `pendWitness P H I j x`,
+using `ResetGeom.exists_separated_ancestors`! -/
+theorem stagePendingEv_subset_pendWitness (P : ScaleParams) (H : HorizonConfig P)
+    (I : ReplayCore P H)
+    (hexpl_rad : ∀ j : ℕ, 1 ≤ lookbackStage P H j →
+      I.cm.C_exp * Real.exp ((8 + Freedman.nuPar) * H.zClock j) +
+        I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j) ≤
+        (witnessRadius P H j / 2 : ℕ))
+    (hgreedy_room : ∀ j : ℕ, 1 ≤ lookbackStage P H j →
+      let r := lookbackStage P H j
+      let M_excl := (2 * (3 * witnessRadius P H r +
+        Nat.ceil (I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j))) + 1) ^ 3
+      ancBranchCount P H j * M_excl <
+        (1 + Nat.floor (Real.exp (Freedman.nuPar * H.zClock j))) + M_excl) :
+    ∀ j ≤ H.J_clear, ∀ x : Torus3D H.L, I.cm.stagePendingEv j x ⊆ pendWitness P H I j x := by
+  intro j
+  induction j using Nat.strongRecOn with
+  | ind j ih =>
+    intro hj x ω hω
+    by_cases hj0 : j = 0
+    · subst hj0; rw [I.cm.stagePendingEv_zero] at hω; exact (Finset.notMem_empty ω hω).elim
+    · have hj1 : 1 ≤ j := Nat.pos_of_ne_zero hj0
+      have hr_lt : lookbackStage P H j < j := lookbackStage_lt P H hj1
+      rw [pendWitness, dite_eq_right hj0]
+      rcases I.cm.pending_ancestry_bfs hj1 hj hr_lt x ω hω with
+        ⟨s, y, hsr, hsj, hxy, hleaf⟩ | ⟨hr1, E_exp, anc, hcardE, hExp_rad, hanc_spec⟩
+      · rcases hleaf with hord | hheat | ⟨hlate, hsp⟩
+        · refine Finset.mem_union_left _ (Finset.mem_union_right _ ?_)
+          exact Finset.mem_biUnion.mpr ⟨(s, y),
+            Finset.mem_product.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsr, hsj⟩,
+              Finset.mem_filter.mpr ⟨Finset.mem_univ _, hxy⟩⟩,
+            Finset.mem_union_left _ hord⟩
+        · refine Finset.mem_union_left _ (Finset.mem_union_right _ ?_)
+          exact Finset.mem_biUnion.mpr ⟨(s, y),
+            Finset.mem_product.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsr, hsj⟩,
+              Finset.mem_filter.mpr ⟨Finset.mem_univ _, hxy⟩⟩,
+            Finset.mem_union_right _ hheat⟩
+        · refine Finset.mem_union_left _ (Finset.mem_union_left _ ?_)
+          simp only [liftFlipEvent, Finset.mem_filter, Finset.mem_univ, true_and]
+          exact Finset.mem_biUnion.mpr ⟨(s, y),
+            Finset.mem_product.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hsr, hsj, hlate⟩,
+              Finset.mem_filter.mpr ⟨Finset.mem_univ _, hxy⟩⟩,
+            hsp⟩
+      · refine Finset.mem_union_right _ ?_
+        rw [ite_eq_left hr1]
+        let r := lookbackStage P H j
+        let R_g := Nat.ceil (I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j))
+        let M_excl := (2 * (3 * witnessRadius P H r + R_g) + 1) ^ 3
+        have hM_pos : 1 ≤ M_excl := by dsimp only [M_excl]; exact Nat.one_le_pow _ _ (by omega)
+        -- Use clean totalized `anc' : Torus3D H.L → Torus3D H.L` so `d(w, anc' w) ≤ R_g` everywhere:
+        let anc' : Torus3D H.L → Torus3D H.L := fun w => if w ∈ E_exp then anc w else w
+        have hanc'_dist : ∀ w : Torus3D H.L, ResetGeom.torusL1Dist H.L w (anc' w) ≤ R_g := fun w => by
+          dsimp only [anc']; split_ifs with hw
+          · exact Nat.le_ceil _ |>.trans' (by exact_mod_cast (hanc_spec w hw).1) |> fun h =>
+              by exact_mod_cast (hanc_spec w hw).1.trans (Nat.le_ceil _)
+          · rw [ResetGeom.torusL1Dist_self]; exact Nat.zero_le _
+        have hexcl' : ∀ (E : Finset (Torus3D H.L)) (u : Torus3D H.L),
+            (E.filter fun w => (ResetGeom.torusL1Dist H.L u (anc' w) : ℝ) ≤
+              3 * (witnessRadius P H r : ℝ)).card ≤ M_excl := fun E u => by
+          have hsub : (E.filter fun w => (ResetGeom.torusL1Dist H.L u (anc' w) : ℝ) ≤
+                3 * (witnessRadius P H r : ℝ)) ⊆
+              (Finset.univ.filter fun w : Torus3D H.L =>
+                ResetGeom.torusL1Dist H.L u w ≤ 3 * witnessRadius P H r + R_g) := fun w hw => by
+            have h1 : ResetGeom.torusL1Dist H.L u (anc' w) ≤ 3 * witnessRadius P H r := by
+              exact_mod_cast (Finset.mem_filter.mp hw).2
+            have h2 := hanc'_dist w
+            rw [ResetGeom.torusL1Dist_comm H.L w (anc' w)] at h2
+            have htri := ResetGeom.torusL1Dist_triangle H.L u (anc' w) w
+            exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega⟩
+          exact (Finset.card_le_card hsub).trans (ResetGeom.card_torus_l1_ball_le u _)
+        obtain ⟨T, hT_sub, hT_card, hT_sep⟩ := ResetGeom.exists_separated_ancestors
+          (fun u v : Torus3D H.L => (ResetGeom.torusL1Dist H.L u v : ℝ))
+          (fun u v => by rw [ResetGeom.torusL1Dist_comm])
+          anc' (R_excl := 3 * (witnessRadius P H r : ℝ)) (M_excl := M_excl)
+          (fun u => by rw [ResetGeom.torusL1Dist_self]; simp)
+          hexcl' (ancBranchCount P H j) E_exp
+          (lt_of_lt_of_le (hgreedy_room j hr1) (Nat.add_le_add_right hcardE M_excl)) hM_pos
+        refine Finset.mem_biUnion.mpr ⟨T, ?_, ?_⟩
+        · refine Finset.mem_filter.mpr ⟨Finset.mem_powersetCard.mpr ⟨fun u hu => ?_, hT_card⟩,
+            fun u hu v hv hne => by exact_mod_cast hT_sep u hu v hv hne⟩
+          rcases Finset.mem_image.mp (hT_sub hu) with ⟨w, hwE, rfl⟩
+          simp only [anc', ite_eq_left hwE]
+          have htri : (ResetGeom.torusL1Dist H.L x (anc w) : ℝ) ≤
+              (ResetGeom.torusL1Dist H.L x w : ℝ) + (ResetGeom.torusL1Dist H.L w (anc w) : ℝ) := by
+            exact_mod_cast ResetGeom.torusL1Dist_triangle H.L x w (anc w)
+          have hle : (ResetGeom.torusL1Dist H.L x (anc w) : ℝ) ≤ (witnessRadius P H j / 2 : ℕ) :=
+            htri.trans ((add_le_add (hExp_rad w hwE) (hanc_spec w hwE).1).trans (hexpl_rad j hr1))
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by exact_mod_cast hle⟩
+        · refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun u hu => ?_⟩
+          rcases Finset.mem_image.mp (hT_sub hu) with ⟨w, hwE, rfl⟩
+          simp only [anc', ite_eq_left hwE]
+          exact ih r hr_lt (le_trans hr_lt.le hj) (anc w) (hanc_spec w hwE).2
+
+/-- Helper Part 1 of `pendWitness_prob_and_split_uniform`: proves the uniform geometric margins,
+`stagePendingEv ⊆ pendWitness`, and both leaf bounds (`pendFlipLeavesRaw` and `pendNumLeaves`). -/
+private lemma pendWitness_geom_and_leaf_setup
+    {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (Nc : ℕ)
+    {C_ord C_heat c_fail γ_fail C_chi C_exp C_guard : ℝ}
+    (hCord : 0 ≤ C_ord) (hCheat : 0 ≤ C_heat) (hcf : 0 < c_fail) (hγf : 0 < γ_fail)
+    (hCchi : 1 ≤ C_chi) (hCexp : 1 ≤ C_exp) (hCguard : 1 ≤ C_guard) :
+    let ξ_p : ℝ := min (γ_fail * Freedman.alphaPar) ((1 / 10 : ℝ) * Freedman.nuPar)
+    ∃ (t_setup c_p : ℝ), 0 < t_setup ∧ t_setup ≤ 1 / 10 ∧ 0 < c_p ∧ c_p ≤ 1 / 2 ∧
+      ∀ (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H),
+        P.q = q → P.Nc = Nc → H.clock 0 ≤ t_setup →
+        I.sw.C_ord_cut ≤ C_ord → I.ht.C_heat_cut ≤ C_heat →
+        c_fail ≤ I.sw.c_tile_fail → γ_fail ≤ I.sw.γ_tile_fail →
+        c_fail ≤ I.ht.c_heat_fail → γ_fail ≤ I.ht.γ_heat_fail →
+        I.sw.C_chi ≤ C_chi → I.cm.C_exp ≤ C_exp → I.cm.C_guard ≤ C_guard →
+        let P_full := fullProductSpace H.L P.q P.hq0 P.hq_lt1 H.m I.PrivCoord I.PrivVal I.P_priv
+        let P_flip := StageState.flipProductSpace H.L P.q P.hq0 P.hq_lt1 H.m
+        (∀ j : ℕ, I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar) + 1 ≤
+          (H.clock j) ^ (-Freedman.K0Par) / 2) ∧
+        (∀ j : ℕ, (H.clock j) ^ (-11 : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2) ∧
+        (∀ j : ℕ, 1 ≤ lookbackStage P H j →
+          witnessRadius P H j / 2 + witnessRadius P H (lookbackStage P H j) ≤ witnessRadius P H j) ∧
+        (∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+          I.cm.stagePendingEv j x ⊆ pendWitness P H I j x) ∧
+        (∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+          P_flip.eventProb (pendFlipLeavesRaw P H I j x) ≤
+            (1 / 6 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j))) ∧
+        (∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+          P_full.eventProb (pendNumLeaves P H I j x) ≤
+            (1 / 3 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)) ∧
+          P_full.eventProb (pendNumLeaves P H I j x) ≤
+            (1 / 2 : ℝ) * Real.exp (-c_p * Real.exp (ξ_p * H.zClock j))) := by
+  intro ξ_p
+  have habs_pos : 0 < |Real.log q| := abs_pos.mpr (Real.log_neg hq0 hq1).ne
+  obtain ⟨t_sp, htsp_pos, _, hsp_thm⟩ := spatialCountAlarm_prob_le_exp_neg_P hq0 hq1 hCchi
+  obtain ⟨t_rad, htrad_pos, _, hrad_thm⟩ := stageReplayDAG_ancestor_support_eq2 hq0 hq1 Nc
+  let C_cubic : ℝ := (1 + 1 / |Real.log q|) * ((C_heat + 37) + ((Nc : ℝ) + 2) * (C_ord + 37))
+  let t_dag : ℝ := Real.exp (-(C_cubic / ((c_fail / 2) * (min 1 (γ_fail / 4)) ^ 4)))
+  have htdag_pos : 0 < t_dag := Real.exp_pos _
+  obtain ⟨t_numP, htnumP_pos, _, hnumP_bd⟩ :=
+    exp_neg_rpow_le_exp_neg_mul_log (c_e := c_fail / 2) (γ := γ_fail) (P_exp := Freedman.PPar)
+      (by linarith) hγf Freedman.PPar_pos.le
+  obtain ⟨t_r1, htr1_pos, _, hr1_bd⟩ :=
+    const_mul_rpow_le_rpow (C := 4 * C_chi) (β₁ := Freedman.chiPar) (β₂ := Freedman.K0Par)
+      (by positivity) (by unfold Freedman.chiPar Freedman.K0Par; norm_num)
+  obtain ⟨t_r2, htr2_pos, _, hr2_bd⟩ :=
+    const_mul_rpow_le_rpow (C := 4 * (C_exp + C_guard)) (β₁ := 8 + Freedman.nuPar) (β₂ := Freedman.K0Par)
+      (by positivity) (by unfold Freedman.nuPar Freedman.K0Par; norm_num)
+  obtain ⟨t_r3, htr3_pos, _, hr3_bd⟩ :=
+    const_mul_rpow_le_rpow (C := 6) (β₁ := Freedman.K0Par * Freedman.alphaPar) (β₂ := Freedman.K0Par)
+      (by norm_num) (by unfold Freedman.alphaPar Freedman.nuPar Freedman.K0Par; norm_num)
+  let C_greed : ℝ := (15 + 2 * C_guard) ^ 3 + 2
+  obtain ⟨t_gr, htgr_pos, _, hgr_bd⟩ :=
+    const_mul_rpow_le_rpow (C := C_greed) (β₁ := (3 / 10 : ℝ) * Freedman.nuPar) (β₂ := Freedman.nuPar)
+      (by dsimp only [C_greed]; positivity) (by unfold Freedman.nuPar; norm_num)
+  let C_leaf : ℝ := 324 * (1 + 1 / |Real.log q|)
+  have hP_gap : Freedman.AtailPar + 1 < Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par := by
+    have h1 := Freedman.P_gt_threshold
+    have hα := Freedman.alphaPar_pos
+    have hmul : 4 * Freedman.AtailPar + 10 * Freedman.K0Par < Freedman.PPar * Freedman.alphaPar := by
+      rwa [div_lt_iff₀ hα] at h1
+    have hA := Freedman.AtailPar_pos
+    unfold Freedman.K0Par at hmul ⊢; linarith
+  obtain ⟨t_lf1, htlf1_pos, _, hlf1_bd⟩ :=
+    linear_log_le_rpow_neg (C := 2 * C_leaf) (α := 1) (by dsimp only [C_leaf]; positivity) zero_lt_one
+  let c_p : ℝ := min (c_fail / 8) (1 / 2)
+  have hcp_pos : 0 < c_p := lt_min (by linarith) (by norm_num)
+  obtain ⟨t_nl, htnl_pos, _, hnl_bd⟩ :=
+    poly_log_mul_exp_neg_rpow_le (C_pre := 4 * C_leaf) (p_pow := 3 * Freedman.K0Par)
+      (c_e := c_fail / 2) (c_t := c_fail / 4) (γ := γ_fail * Freedman.alphaPar)
+      (by dsimp only [C_leaf]; positivity) (by unfold Freedman.K0Par; norm_num)
+      (by linarith) (mul_pos hγf Freedman.alphaPar_pos)
+  let t_setup : ℝ :=
+    min (1 / 10) <| min t_sp <| min t_rad <| min t_dag <| min t_numP <|
+    min t_r1 <| min t_r2 <| min t_r3 <| min t_gr <| min t_lf1 t_nl
+  have htsetup_pos : 0 < t_setup :=
+    lt_min (by norm_num) <| lt_min htsp_pos <| lt_min htrad_pos <| lt_min htdag_pos <|
+    lt_min htnumP_pos <| lt_min htr1_pos <| lt_min htr2_pos <| lt_min htr3_pos <|
+    lt_min htgr_pos <| lt_min htlf1_pos htnl_pos
+  refine ⟨t_setup, c_p, htsetup_pos, min_le_left _ _, hcp_pos, min_le_right _ _, ?_⟩
+  intro P H I hq hNc ht0 hCord_le hCheat_le hc_t hγ_t hc_h hγ_h hCchi_le hCexp_le hCguard_le
+    P_full P_flip
+  have ht_le : ∀ j, H.clock j ≤ t_setup := fun j => (clock_le_clock0 P H j).trans ht0
+  have ht_sp_le : H.clock 0 ≤ t_sp := (ht_le 0).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have ht_rad_le : H.clock 0 ≤ t_rad :=
+    (ht_le 0).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have ht_dag_le : ∀ j, H.clock j ≤ t_dag := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans (min_le_left _ _))))
+  have ht_numP_le : ∀ j, H.clock j ≤ t_numP := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))))
+  have ht_r1_le : ∀ j, H.clock j ≤ t_r1 := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        (min_le_left _ _))))))
+  have ht_r2_le : ∀ j, H.clock j ≤ t_r2 := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        ((min_le_right _ _).trans (min_le_left _ _)))))))
+  have ht_r3_le : ∀ j, H.clock j ≤ t_r3 := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))))))
+  have ht_gr_le : ∀ j, H.clock j ≤ t_gr := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+          (min_le_left _ _)))))))))
+  have ht_lf1_le : ∀ j, H.clock j ≤ t_lf1 := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+          ((min_le_right _ _).trans (min_le_left _ _))))))))))
+  have ht_nl_le : ∀ j, H.clock j ≤ t_nl := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+          ((min_le_right _ _).trans (min_le_right _ _))))))))))
+  -- Verify geometric inequalities for `pendWitness_dependsOnlyOn` & `stagePendingEv_subset_pendWitness`
+  have hchi_small : ∀ j : ℕ,
+      I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar) + 1 ≤ (H.clock j) ^ (-Freedman.K0Par) / 2 := fun j => by
+    have htj := H.clock_pos j
+    have h1 := hr1_bd (H.clock j) htj (ht_r1_le j)
+    have h2 : 4 * C_chi * (H.clock j) ^ (-Freedman.chiPar) ≤ (H.clock j) ^ (-Freedman.K0Par) := by
+      have hmul := mul_le_mul_of_nonneg_right h1 (Real.rpow_nonneg htj.le (-(Freedman.chiPar + Freedman.K0Par)))
+      have hL : 4 * C_chi * (H.clock j) ^ Freedman.K0Par * (H.clock j) ^ (-(Freedman.chiPar + Freedman.K0Par)) =
+          4 * C_chi * (H.clock j) ^ (-Freedman.chiPar) := by
+        rw [mul_assoc, ← Real.rpow_add htj]; congr 2; ring
+      have hR : (H.clock j) ^ Freedman.chiPar * (H.clock j) ^ (-(Freedman.chiPar + Freedman.K0Par)) =
+          (H.clock j) ^ (-Freedman.K0Par) := by rw [← Real.rpow_add htj]; congr 1; ring
+      rwa [hL, hR] at hmul
+    have hge1 : (1 : ℝ) ≤ (H.clock j) ^ (-Freedman.chiPar) := by
+      have := Real.rpow_le_rpow_of_nonpos htj (H.clock_le_one j) (neg_nonpos.mpr Freedman.chiPar_pos.le)
+      simpa using this
+    have hCc : I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar) ≤ C_chi * (H.clock j) ^ (-Freedman.chiPar) :=
+      mul_le_mul_of_nonneg_right hCchi_le (Real.rpow_nonneg htj.le _)
+    nlinarith only [h2, hge1, hCc, hCchi]
+  have h11_small : ∀ j : ℕ, (H.clock j) ^ (-11 : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2 := fun j => by
+    have h := (hrad_thm P H hq hNc ht_rad_le (j := j) (u := .init 0) (v := .init 0) (Nat.zero_le j)
+      Relation.ReflTransGen.refl).2
+    have hnn : 0 ≤ (H.clock j) ^ (-Freedman.K0Par) := Real.rpow_nonneg (H.clock_pos j).le _
+    linarith
+  have hr_rad : ∀ j : ℕ, 1 ≤ lookbackStage P H j →
+      witnessRadius P H j / 2 + witnessRadius P H (lookbackStage P H j) ≤ witnessRadius P H j := fun j hr1 => by
+    have htj := H.clock_pos j
+    have hj1 : 1 ≤ j := by
+      by_contra h0; have : j = 0 := by omega
+      subst this; unfold lookbackStage at hr1; simp at hr1
+    have hzr := (lookbackStage_spec P H hj1).2 hr1
+    have h1 := hr3_bd (H.clock j) htj (ht_r3_le j)
+    have h2 : 6 * (H.clock j) ^ (-(Freedman.K0Par * Freedman.alphaPar)) ≤ (H.clock j) ^ (-Freedman.K0Par) := by
+      have hmul := mul_le_mul_of_nonneg_right h1
+        (Real.rpow_nonneg htj.le (-(Freedman.K0Par * Freedman.alphaPar + Freedman.K0Par)))
+      have hL : 6 * (H.clock j) ^ Freedman.K0Par *
+            (H.clock j) ^ (-(Freedman.K0Par * Freedman.alphaPar + Freedman.K0Par)) =
+          6 * (H.clock j) ^ (-(Freedman.K0Par * Freedman.alphaPar)) := by
+        rw [mul_assoc, ← Real.rpow_add htj]; congr 2; ring
+      have hR : (H.clock j) ^ (Freedman.K0Par * Freedman.alphaPar) *
+            (H.clock j) ^ (-(Freedman.K0Par * Freedman.alphaPar + Freedman.K0Par)) =
+          (H.clock j) ^ (-Freedman.K0Par) := by rw [← Real.rpow_add htj]; congr 1; ring
+      rwa [hL, hR] at hmul
+    have hWr_le : (witnessRadius P H (lookbackStage P H j) : ℝ) ≤
+        2 * (H.clock j) ^ (-(Freedman.K0Par * Freedman.alphaPar)) := by
+      unfold witnessRadius
+      have hexp_le : Real.exp (Freedman.K0Par * H.zClock (lookbackStage P H j)) ≤
+          (H.clock j) ^ (-(Freedman.K0Par * Freedman.alphaPar)) := by
+        rw [← exp_mul_zClock P H j (Freedman.K0Par * Freedman.alphaPar), mul_assoc]
+        exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hzr.1 Freedman.K0Par_pos.le)
+      have hge1 : (1 : ℝ) ≤ (H.clock j) ^ (-(Freedman.K0Par * Freedman.alphaPar)) := by
+        have := Real.rpow_le_rpow_of_nonpos htj (H.clock_le_one j)
+          (neg_nonpos.mpr (mul_pos Freedman.K0Par_pos Freedman.alphaPar_pos).le)
+        simpa using this
+      have hc := Nat.ceil_lt_add_one (Real.exp_pos (Freedman.K0Par * H.zClock (lookbackStage P H j))).le
+      linarith only [hc, hexp_le, hge1]
+    have hWj_ge : (H.clock j) ^ (-Freedman.K0Par) ≤ (witnessRadius P H j : ℝ) := by
+      unfold witnessRadius; rw [← exp_mul_zClock P H j Freedman.K0Par]; exact Nat.le_ceil _
+    have hge6 : (6 : ℝ) ≤ (witnessRadius P H j : ℝ) := by
+      have hge1 : (1 : ℝ) ≤ (H.clock j) ^ (-(Freedman.K0Par * Freedman.alphaPar)) := by
+        have := Real.rpow_le_rpow_of_nonpos htj (H.clock_le_one j)
+          (neg_nonpos.mpr (mul_pos Freedman.K0Par_pos Freedman.alphaPar_pos).le)
+        simpa using this
+      linarith
+    have hdiv : 3 * (witnessRadius P H (lookbackStage P H j) : ℝ) ≤ (witnessRadius P H j : ℝ) := by linarith
+    have hnat : 3 * witnessRadius P H (lookbackStage P H j) ≤ witnessRadius P H j := by exact_mod_cast hdiv
+    omega
+  have hexpl_rad : ∀ j : ℕ, 1 ≤ lookbackStage P H j →
+      I.cm.C_exp * Real.exp ((8 + Freedman.nuPar) * H.zClock j) +
+        I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j) ≤
+        (witnessRadius P H j / 2 : ℕ) := fun j _ => by
+    have htj := H.clock_pos j
+    have h1 := hr2_bd (H.clock j) htj (ht_r2_le j)
+    have h2 : 4 * (C_exp + C_guard) * (H.clock j) ^ (-(8 + Freedman.nuPar)) ≤
+        (H.clock j) ^ (-Freedman.K0Par) := by
+      have hmul := mul_le_mul_of_nonneg_right h1
+        (Real.rpow_nonneg htj.le (-(8 + Freedman.nuPar + Freedman.K0Par)))
+      have hL : 4 * (C_exp + C_guard) * (H.clock j) ^ Freedman.K0Par *
+            (H.clock j) ^ (-(8 + Freedman.nuPar + Freedman.K0Par)) =
+          4 * (C_exp + C_guard) * (H.clock j) ^ (-(8 + Freedman.nuPar)) := by
+        rw [mul_assoc, ← Real.rpow_add htj]; congr 2; ring
+      have hR : (H.clock j) ^ (8 + Freedman.nuPar) *
+            (H.clock j) ^ (-(8 + Freedman.nuPar + Freedman.K0Par)) =
+          (H.clock j) ^ (-Freedman.K0Par) := by rw [← Real.rpow_add htj]; congr 1; ring
+      rwa [hL, hR] at hmul
+    have hu_le : Real.exp (Freedman.uPar * H.zClock j) ≤
+        Real.exp ((8 + Freedman.nuPar) * H.zClock j) :=
+      Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right
+        (by unfold Freedman.uPar Freedman.nuPar; norm_num) (zClock_nonneg P H j))
+    have hsum_le : I.cm.C_exp * Real.exp ((8 + Freedman.nuPar) * H.zClock j) +
+          I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j) ≤
+        (C_exp + C_guard) * (H.clock j) ^ (-(8 + Freedman.nuPar)) := by
+      rw [← exp_mul_zClock P H j (8 + Freedman.nuPar)]
+      have he1 := mul_le_mul_of_nonneg_right hCexp_le (Real.exp_pos ((8 + Freedman.nuPar) * H.zClock j)).le
+      have he2 : I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j) ≤
+          C_guard * Real.exp ((8 + Freedman.nuPar) * H.zClock j) :=
+        mul_le_mul hCguard_le hu_le (Real.exp_pos _).le (le_trans zero_le_one hCguard)
+      linarith only [he1, he2]
+    have hWj_ge : (H.clock j) ^ (-Freedman.K0Par) ≤ (witnessRadius P H j : ℝ) := by
+      unfold witnessRadius; rw [← exp_mul_zClock P H j Freedman.K0Par]; exact Nat.le_ceil _
+    have hdiv_ge : (witnessRadius P H j : ℝ) / 2 - 1 ≤ (witnessRadius P H j / 2 : ℕ) := by
+      have hmod := Nat.div_add_mod (witnessRadius P H j) 2
+      have hlt : witnessRadius P H j % 2 ≤ 1 := Nat.lt_succ_iff.mp (Nat.mod_lt _ two_pos)
+      have hcast : 2 * ((witnessRadius P H j / 2 : ℕ) : ℝ) + ((witnessRadius P H j % 2 : ℕ) : ℝ) =
+          (witnessRadius P H j : ℝ) := by exact_mod_cast hmod
+      have hltR : ((witnessRadius P H j % 2 : ℕ) : ℝ) ≤ 1 := by exact_mod_cast hlt
+      linarith only [hcast, hltR]
+    have hge4 : (4 : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) := by
+      have hge1 : (1 : ℝ) ≤ (H.clock j) ^ (-(8 + Freedman.nuPar)) := by
+        have := Real.rpow_le_rpow_of_nonpos htj (H.clock_le_one j)
+          (show -(8 + Freedman.nuPar) ≤ 0 by unfold Freedman.nuPar; norm_num)
+        simpa using this
+      nlinarith only [h2, hge1, hCexp, hCguard]
+    linarith only [hsum_le, h2, hWj_ge, hdiv_ge, hge4]
+  have hgreedy_room : ∀ j : ℕ, 1 ≤ lookbackStage P H j →
+      let r := lookbackStage P H j
+      let M_excl := (2 * (3 * witnessRadius P H r +
+        Nat.ceil (I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j))) + 1) ^ 3
+      ancBranchCount P H j * M_excl <
+        (1 + Nat.floor (Real.exp (Freedman.nuPar * H.zClock j))) + M_excl := fun j hr1 => by
+    intro r M_excl
+    have htj := H.clock_pos j
+    have hj1 : 1 ≤ j := by
+      by_contra h0; have : j = 0 := by omega
+      subst this; unfold lookbackStage at hr1; simp at hr1
+    have hzr := (lookbackStage_spec P H hj1).2 hr1
+    have hge1_30 : (1 : ℝ) ≤ (H.clock j) ^ (-(Freedman.nuPar / 30)) := by
+      have := Real.rpow_le_rpow_of_nonpos htj (H.clock_le_one j)
+        (show -(Freedman.nuPar / 30) ≤ 0 by unfold Freedman.nuPar; norm_num)
+      simpa using this
+    have hWr : (witnessRadius P H r : ℝ) ≤ 2 * (H.clock j) ^ (-(Freedman.nuPar / 30)) := by
+      unfold witnessRadius
+      have hKα : Freedman.K0Par * Freedman.alphaPar = Freedman.nuPar / 30 := by
+        unfold Freedman.alphaPar Freedman.K0Par; field_simp
+      have hexp : Real.exp (Freedman.K0Par * H.zClock r) ≤
+          (H.clock j) ^ (-(Freedman.nuPar / 30)) := by
+        rw [← exp_mul_zClock P H j (Freedman.nuPar / 30), ← hKα, mul_assoc]
+        exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hzr.1 Freedman.K0Par_pos.le)
+      have hc := Nat.ceil_lt_add_one (Real.exp_pos (Freedman.K0Par * H.zClock r)).le
+      linarith only [hc, hexp, hge1_30]
+    have hRg : (Nat.ceil (I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j)) : ℝ) ≤
+        (C_guard + 1) * (H.clock j) ^ (-(Freedman.nuPar / 30)) := by
+      have hu_le : Real.exp (Freedman.uPar * H.zClock j) ≤ (H.clock j) ^ (-(Freedman.nuPar / 30)) := by
+        rw [← exp_mul_zClock P H j (Freedman.nuPar / 30)]
+        exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right
+          (by unfold Freedman.uPar Freedman.nuPar; norm_num) (zClock_nonneg P H j))
+      have hc := Nat.ceil_lt_add_one
+        (show 0 ≤ I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j) by
+          have := I.cm.hCguard_ge1; positivity)
+      have hmul := mul_le_mul hCguard_le hu_le (Real.exp_pos _).le (le_trans zero_le_one hCguard)
+      linarith only [hc, hmul, hge1_30]
+    have hM_le : (M_excl : ℝ) ≤ (15 + 2 * C_guard) ^ 3 * (H.clock j) ^ (-(Freedman.nuPar / 10)) := by
+      have hinner : 2 * (3 * (witnessRadius P H r : ℝ) +
+            (Nat.ceil (I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j)) : ℝ)) + 1 ≤
+          (15 + 2 * C_guard) * (H.clock j) ^ (-(Freedman.nuPar / 30)) := by
+        linarith only [hWr, hRg, hge1_30]
+      have hpow : (M_excl : ℝ) ≤
+          ((15 + 2 * C_guard) * (H.clock j) ^ (-(Freedman.nuPar / 30))) ^ 3 := by
+        have hcast : (M_excl : ℝ) =
+            (2 * (3 * (witnessRadius P H r : ℝ) +
+              (Nat.ceil (I.cm.C_guard * Real.exp (Freedman.uPar * H.zClock j)) : ℝ)) + 1) ^ 3 := by
+          dsimp only [M_excl]; push_cast; rfl
+        rw [hcast]
+        exact pow_le_pow_left₀ (by positivity) hinner 3
+      calc (M_excl : ℝ) ≤ ((15 + 2 * C_guard) * (H.clock j) ^ (-(Freedman.nuPar / 30))) ^ 3 := hpow
+        _ = (15 + 2 * C_guard) ^ 3 * (H.clock j) ^ (-(Freedman.nuPar / 10)) := by
+            rw [mul_pow, ← Real.rpow_natCast ((H.clock j) ^ _) 3, ← Real.rpow_mul htj.le]
+            congr 2; ring
+    have hb_le : (ancBranchCount P H j : ℝ) ≤ (H.clock j) ^ (-((2 / 10 : ℝ) * Freedman.nuPar)) := by
+      unfold ancBranchCount; rw [ite_eq_left hr1, ← exp_mul_zClock P H j]
+      exact Nat.floor_le (Real.exp_pos _).le
+    have hprod_le : (ancBranchCount P H j : ℝ) * (M_excl : ℝ) <
+        Real.exp (Freedman.nuPar * H.zClock j) := by
+      have h1 := hgr_bd (H.clock j) htj (ht_gr_le j)
+      have h2 : C_greed * (H.clock j) ^ (-((3 / 10 : ℝ) * Freedman.nuPar)) ≤
+          (H.clock j) ^ (-Freedman.nuPar) := by
+        have hmul := mul_le_mul_of_nonneg_right h1
+          (Real.rpow_nonneg htj.le (-((13 / 10 : ℝ) * Freedman.nuPar)))
+        have hL : C_greed * (H.clock j) ^ Freedman.nuPar *
+              (H.clock j) ^ (-((13 / 10 : ℝ) * Freedman.nuPar)) =
+            C_greed * (H.clock j) ^ (-((3 / 10 : ℝ) * Freedman.nuPar)) := by
+          rw [mul_assoc, ← Real.rpow_add htj]; congr 2; ring
+        have hR : (H.clock j) ^ ((3 / 10 : ℝ) * Freedman.nuPar) *
+              (H.clock j) ^ (-((13 / 10 : ℝ) * Freedman.nuPar)) =
+            (H.clock j) ^ (-Freedman.nuPar) := by rw [← Real.rpow_add htj]; congr 1; ring
+        rwa [hL, hR] at hmul
+      have hstrict : (15 + 2 * C_guard) ^ 3 < C_greed := by dsimp only [C_greed]; linarith
+      have hpos_r : 0 < (H.clock j) ^ (-((3 / 10 : ℝ) * Freedman.nuPar)) :=
+        Real.rpow_pos_of_pos htj _
+      calc (ancBranchCount P H j : ℝ) * (M_excl : ℝ)
+          ≤ (H.clock j) ^ (-((2 / 10 : ℝ) * Freedman.nuPar)) *
+              ((15 + 2 * C_guard) ^ 3 * (H.clock j) ^ (-(Freedman.nuPar / 10))) :=
+            mul_le_mul hb_le hM_le (Nat.cast_nonneg _) (Real.rpow_nonneg htj.le _)
+        _ = (15 + 2 * C_guard) ^ 3 * (H.clock j) ^ (-((3 / 10 : ℝ) * Freedman.nuPar)) := by
+            rw [show (H.clock j) ^ (-((2 / 10 : ℝ) * Freedman.nuPar)) *
+                  ((15 + 2 * C_guard) ^ 3 * (H.clock j) ^ (-(Freedman.nuPar / 10))) =
+                (15 + 2 * C_guard) ^ 3 * ((H.clock j) ^ (-((2 / 10 : ℝ) * Freedman.nuPar)) *
+                  (H.clock j) ^ (-(Freedman.nuPar / 10))) by ring, ← Real.rpow_add htj]
+            congr 2; ring
+        _ < C_greed * (H.clock j) ^ (-((3 / 10 : ℝ) * Freedman.nuPar)) :=
+            mul_lt_mul_of_pos_right hstrict hpos_r
+        _ ≤ (H.clock j) ^ (-Freedman.nuPar) := h2
+        _ = Real.exp (Freedman.nuPar * H.zClock j) := (exp_mul_zClock P H j _).symm
+    have hfl := Nat.lt_floor_add_one (Real.exp (Freedman.nuPar * H.zClock j))
+    have hltR : ((ancBranchCount P H j * M_excl : ℕ) : ℝ) <
+        (((1 + Nat.floor (Real.exp (Freedman.nuPar * H.zClock j))) + M_excl : ℕ) : ℝ) := by
+      push_cast; linarith [Nat.cast_nonneg (α := ℝ) M_excl]
+    exact_mod_cast hltR
+  -- Prove simultaneous numerical failure bounds for `ordNumFail` and `heatNumFail`
+  have hord_fail : ∀ (s : Fin H.m) (y : Torus3D H.L),
+      P_full.eventProb (I.sw.ordNumFail s y) ≤
+        Real.exp (-(c_fail / 2) * (H.clock (s.val + 1)) ^ (-γ_fail)) := fun s y => by
+    obtain ⟨α, _, A, C, Fail, hcnt, hf, hcov⟩ := I.sw.ordNumFail_cyl s y
+    have hts := H.clock_pos (s.val + 1)
+    have hts1 := H.clock_le_one (s.val + 1)
+    have hstep_f : ∀ a ∈ A, P_full.eventProb (Fail a) ≤
+        Real.exp (-c_fail * (H.clock (s.val + 1)) ^ (-γ_fail)) * P_full.eventProb (C a) := fun a ha => by
+      refine (hf a ha).trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) (P_full.eventProb_nonneg _))
+      have hpow : (H.clock (s.val + 1)) ^ (-γ_fail) ≤ (H.clock (s.val + 1)) ^ (-I.sw.γ_tile_fail) :=
+        Real.rpow_le_rpow_of_exponent_ge hts hts1 (neg_le_neg hγ_t)
+      have hmul : c_fail * (H.clock (s.val + 1)) ^ (-γ_fail) ≤
+          I.sw.c_tile_fail * (H.clock (s.val + 1)) ^ (-I.sw.γ_tile_fail) :=
+        mul_le_mul hc_t hpow (Real.rpow_nonneg hts.le _) (le_trans hcf.le hc_t)
+      linarith
+    exact stageReplayDAG_simultaneous_numFail_bound P H P_full I.sw.dagBound
+      (C_o := C_ord) (C_h := C_heat) (c_fail := c_fail) (γ_fail := γ_fail) (j := s.val + 1)
+      I.sw.hdagBound_pos hCord hCheat hcf hγf
+      (fun v hv => (I.sw.hdagBound_ord v hv).trans
+        (mul_le_mul_of_nonneg_right hCord_le (by linarith [zClock_nonneg P H v.stageIdx])))
+      (fun v hv => (I.ht.hdagBound_heat v hv).trans
+        (mul_le_mul_of_nonneg_right hCheat_le (sq_nonneg _)))
+      I.sw.dagCuts I.ht.hdag_step (.prelimReset s y) le_rfl A C Fail (I.sw.ordNumFail s y)
+      hcnt hstep_f hcov (by simpa only [hq, hNc, t_dag, C_cubic] using ht_dag_le (s.val + 1))
+  have hheat_fail : ∀ (s : Fin H.m) (y : Torus3D H.L), s.val + 1 ≤ H.J_clear →
+      P_full.eventProb (I.ht.heatNumFail s y) ≤
+        Real.exp (-(c_fail / 2) * (H.clock (s.val + 1)) ^ (-γ_fail)) := fun s y hsJ => by
+    obtain ⟨α, _, A, C, Fail, hcnt, hf, hcov⟩ := I.ht.heatNumFail_cyl s y hsJ
+    have hts := H.clock_pos (s.val + 1)
+    have hts1 := H.clock_le_one (s.val + 1)
+    have hstep_f : ∀ a ∈ A, P_full.eventProb (Fail a) ≤
+        Real.exp (-c_fail * (H.clock (s.val + 1)) ^ (-γ_fail)) * P_full.eventProb (C a) := fun a ha => by
+      refine (hf a ha).trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) (P_full.eventProb_nonneg _))
+      have hpow : (H.clock (s.val + 1)) ^ (-γ_fail) ≤ (H.clock (s.val + 1)) ^ (-I.ht.γ_heat_fail) :=
+        Real.rpow_le_rpow_of_exponent_ge hts hts1 (neg_le_neg hγ_h)
+      have hmul : c_fail * (H.clock (s.val + 1)) ^ (-γ_fail) ≤
+          I.ht.c_heat_fail * (H.clock (s.val + 1)) ^ (-I.ht.γ_heat_fail) :=
+        mul_le_mul hc_h hpow (Real.rpow_nonneg hts.le _) (le_trans hcf.le hc_h)
+      linarith
+    exact stageReplayDAG_simultaneous_numFail_bound P H P_full I.sw.dagBound
+      (C_o := C_ord) (C_h := C_heat) (c_fail := c_fail) (γ_fail := γ_fail) (j := s.val + 1)
+      I.sw.hdagBound_pos hCord hCheat hcf hγf
+      (fun v hv => (I.sw.hdagBound_ord v hv).trans
+        (mul_le_mul_of_nonneg_right hCord_le (by linarith [zClock_nonneg P H v.stageIdx])))
+      (fun v hv => (I.ht.hdagBound_heat v hv).trans
+        (mul_le_mul_of_nonneg_right hCheat_le (sq_nonneg _)))
+      I.sw.dagCuts I.ht.hdag_step (.clearingAnchor s y) le_rfl A C Fail (I.ht.heatNumFail s y)
+      hcnt hstep_f hcov (by simpa only [hq, hNc, t_dag, C_cubic] using ht_dag_le (s.val + 1))
+  -- Helper: cardinality of `(stages ×ˢ sites)` at stage `j`: `≤ (C_leaf / 3) * (1 + z_j) * t_j^{-3 K₀}`
+  have hleaf_pair_card : ∀ (j : ℕ) (x : Torus3D H.L),
+      (((Finset.univ.filter fun s : Fin H.m => lookbackStage P H j < s.val + 1 ∧ s.val + 1 ≤ j) ×ˢ
+        (Finset.univ.filter fun y : Torus3D H.L =>
+          (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2)).card : ℝ) ≤
+        (C_leaf / 3) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par)) := fun j x => by
+    have htj := H.clock_pos j
+    have hst_card : ((Finset.univ.filter fun s : Fin H.m =>
+          lookbackStage P H j < s.val + 1 ∧ s.val + 1 ≤ j).card : ℝ) ≤
+        (1 + 1 / |Real.log q|) * (1 + H.zClock j) := by
+      have hsub : (Finset.univ.filter fun s : Fin H.m =>
+            lookbackStage P H j < s.val + 1 ∧ s.val + 1 ≤ j).image (fun s => s.val) ⊆
+          Finset.range j := fun k hk => by
+        rcases Finset.mem_image.mp hk with ⟨s, hs, rfl⟩
+        exact Finset.mem_range.mpr (by have := (Finset.mem_filter.mp hs).2.2; omega)
+      have hc : (Finset.univ.filter fun s : Fin H.m =>
+            lookbackStage P H j < s.val + 1 ∧ s.val + 1 ≤ j).card ≤ j := by
+        rw [← Finset.card_image_of_injective _ Fin.val_injective]
+        exact (Finset.card_le_card hsub).trans_eq (Finset.card_range j)
+      have hj_le : (j : ℝ) ≤ H.zClock j / |Real.log q| := by
+        rw [le_div_iff₀ habs_pos, ← hq]; exact stage_mul_abs_log_q_le_zClock P H j
+      have hcast : ((Finset.univ.filter fun s : Fin H.m =>
+            lookbackStage P H j < s.val + 1 ∧ s.val + 1 ≤ j).card : ℝ) ≤ (j : ℝ) := by
+        exact_mod_cast hc
+      have hzj := zClock_nonneg P H j
+      have h1q : 0 ≤ 1 / |Real.log q| := by positivity
+      rw [div_eq_mul_inv, mul_comm, ← one_div] at hj_le
+      nlinarith only [hcast, hj_le, hzj, h1q]
+    have hsite_card : ((Finset.univ.filter fun y : Torus3D H.L =>
+          (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2).card : ℝ) ≤
+        27 * (H.clock j) ^ (-(3 * Freedman.K0Par)) := by
+      let R := Nat.floor ((H.clock j) ^ (-Freedman.K0Par) / 2)
+      have hsub : (Finset.univ.filter fun y : Torus3D H.L =>
+            (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2) ⊆
+          Finset.univ.filter fun y : Torus3D H.L => ResetGeom.torusL1Dist H.L x y ≤ R := fun y hy =>
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _, Nat.le_floor (Finset.mem_filter.mp hy).2⟩
+      have h1 : ((Finset.univ.filter fun y : Torus3D H.L =>
+            (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2).card : ℝ) ≤
+          (2 * (R : ℝ) + 1) ^ 3 := by
+        exact_mod_cast (Finset.card_le_card hsub).trans (ResetGeom.card_torus_l1_ball_le x R)
+      have hR : (R : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2 := Nat.floor_le (by positivity)
+      have hge1 : (1 : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) := by
+        have := Real.rpow_le_rpow_of_nonpos htj (H.clock_le_one j)
+          (neg_nonpos.mpr Freedman.K0Par_pos.le)
+        simpa using this
+      have h2 : 2 * (R : ℝ) + 1 ≤ 3 * (H.clock j) ^ (-Freedman.K0Par) := by linarith
+      calc _ ≤ (3 * (H.clock j) ^ (-Freedman.K0Par)) ^ 3 := h1.trans (pow_le_pow_left₀ (by positivity) h2 3)
+        _ = 27 * (H.clock j) ^ (-(3 * Freedman.K0Par)) := by
+            rw [mul_pow, ← Real.rpow_natCast ((H.clock j) ^ (-Freedman.K0Par)) 3,
+              ← Real.rpow_mul htj.le]; norm_num; ring_nf
+    rw [Finset.card_product, Nat.cast_mul]
+    have h1 : 0 ≤ (1 + 1 / |Real.log q|) * (1 + H.zClock j) :=
+      mul_nonneg (add_nonneg zero_le_one (div_nonneg zero_le_one habs_pos.le))
+        (add_nonneg zero_le_one (zClock_nonneg P H j))
+    calc _ ≤ ((1 + 1 / |Real.log q|) * (1 + H.zClock j)) * (27 * (H.clock j) ^ (-(3 * Freedman.K0Par))) :=
+          mul_le_mul hst_card hsite_card (Nat.cast_nonneg _) h1
+      _ ≤ (C_leaf / 3) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par)) := by
+          have h2 : 0 ≤ (H.clock j) ^ (-(3 * Freedman.K0Par)) := Real.rpow_nonneg htj.le _
+          have h3 : (1 + 1 / |Real.log q|) * (1 + H.zClock j) * (27 * (H.clock j) ^ (-(3 * Freedman.K0Par))) =
+              (27 : ℝ) * ((1 + 1 / |Real.log q|) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par))) := by ring
+          have h4 : (C_leaf / 3) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par)) =
+              (108 : ℝ) * ((1 + 1 / |Real.log q|) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par))) := by
+            dsimp only [C_leaf]; ring
+          rw [h3, h4]
+          exact mul_le_mul_of_nonneg_right (by norm_num) (mul_nonneg h1 h2)
+  -- Bound `pendFlipLeavesRaw` probability `≤ (1/6) exp(-AtailPar * z_j)` and `pendNumLeaves` `≤ (1/2) exp(-c_p e^{ξ_p z_j})` AND `≤ (1/3) exp(-AtailPar * z_j)`
+  have hflip_leaves_bd : ∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+      P_flip.eventProb (pendFlipLeavesRaw P H I j x) ≤
+        (1 / 6 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)) := fun j _ x => by
+    by_cases hj0 : j = 0
+    · subst hj0
+      have hemp : pendFlipLeavesRaw P H I 0 x = ∅ := by
+        ext f; simp only [pendFlipLeavesRaw, Finset.mem_biUnion, Finset.mem_product,
+          Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+        rintro ⟨⟨s, _⟩, ⟨⟨_, hle, _⟩, _⟩, _⟩; omega
+      rw [hemp]; simp [Replay.FiniteProductSpace.eventProb]; positivity
+    · have hj1 : 1 ≤ j := Nat.pos_of_ne_zero hj0
+      have htj := H.clock_pos j
+      let st_f := Finset.univ.filter fun s : Fin H.m =>
+        lookbackStage P H j < s.val + 1 ∧ s.val + 1 ≤ j ∧ (H.clock (s.val + 1)) ^ Freedman.aPar < H.lam
+      let sites := Finset.univ.filter fun y : Torus3D H.L =>
+        (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2
+      have heach : ∀ p ∈ st_f ×ˢ sites,
+          P_flip.eventProb (spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+            (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2) ≤
+            Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) := fun p hp => by
+        have hps := (Finset.mem_filter.mp (Finset.mem_product.mp hp).1).2
+        have hmono : spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+              (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2 ⊆
+            spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+              (Nat.ceil (C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2 := fun f hf => by
+          simp only [spatialCountAlarmFlipEvent, Finset.mem_filter, Finset.mem_univ, true_and] at hf ⊢
+          refine hf.trans (Finset.card_le_card (Finset.filter_subset_filter _ fun u hu => ?_))
+          refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hu).2.trans ?_⟩
+          exact Nat.ceil_mono (mul_le_mul_of_nonneg_right hCchi_le
+            (Real.rpow_nonneg (H.clock_pos _).le _))
+        have hsp := (P_flip.eventProb_mono hmono).trans
+          (hsp_thm P H hq ht_sp_le (Nat.succ_pos _) hps.2.2 p.2)
+        have hgt := (lookbackStage_spec P H hj1).1 (p.1.val + 1) hps.1 hps.2.1
+        have hmul := mul_le_mul_of_nonneg_left hgt.le Freedman.PPar_pos.le
+        exact hsp.trans (Real.exp_le_exp.mpr (by linarith only [hmul]))
+      have hcard_sub : ((st_f ×ˢ sites).card : ℝ) ≤
+          (C_leaf / 3) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par)) := by
+        refine (Nat.cast_le.mpr (Finset.card_le_card (Finset.product_subset_product
+          (fun s hs => Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+            (Finset.mem_filter.mp hs).2.1, (Finset.mem_filter.mp hs).2.2.1⟩)
+          Finset.Subset.rfl))).trans (hleaf_pair_card j x)
+      have hlin := hlf1_bd (H.clock j) htj (ht_lf1_le j)
+      calc P_flip.eventProb (pendFlipLeavesRaw P H I j x)
+          ≤ ∑ p ∈ st_f ×ˢ sites, P_flip.eventProb _ := P_flip.eventProb_biUnion_le _ _
+        _ ≤ ((st_f ×ˢ sites).card : ℝ) * Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) :=
+            (Finset.sum_le_sum heach).trans (by rw [Finset.sum_const, nsmul_eq_mul])
+        _ ≤ ((C_leaf / 3) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par))) *
+              Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) :=
+            mul_le_mul_of_nonneg_right hcard_sub (Real.exp_pos _).le
+        _ ≤ (1 / 6 : ℝ) * ((2 * C_leaf * (1 + H.zClock j)) *
+              Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j)) := by
+            rw [← exp_mul_zClock P H j (3 * Freedman.K0Par)]
+            have hre : Real.exp (3 * Freedman.K0Par * H.zClock j) *
+                Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) =
+                Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j) := by
+              rw [← Real.exp_add]; congr 1; ring
+            have heq : (C_leaf / 3) * (1 + H.zClock j) * Real.exp (3 * Freedman.K0Par * H.zClock j) *
+                Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) =
+                (1 / 6 : ℝ) * ((2 * C_leaf * (1 + H.zClock j)) *
+                  Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j)) := by
+              rw [← hre]; ring
+            exact heq.le
+        _ ≤ (1 / 6 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)) := by
+            refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+            have h1 : 2 * C_leaf * (1 + H.zClock j) ≤ Real.exp (H.zClock j) := by
+              rw [show Real.exp (H.zClock j) = (H.clock j) ^ (-1 : ℝ) by
+                simpa using exp_mul_zClock P H j 1]
+              exact hlin
+            calc (2 * C_leaf * (1 + H.zClock j)) *
+                  Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j)
+                ≤ Real.exp (H.zClock j) *
+                    Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j) :=
+                  mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
+              _ = Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par - 1) * H.zClock j) := by
+                  rw [← Real.exp_add]; congr 1; ring
+              _ ≤ Real.exp (-(Freedman.AtailPar * H.zClock j)) :=
+                  Real.exp_le_exp.mpr (by
+                    have := mul_le_mul_of_nonneg_right (show Freedman.AtailPar ≤ Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par - 1 by linarith only [hP_gap]) (zClock_nonneg P H j)
+                    linarith only [this])
+  -- Bound `pendNumLeaves` probability (BOTH `≤ (1/3) exp(-AtailPar z_j)` AND `≤ (1/2) exp(-c_p e^{ξ_p z_j})`)
+  have hnum_leaves_bd : ∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+      P_full.eventProb (pendNumLeaves P H I j x) ≤
+        (1 / 3 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)) ∧
+      P_full.eventProb (pendNumLeaves P H I j x) ≤
+        (1 / 2 : ℝ) * Real.exp (-c_p * Real.exp (ξ_p * H.zClock j)) := fun j hj x => by
+    by_cases hj0 : j = 0
+    · subst hj0
+      have hemp : pendNumLeaves P H I 0 x = ∅ := by
+        ext ω; simp only [pendNumLeaves, Finset.mem_biUnion, Finset.mem_product,
+          Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+        rintro ⟨⟨s, _⟩, ⟨⟨_, hle⟩, _⟩, _⟩; omega
+      rw [hemp]; simp [Replay.FiniteProductSpace.eventProb]; constructor <;> positivity
+    · have hj1 : 1 ≤ j := Nat.pos_of_ne_zero hj0
+      have htj := H.clock_pos j
+      let st_n := Finset.univ.filter fun s : Fin H.m => lookbackStage P H j < s.val + 1 ∧ s.val + 1 ≤ j
+      let sites := Finset.univ.filter fun y : Torus3D H.L =>
+        (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ (H.clock j) ^ (-Freedman.K0Par) / 2
+      have hraw : P_full.eventProb (pendNumLeaves P H I j x) ≤
+          (2 * (C_leaf / 3) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par))) *
+            Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))) := by
+        have heach : ∀ p ∈ st_n ×ˢ sites,
+            P_full.eventProb (I.sw.ordNumFail p.1 p.2 ∪ I.ht.heatNumFail p.1 p.2) ≤
+              2 * Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))) := fun p hp => by
+          have hps := (Finset.mem_filter.mp (Finset.mem_product.mp hp).1).2
+          have hgt := (lookbackStage_spec P H hj1).1 (p.1.val + 1) hps.1 hps.2
+          have hpow_ge : (H.clock j) ^ (-(γ_fail * Freedman.alphaPar)) ≤
+              (H.clock (p.1.val + 1)) ^ (-γ_fail) := by
+            rw [← exp_mul_zClock P H j (γ_fail * Freedman.alphaPar),
+              ← exp_mul_zClock P H (p.1.val + 1) γ_fail, mul_assoc]
+            exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hgt.le hγf.le)
+          have h1 : P_full.eventProb (I.sw.ordNumFail p.1 p.2) ≤
+              Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))) :=
+            (hord_fail p.1 p.2).trans (Real.exp_le_exp.mpr (by
+              rw [neg_mul, neg_mul]
+              exact neg_le_neg (mul_le_mul_of_nonneg_left hpow_ge (by linarith only [hcf]))))
+          have h2 : P_full.eventProb (I.ht.heatNumFail p.1 p.2) ≤
+              Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))) :=
+            (hheat_fail p.1 p.2 (le_trans hps.2 hj)).trans (Real.exp_le_exp.mpr (by
+              rw [neg_mul, neg_mul]
+              exact neg_le_neg (mul_le_mul_of_nonneg_left hpow_ge (by linarith only [hcf]))))
+          have hun : P_full.eventProb (I.sw.ordNumFail p.1 p.2 ∪ I.ht.heatNumFail p.1 p.2) ≤
+              P_full.eventProb (I.sw.ordNumFail p.1 p.2) + P_full.eventProb (I.ht.heatNumFail p.1 p.2) := by
+            unfold Replay.FiniteProductSpace.eventProb
+            linarith [Finset.sum_union_inter (s₁ := I.sw.ordNumFail p.1 p.2)
+              (s₂ := I.ht.heatNumFail p.1 p.2) (f := P_full.prob),
+              Finset.sum_nonneg (s := I.sw.ordNumFail p.1 p.2 ∩ I.ht.heatNumFail p.1 p.2)
+                fun ω _ => P_full.prob_nonneg ω]
+          linarith only [hun, h1, h2]
+        calc P_full.eventProb (pendNumLeaves P H I j x)
+            ≤ ∑ p ∈ st_n ×ˢ sites, P_full.eventProb (I.sw.ordNumFail p.1 p.2 ∪ I.ht.heatNumFail p.1 p.2) :=
+              P_full.eventProb_biUnion_le _ _
+          _ ≤ ((st_n ×ˢ sites).card : ℝ) *
+                (2 * Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar)))) :=
+              (Finset.sum_le_sum heach).trans (by rw [Finset.sum_const, nsmul_eq_mul])
+          _ ≤ _ := by
+              have hc := hleaf_pair_card j x
+              have hnn : 0 ≤ Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))) :=
+                (Real.exp_pos _).le
+              have hmul := mul_le_mul_of_nonneg_right hc (by positivity : 0 ≤ 2 *
+                Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))))
+              linarith only [hmul]
+      -- Second bound (stretched-exp): directly from `hnl_bd`!
+      have hstr : P_full.eventProb (pendNumLeaves P H I j x) ≤
+          (1 / 2 : ℝ) * Real.exp (-c_p * Real.exp (ξ_p * H.zClock j)) := by
+        have hnl := hnl_bd (H.clock j) htj (ht_nl_le j)
+        have h1 : P_full.eventProb (pendNumLeaves P H I j x) ≤
+            (1 / 6 : ℝ) * Real.exp (-(c_fail / 4) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))) := by
+          have hsc : 2 * (C_leaf / 3) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par)) *
+                Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))) =
+              (1 / 6 : ℝ) * (4 * C_leaf * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par)) *
+                Real.exp (-(c_fail / 2) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar)))) := by ring
+          exact hraw.trans (by rw [hsc]; exact mul_le_mul_of_nonneg_left hnl (by norm_num))
+        have h2 : Real.exp (-(c_fail / 4) * (H.clock j) ^ (-(γ_fail * Freedman.alphaPar))) ≤
+            Real.exp (-c_p * Real.exp (ξ_p * H.zClock j)) := by
+          apply Real.exp_le_exp.mpr
+          rw [← exp_mul_zClock P H j (γ_fail * Freedman.alphaPar)]
+          have hξ_le : ξ_p ≤ γ_fail * Freedman.alphaPar := min_le_left _ _
+          have hcp_le : c_p ≤ c_fail / 4 := (min_le_left _ _).trans (by linarith)
+          have hexp_le : Real.exp (ξ_p * H.zClock j) ≤
+              Real.exp (γ_fail * Freedman.alphaPar * H.zClock j) :=
+            Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hξ_le (zClock_nonneg P H j))
+          have hmul := mul_le_mul hcp_le hexp_le (Real.exp_pos _).le (by linarith only [hcf])
+          linarith only [hmul]
+        linarith only [h1, h2, Real.exp_pos (-c_p * Real.exp (ξ_p * H.zClock j))]
+      -- First bound (`≤ (1/3) exp(-AtailPar z_j)`): compare each leaf directly against `exp(-PPar α z_j)`!
+      have hpol : P_full.eventProb (pendNumLeaves P H I j x) ≤
+          (1 / 3 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)) := by
+        have h1 : P_full.eventProb (pendNumLeaves P H I j x) ≤
+            (2 * (C_leaf / 3) * (1 + H.zClock j) * (H.clock j) ^ (-(3 * Freedman.K0Par))) *
+              Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) := by
+          refine (P_full.eventProb_biUnion_le _ _).trans ?_
+          have heach : ∀ p ∈ st_n ×ˢ sites,
+              P_full.eventProb (I.sw.ordNumFail p.1 p.2 ∪ I.ht.heatNumFail p.1 p.2) ≤
+                2 * Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) := fun p hp => by
+            have hps := (Finset.mem_filter.mp (Finset.mem_product.mp hp).1).2
+            have hgt := (lookbackStage_spec P H hj1).1 (p.1.val + 1) hps.1 hps.2
+            have hnp := hnumP_bd (H.clock (p.1.val + 1)) (H.clock_pos _) (ht_numP_le _)
+            have hmul := mul_le_mul_of_nonneg_left hgt.le Freedman.PPar_pos.le
+            have hord1 : P_full.eventProb (I.sw.ordNumFail p.1 p.2) ≤
+                Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) :=
+              (hord_fail p.1 p.2).trans (hnp.trans (Real.exp_le_exp.mpr (by
+                rw [mul_assoc]; exact neg_le_neg hmul)))
+            have hheat1 : P_full.eventProb (I.ht.heatNumFail p.1 p.2) ≤
+                Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) :=
+              (hheat_fail p.1 p.2 (le_trans hps.2 hj)).trans (hnp.trans (Real.exp_le_exp.mpr (by
+                rw [mul_assoc]; exact neg_le_neg hmul)))
+            have hun : P_full.eventProb (I.sw.ordNumFail p.1 p.2 ∪ I.ht.heatNumFail p.1 p.2) ≤
+                P_full.eventProb (I.sw.ordNumFail p.1 p.2) + P_full.eventProb (I.ht.heatNumFail p.1 p.2) := by
+              unfold Replay.FiniteProductSpace.eventProb
+              linarith [Finset.sum_union_inter (s₁ := I.sw.ordNumFail p.1 p.2)
+                (s₂ := I.ht.heatNumFail p.1 p.2) (f := P_full.prob),
+                Finset.sum_nonneg (s := I.sw.ordNumFail p.1 p.2 ∩ I.ht.heatNumFail p.1 p.2)
+                  fun ω _ => P_full.prob_nonneg ω]
+            linarith only [hun, hord1, hheat1]
+          calc ∑ p ∈ st_n ×ˢ sites, P_full.eventProb (I.sw.ordNumFail p.1 p.2 ∪ I.ht.heatNumFail p.1 p.2)
+              ≤ ((st_n ×ˢ sites).card : ℝ) * (2 * Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j))) :=
+                (Finset.sum_le_sum heach).trans (by rw [Finset.sum_const, nsmul_eq_mul])
+            _ ≤ _ := by
+                have hc := hleaf_pair_card j x
+                have hmul := mul_le_mul_of_nonneg_right hc
+                  (by positivity : 0 ≤ 2 * Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)))
+                linarith
+        have hlin := hlf1_bd (H.clock j) htj (ht_lf1_le j)
+        have h2 : 2 * C_leaf * (1 + H.zClock j) ≤ Real.exp (H.zClock j) := by
+          rw [show Real.exp (H.zClock j) = (H.clock j) ^ (-1 : ℝ) by
+            simpa using exp_mul_zClock P H j 1]
+          exact hlin
+        refine h1.trans ?_
+        rw [← exp_mul_zClock P H j (3 * Freedman.K0Par)]
+        have hre : 2 * (C_leaf / 3) * (1 + H.zClock j) * Real.exp (3 * Freedman.K0Par * H.zClock j) *
+            Real.exp (-(Freedman.PPar * Freedman.alphaPar * H.zClock j)) =
+            (1 / 3 : ℝ) * ((2 * C_leaf * (1 + H.zClock j)) *
+              Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j)) := by
+          rw [mul_assoc (2 * (C_leaf / 3) * (1 + H.zClock j)), ← Real.exp_add]
+          have hex : 3 * Freedman.K0Par * H.zClock j + -(Freedman.PPar * Freedman.alphaPar * H.zClock j) =
+              -(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j := by ring
+          rw [hex]; ring
+        rw [hre]
+        refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+        calc (2 * C_leaf * (1 + H.zClock j)) *
+              Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j)
+            ≤ Real.exp (H.zClock j) *
+                Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par) * H.zClock j) :=
+              mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le
+          _ = Real.exp (-(Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par - 1) * H.zClock j) := by
+              rw [← Real.exp_add]; congr 1; ring
+          _ ≤ Real.exp (-(Freedman.AtailPar * H.zClock j)) :=
+              Real.exp_le_exp.mpr (by
+                have := mul_le_mul_of_nonneg_right (show Freedman.AtailPar ≤ Freedman.PPar * Freedman.alphaPar - 3 * Freedman.K0Par - 1 by linarith only [hP_gap]) (zClock_nonneg P H j)
+                linarith only [this])
+      exact ⟨hpol, hstr⟩
+  exact ⟨hchi_small, h11_small, hr_rad, stagePendingEv_subset_pendWitness P H I hexpl_rad hgreedy_room,
+    hflip_leaves_bd, hnum_leaves_bd⟩
+
+/-- **Master Pending-Witness Induction & Flip/Num Split**:
+wires `ResetGeom.pending_covering_event_prob_le` + `ResetGeom.pending_witness_prob_induction`
+to prove `Pr(pendWitness j x) ≤ exp(-AtailPar * z_j)` AND `Pr(pendNumPart j x) ≤ exp(-c_p e^{ξ_p z_j})`
+uniformly for all `j ≤ H.J_clear` and all `x : Torus3D H.L`! -/
+theorem pendWitness_prob_and_split_uniform
+    {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (Nc : ℕ)
+    {C_ord C_heat c_fail γ_fail C_chi C_exp C_guard : ℝ}
+    (hCord : 0 ≤ C_ord) (hCheat : 0 ≤ C_heat) (hcf : 0 < c_fail) (hγf : 0 < γ_fail)
+    (hCchi : 1 ≤ C_chi) (hCexp : 1 ≤ C_exp) (hCguard : 1 ≤ C_guard) :
+    let ξ_p : ℝ := min (γ_fail * Freedman.alphaPar) ((1 / 10 : ℝ) * Freedman.nuPar)
+    ∃ (t_pend c_p : ℝ), 0 < t_pend ∧ t_pend ≤ 1 / 2 ∧ 0 < c_p ∧ 0 < ξ_p ∧
+      ∀ (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H),
+        P.q = q → P.Nc = Nc → H.clock 0 ≤ t_pend →
+        I.sw.C_ord_cut ≤ C_ord → I.ht.C_heat_cut ≤ C_heat →
+        c_fail ≤ I.sw.c_tile_fail → γ_fail ≤ I.sw.γ_tile_fail →
+        c_fail ≤ I.ht.c_heat_fail → γ_fail ≤ I.ht.γ_heat_fail →
+        I.sw.C_chi ≤ C_chi → I.cm.C_exp ≤ C_exp → I.cm.C_guard ≤ C_guard →
+        let P_full := fullProductSpace H.L P.q P.hq0 P.hq_lt1 H.m I.PrivCoord I.PrivVal I.P_priv
+        let P_flip := StageState.flipProductSpace H.L P.q P.hq0 P.hq_lt1 H.m
+        (∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+          I.cm.stagePendingEv j x ⊆ pendWitness P H I j x) ∧
+        (∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+          P_full.eventProb (pendWitness P H I j x) ≤ Real.exp (-(Freedman.AtailPar * H.zClock j))) ∧
+        (∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+          ResetGeom.dependsOnlyOn
+            ((Finset.univ.filter fun u : Torus3D H.L =>
+                ResetGeom.torusL1Dist H.L x u ≤ witnessRadius P H j) ×ˢ
+              (Finset.univ : Finset (Fin (H.m - 1))))
+            (pendFlipLeavesRaw P H I j x)) ∧
+        (∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+          P_flip.eventProb (pendFlipLeavesRaw P H I j x) ≤
+            Real.exp (-(Freedman.AtailPar * H.zClock j))) ∧
+        (∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+          P_full.eventProb (pendNumPart P H I j x) ≤
+            Real.exp (-c_p * Real.exp (ξ_p * H.zClock j))) := by
+  intro ξ_p
+  have hξ_pos : 0 < ξ_p := lt_min (mul_pos hγf Freedman.alphaPar_pos)
+    (mul_pos (by norm_num) Freedman.nuPar_pos)
+  obtain ⟨t_setup, c_p, htsetup_pos, htsetup_10, hcp_pos, hcp_half, hsetup⟩ :=
+    pendWitness_geom_and_leaf_setup hq0 hq1 Nc hCord hCheat hcf hγf hCchi hCexp hCguard
+  let C_anc0 : ℝ := 27 * Real.exp (Freedman.AtailPar * |Real.log q|)
+  have hA_gap : 4 * Freedman.K0Par < Freedman.AtailPar * Freedman.alphaPar := by
+    have h1 := Freedman.Atail_gt_threshold
+    have hα := Freedman.alphaPar_pos
+    have hmul : 100 * Freedman.K0Par < Freedman.AtailPar * Freedman.alphaPar := by
+      rwa [div_lt_iff₀ hα] at h1
+    unfold Freedman.K0Par at hmul ⊢; linarith
+  obtain ⟨t_anc1, htanc1_pos, _, hanc1_bd⟩ :=
+    const_mul_rpow_le_rpow (C := C_anc0)
+      (β₁ := 4 * Freedman.K0Par) (β₂ := Freedman.AtailPar * Freedman.alphaPar)
+      (by dsimp only [C_anc0]; positivity) hA_gap
+  obtain ⟨t_an2, htan2_pos, _, han2_bd⟩ :=
+    const_mul_rpow_le_rpow (C := max 4 (2 * (Freedman.AtailPar + 2)))
+      (β₁ := 0) (β₂ := (1 / 10 : ℝ) * Freedman.nuPar)
+      (by positivity) (mul_pos (by norm_num) Freedman.nuPar_pos)
+  let t_pend : ℝ := min t_setup (min t_anc1 t_an2)
+  have htpend_pos : 0 < t_pend := lt_min htsetup_pos (lt_min htanc1_pos htan2_pos)
+  have htpend_half : t_pend ≤ 1 / 2 := (min_le_left _ _).trans (htsetup_10.trans (by norm_num))
+  refine ⟨t_pend, c_p, htpend_pos, htpend_half, hcp_pos, hξ_pos, ?_⟩
+  intro P H I hq hNc ht0 hCord_le hCheat_le hc_t hγ_t hc_h hγ_h hCchi_le hCexp_le hCguard_le
+    P_full P_flip
+  have ht_le : ∀ j, H.clock j ≤ t_pend := fun j => (clock_le_clock0 P H j).trans ht0
+  have h10 : ∀ j, H.clock j ≤ 1 / 10 := fun j => (ht_le j).trans ((min_le_left _ _).trans htsetup_10)
+  have ht_anc1_le : ∀ j, H.clock j ≤ t_anc1 := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have ht_an2_le : ∀ j, H.clock j ≤ t_an2 := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans (min_le_right _ _))
+  obtain ⟨hchi_small, h11_small, hr_rad, hsub_pw, hflip_leaves_bd, hnum_leaves_bd⟩ :=
+    hsetup P H I hq hNc (ht0.trans (min_le_left _ _)) hCord_le hCheat_le hc_t hγ_t hc_h hγ_h
+      hCchi_le hCexp_le hCguard_le
+  -- Define `Z j = max_x Pr(pendWitness j x)` and run `ResetGeom.pending_witness_prob_induction`!
+  let Z : ℕ → ℝ := fun j =>
+    Finset.univ.sup' ⟨(0 : Torus3D H.L), Finset.mem_univ 0⟩
+      fun x => P_full.eventProb (pendWitness P H I j x)
+  have hZ_nn : ∀ j ≤ H.J_clear, 0 ≤ Z j := fun j _ =>
+    (P_full.eventProb_nonneg (pendWitness P H I j 0)).trans
+      (Finset.le_sup' (f := fun x => P_full.eventProb (pendWitness P H I j x)) (Finset.mem_univ (0 : Torus3D H.L)))
+  have hZ_le_pt : ∀ j x, P_full.eventProb (pendWitness P H I j x) ≤ Z j := fun j x =>
+    Finset.le_sup' (fun u => P_full.eventProb (pendWitness P H I j u)) (Finset.mem_univ x)
+  let C_anc : ℕ → ℝ := fun j => 27 * Real.exp (3 * Freedman.K0Par * H.zClock j)
+  have hC_anc_nn : ∀ j ≤ H.J_clear, 0 ≤ C_anc j := fun j _ => by dsimp only [C_anc]; positivity
+  -- Bound `eligibleAncLists` cardinality: `≤ (C_anc j)^{ancBranchCount j}`
+  have hanc_list_card : ∀ (j : ℕ) (x : Torus3D H.L),
+      ((eligibleAncLists P H j x).card : ℝ) ≤ (C_anc j) ^ ancBranchCount P H j := fun j x => by
+    let ball := Finset.univ.filter fun u : Torus3D H.L =>
+      ResetGeom.torusL1Dist H.L x u ≤ witnessRadius P H j / 2
+    have h1 : (eligibleAncLists P H j x).card ≤ ball.card ^ ancBranchCount P H j := by
+      calc (eligibleAncLists P H j x).card
+          ≤ (ball.powersetCard (ancBranchCount P H j)).card :=
+            Finset.card_le_card (Finset.filter_subset _ _)
+        _ = ball.card.choose (ancBranchCount P H j) := Finset.card_powersetCard _ _
+        _ ≤ ball.card ^ ancBranchCount P H j := Nat.choose_le_pow _ _
+    have hball : (ball.card : ℝ) ≤ C_anc j := by
+      have hb1 : (ball.card : ℝ) ≤ (2 * ((witnessRadius P H j / 2 : ℕ) : ℝ) + 1) ^ 3 := by
+        exact_mod_cast ResetGeom.card_torus_l1_ball_le x (witnessRadius P H j / 2)
+      have hW : (witnessRadius P H j : ℝ) ≤ 2 * Real.exp (Freedman.K0Par * H.zClock j) := by
+        unfold witnessRadius
+        have h1e : 1 ≤ Real.exp (Freedman.K0Par * H.zClock j) :=
+          Real.one_le_exp (mul_nonneg Freedman.K0Par_pos.le (zClock_nonneg P H j))
+        linarith [Nat.ceil_lt_add_one (Real.exp_pos (Freedman.K0Par * H.zClock j)).le]
+      have h2div : 2 * ((witnessRadius P H j / 2 : ℕ) : ℝ) ≤ (witnessRadius P H j : ℝ) := by
+        exact_mod_cast Nat.mul_div_le (witnessRadius P H j) 2
+      have h1e : 1 ≤ Real.exp (Freedman.K0Par * H.zClock j) :=
+        Real.one_le_exp (mul_nonneg Freedman.K0Par_pos.le (zClock_nonneg P H j))
+      have h3 : 2 * ((witnessRadius P H j / 2 : ℕ) : ℝ) + 1 ≤
+          3 * Real.exp (Freedman.K0Par * H.zClock j) := by linarith
+      calc (ball.card : ℝ) ≤ (3 * Real.exp (Freedman.K0Par * H.zClock j)) ^ 3 :=
+            hb1.trans (pow_le_pow_left₀ (by positivity) h3 3)
+        _ = C_anc j := by
+            dsimp only [C_anc]; rw [mul_pow, ← Real.exp_nat_mul]; norm_num; ring_nf
+    exact (Nat.cast_le.mpr h1).trans (by
+      rw [Nat.cast_pow]; exact pow_le_pow_left₀ (Nat.cast_nonneg _) hball _)
+  -- Disjoint supports of `pendWitness r u` for `u ∈ T ∈ eligibleAncLists j x`
+  have hsupp_all := pendWitness_dependsOnlyOn P H I hchi_small h11_small hr_rad
+  have hanc_part_bd : ∀ j ≤ H.J_clear, ∀ x : Torus3D H.L,
+      P_full.eventProb (pendAncPart P H I j x) ≤
+        if 0 < ancBranchCount P H j then
+          (C_anc j * Z (lookbackStage P H j)) ^ ancBranchCount P H j
+        else 0 := fun j hj x => by
+    by_cases hj0 : j = 0
+    · subst hj0
+      have : pendAncPart P H I 0 x = ∅ := by simp [pendAncPart]
+      rw [this]; simp only [Replay.FiniteProductSpace.eventProb, Finset.sum_empty]
+      split_ifs
+      · exact pow_nonneg (mul_nonneg (hC_anc_nn 0 hj) (hZ_nn _ (Nat.zero_le _))) _
+      · exact le_rfl
+    · by_cases hb : 0 < ancBranchCount P H j
+      · rw [ite_eq_left hb]
+        have hr1 : 1 ≤ lookbackStage P H j := by
+          unfold ancBranchCount at hb; split_ifs at hb with h; exact h; omega
+        have heq : pendAncPart P H I j x =
+            (eligibleAncLists P H j x).biUnion fun T =>
+              Finset.univ.filter fun ω => ∀ u ∈ T, ω ∈ pendWitness P H I (lookbackStage P H j) u := by
+          unfold pendAncPart; rw [ite_eq_right hj0, ite_eq_left hr1]
+        rw [heq]
+        have hcov := ResetGeom.pending_covering_event_prob_le P_full
+          ((eligibleAncLists P H j x).biUnion fun T =>
+            Finset.univ.filter fun ω => ∀ u ∈ T, ω ∈ pendWitness P H I (lookbackStage P H j) u)
+          (∅ : Finset Unit) (fun _ => ∅)
+          (eligibleAncLists P H j x)
+          (fun u => fullSpatialSupport (m := H.m) I.privSite
+            (Finset.univ.filter fun w => ResetGeom.torusL1Dist H.L u w ≤
+              witnessRadius P H (lookbackStage P H j)))
+          (fun u => pendWitness P H I (lookbackStage P H j) u)
+          (ancBranchCount P H j) (p_leaf := 0) (Z_r := Z (lookbackStage P H j))
+          (fun _ ha => (Finset.notMem_empty _ ha).elim)
+          (fun u => hZ_le_pt (lookbackStage P H j) u)
+          (fun u => hsupp_all (lookbackStage P H j) u)
+          (fun T hT => by
+            refine ⟨(Finset.mem_powersetCard.mp (Finset.mem_filter.mp hT).1).2, fun u hu v hv hne => ?_⟩
+            have hsep := (Finset.mem_filter.mp hT).2 u hu v hv hne
+            refine disjoint_fullSpatialSupport I.privSite (Finset.disjoint_left.mpr fun w hw1 hw2 => ?_)
+            have h1 := (Finset.mem_filter.mp hw1).2
+            have h2 := (Finset.mem_filter.mp hw2).2
+            rw [ResetGeom.torusL1Dist_comm H.L v w] at h2
+            have htri := ResetGeom.torusL1Dist_triangle H.L u w v
+            omega)
+          (fun ω hω => Finset.mem_union_right _
+            (by simpa only [Finset.mem_biUnion, Finset.mem_filter, Finset.mem_univ, true_and] using hω))
+        simp only [Finset.card_empty, Nat.cast_zero, mul_zero, zero_add] at hcov
+        refine hcov.trans ?_
+        rw [mul_pow]
+        exact mul_le_mul_of_nonneg_right (hanc_list_card j x)
+          (pow_nonneg (hZ_nn _ (le_trans (lookbackStage_lt P H (Nat.pos_of_ne_zero hj0)).le ‹j ≤ H.J_clear›)) _)
+      · rw [ite_eq_right hb]
+        have hr0 : ¬ 1 ≤ lookbackStage P H j := fun hr1 => by
+          have htj := H.clock_pos j
+          have h1 : 1 ≤ Real.exp ((2 / 10 : ℝ) * Freedman.nuPar * H.zClock j) :=
+            Real.one_le_exp (by have := zClock_nonneg P H j; unfold Freedman.nuPar; positivity)
+          have hpos : 0 < ancBranchCount P H j := by
+            unfold ancBranchCount; rw [ite_eq_left hr1]; exact Nat.floor_pos.mpr h1
+          exact hb hpos
+        have hemp : pendAncPart P H I j x = ∅ := by
+          unfold pendAncPart; rw [ite_eq_right hj0, ite_eq_right hr0]
+        rw [hemp]; simp [Replay.FiniteProductSpace.eventProb]
+  -- Prove the contraction bound `(C_anc j * exp(-A z_r))^{b_j} ≤ min ((1/2) exp(-A z_j)) ((1/2) exp(-c_p e^{ξ_p z_j}))`!
+  have hanc_contr : ∀ j ≤ H.J_clear, 0 < ancBranchCount P H j →
+      (C_anc j * Real.exp (-(Freedman.AtailPar * H.zClock (lookbackStage P H j)))) ^ ancBranchCount P H j ≤
+        (1 / 2 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)) ∧
+      (C_anc j * Real.exp (-(Freedman.AtailPar * H.zClock (lookbackStage P H j)))) ^ ancBranchCount P H j ≤
+        (1 / 2 : ℝ) * Real.exp (-c_p * Real.exp (ξ_p * H.zClock j)) := fun j _ hb => by
+    have hr1 : 1 ≤ lookbackStage P H j := by
+      unfold ancBranchCount at hb; split_ifs at hb with h; exact h; omega
+    have hj1 : 1 ≤ j := by
+      by_contra h0; have : j = 0 := by omega
+      subst this; unfold lookbackStage at hr1; simp at hr1
+    have htj := H.clock_pos j
+    have hzj := zClock_nonneg P H j
+    have hzr := (lookbackStage_spec P H hj1).2 hr1
+    -- Base factor `C_anc j * exp(-A z_r) ≤ exp(-K₀ z_j)`!
+    have hbase : C_anc j * Real.exp (-(Freedman.AtailPar * H.zClock (lookbackStage P H j))) ≤
+        Real.exp (-(Freedman.K0Par * H.zClock j)) := by
+      have h1 : Real.exp (-(Freedman.AtailPar * H.zClock (lookbackStage P H j))) ≤
+          Real.exp (Freedman.AtailPar * |Real.log q|) *
+            Real.exp (-(Freedman.AtailPar * Freedman.alphaPar * H.zClock j)) := by
+        rw [← Real.exp_add, ← hq]
+        have hmul := mul_le_mul_of_nonneg_left hzr.2 Freedman.AtailPar_pos.le
+        exact Real.exp_le_exp.mpr (by linarith only [hmul])
+      have h2 := hanc1_bd (H.clock j) htj (ht_anc1_le j)
+      have h2e : C_anc0 * Real.exp (-(Freedman.AtailPar * Freedman.alphaPar * H.zClock j)) ≤
+          Real.exp (-(4 * Freedman.K0Par * H.zClock j)) := by
+        rwa [exp_neg_mul_zClock P H j, exp_neg_mul_zClock P H j]
+      calc C_anc j * Real.exp (-(Freedman.AtailPar * H.zClock (lookbackStage P H j)))
+          ≤ Real.exp (3 * Freedman.K0Par * H.zClock j) *
+              (C_anc0 * Real.exp (-(Freedman.AtailPar * Freedman.alphaPar * H.zClock j))) := by
+            dsimp only [C_anc, C_anc0]
+            have hmul := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 27 * Real.exp (3 * Freedman.K0Par * H.zClock j))
+            linarith
+        _ ≤ Real.exp (3 * Freedman.K0Par * H.zClock j) *
+              Real.exp (-(4 * Freedman.K0Par * H.zClock j)) :=
+            mul_le_mul_of_nonneg_left h2e (Real.exp_pos _).le
+        _ = Real.exp (-(Freedman.K0Par * H.zClock j)) := by
+            rw [← Real.exp_add]; congr 1; ring
+    have hpow : (C_anc j * Real.exp (-(Freedman.AtailPar * H.zClock (lookbackStage P H j)))) ^
+          ancBranchCount P H j ≤
+        Real.exp (-(Freedman.K0Par * H.zClock j * (ancBranchCount P H j : ℝ))) := by
+      calc _ ≤ (Real.exp (-(Freedman.K0Par * H.zClock j))) ^ ancBranchCount P H j :=
+            pow_le_pow_left₀ (by dsimp only [C_anc]; positivity) hbase _
+        _ = Real.exp (-(Freedman.K0Par * H.zClock j * (ancBranchCount P H j : ℝ))) := by
+            rw [← Real.exp_nat_mul]; congr 1; ring
+    -- Lower bound `b_j ≥ (1/2) e^{0.2 ν z_j} ≥ (max 2 (AtailPar + 2)) * e^{0.1 ν z_j}`!
+    have he10_ge : max 4 (2 * (Freedman.AtailPar + 2)) ≤
+        Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) := by
+      have h1 := han2_bd (H.clock j) htj (ht_an2_le j)
+      rw [Real.rpow_zero] at h1
+      have h2 := mul_le_mul_of_nonneg_right h1
+        (Real.rpow_nonneg htj.le (-((1 / 10 : ℝ) * Freedman.nuPar)))
+      rw [mul_assoc, ← Real.rpow_add htj, add_neg_cancel, Real.rpow_zero, mul_one, one_mul,
+        ← exp_mul_zClock P H j] at h2
+      exact h2
+    have hb_ge : 2 * Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) ≤
+        (ancBranchCount P H j : ℝ) ∧
+        (Freedman.AtailPar + 2) * Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) ≤
+        (ancBranchCount P H j : ℝ) := by
+      have hfl := Nat.lt_floor_add_one (Real.exp ((2 / 10 : ℝ) * Freedman.nuPar * H.zClock j))
+      have hb_eq : (ancBranchCount P H j : ℝ) =
+          (Nat.floor (Real.exp ((2 / 10 : ℝ) * Freedman.nuPar * H.zClock j)) : ℝ) := by
+        unfold ancBranchCount; rw [ite_eq_left hr1]
+      have hsq : Real.exp ((2 / 10 : ℝ) * Freedman.nuPar * H.zClock j) =
+          Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) *
+            Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) := by
+        rw [← Real.exp_add]; congr 1; ring
+      have h4 : (4 : ℝ) ≤ Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) :=
+        (le_max_left _ _).trans he10_ge
+      have hA2 : 2 * (Freedman.AtailPar + 2) ≤ Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) :=
+        (le_max_right _ _).trans he10_ge
+      have hhalf : (1 / 2 : ℝ) * Real.exp ((2 / 10 : ℝ) * Freedman.nuPar * H.zClock j) ≤
+          (ancBranchCount P H j : ℝ) := by
+        rw [hb_eq, hsq]; rw [hsq] at hfl; nlinarith only [hfl, h4]
+      rw [hsq] at hhalf
+      exact ⟨by nlinarith only [hhalf, h4], by nlinarith only [hhalf, hA2, h4, Freedman.AtailPar_pos]⟩
+    have hz_ge1 : 1 ≤ H.zClock j := by
+      unfold HorizonConfig.zClock Replay.logClock
+      have h10j := h10 j
+      have hdiv : (10 : ℝ) ≤ 1 / H.clock j := by
+        rw [le_div_iff₀ htj]; linarith
+      have he1 : Real.exp 1 ≤ 10 := by
+        have h1 : (1 / 2 : ℝ) ≤ Real.exp (-(1 / 2 : ℝ)) := by
+          linarith [Real.add_one_le_exp (-(1 / 2 : ℝ))]
+        have h2 : (1 / 4 : ℝ) ≤ Real.exp (-1 : ℝ) := by
+          have hsq := pow_le_pow_left₀ (by norm_num) h1 2
+          rw [← Real.exp_nat_mul] at hsq; norm_num at hsq; exact hsq
+        have h3 := inv_anti₀ (by norm_num : (0 : ℝ) < 1 / 4) h2
+        rw [← Real.exp_neg, neg_neg] at h3; linarith
+      calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
+        _ ≤ Real.log (1 / H.clock j) := Real.log_le_log (Real.exp_pos 1) (he1.trans hdiv)
+    have hlog2 : Real.log 2 ≤ 1 := by
+      have : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
+      calc Real.log 2 ≤ Real.log (Real.exp 1) := Real.log_le_log two_pos this
+        _ = 1 := Real.log_exp 1
+    have hhalf_eq : ∀ y : ℝ, (1 / 2 : ℝ) * Real.exp y = Real.exp (y - Real.log 2) := fun y => by
+      rw [Real.exp_sub, Real.exp_log two_pos]; ring
+    refine ⟨hpow.trans ?_, hpow.trans ?_⟩
+    · rw [hhalf_eq]
+      apply Real.exp_le_exp.mpr
+      have hK12 : (1 : ℝ) ≤ Freedman.K0Par := by unfold Freedman.K0Par; norm_num
+      have he1 : (1 : ℝ) ≤ Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) :=
+        (by norm_num : (1 : ℝ) ≤ 4).trans ((le_max_left _ _).trans he10_ge)
+      have hb1 : Freedman.AtailPar + 2 ≤ (ancBranchCount P H j : ℝ) := by
+        have := mul_le_mul_of_nonneg_left he1 (show 0 ≤ Freedman.AtailPar + 2 by linarith only [Freedman.AtailPar_pos])
+        linarith only [this, hb_ge.2]
+      have hKz : Freedman.K0Par * H.zClock j * (ancBranchCount P H j : ℝ) ≥
+          (Freedman.AtailPar + 2) * H.zClock j := by
+        have h1 := mul_le_mul_of_nonneg_right hK12 hzj
+        have h2 := mul_le_mul_of_nonneg_left hb1 hzj
+        have h3 := mul_le_mul_of_nonneg_right h1 (Nat.cast_nonneg (α := ℝ) (ancBranchCount P H j))
+        linarith only [h2, h3]
+      linarith only [hKz, hz_ge1, hlog2]
+    · rw [hhalf_eq]
+      apply Real.exp_le_exp.mpr
+      have hK12 : (12 : ℝ) ≤ Freedman.K0Par := by unfold Freedman.K0Par; norm_num
+      have hcp1 : c_p ≤ 1 / 2 := hcp_half
+      have hξ_le : ξ_p ≤ (1 / 10 : ℝ) * Freedman.nuPar := min_le_right _ _
+      have hexp_le : Real.exp (ξ_p * H.zClock j) ≤
+          Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) :=
+        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hξ_le hzj)
+      have he4 : (4 : ℝ) ≤ Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) :=
+        (le_max_left _ _).trans he10_ge
+      have hKz : 12 * (ancBranchCount P H j : ℝ) ≤
+          Freedman.K0Par * H.zClock j * (ancBranchCount P H j : ℝ) := by
+        have h1 : (12 : ℝ) ≤ Freedman.K0Par * H.zClock j := by nlinarith only [hK12, hz_ge1]
+        exact mul_le_mul_of_nonneg_right h1 (Nat.cast_nonneg _)
+      have hcp_mul : c_p * Real.exp (ξ_p * H.zClock j) ≤ (1 / 2 : ℝ) * Real.exp ((1 / 10 : ℝ) * Freedman.nuPar * H.zClock j) :=
+        mul_le_mul hcp1 hexp_le (Real.exp_pos _).le (by norm_num)
+      linarith only [hKz, hb_ge.1, hcp_mul, he4, hlog2]
+  -- Invoke `ResetGeom.pending_witness_prob_induction`!
+  have hZ_bound : ∀ j ≤ H.J_clear, Z j ≤ Real.exp (-(Freedman.AtailPar * H.zClock j)) :=
+    ResetGeom.pending_witness_prob_induction H.J_clear Z H.zClock (lookbackStage P H)
+      (ancBranchCount P H) (fun j => (1 / 2 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)))
+      C_anc hZ_nn hC_anc_nn
+      (fun j _ hb => by
+        have hr1 : 1 ≤ lookbackStage P H j := by
+          unfold ancBranchCount at hb; split_ifs at hb with h; exact h; omega
+        have hj1 : 1 ≤ j := by
+          by_contra h0; have : j = 0 := by omega
+          subst this; unfold lookbackStage at hr1; simp at hr1
+        exact lookbackStage_lt P H hj1)
+      (fun j hj => by
+        refine Finset.sup'_le _ _ fun x _ => ?_
+        by_cases hj0 : j = 0
+        · subst hj0
+          have hemp : pendWitness P H I 0 x = ∅ := by rw [pendWitness]; simp
+          rw [hemp]; simp only [Replay.FiniteProductSpace.eventProb, Finset.sum_empty]
+          have hnn1 : 0 ≤ (1 / 2 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock 0)) := by positivity
+          split_ifs
+          · exact add_nonneg hnn1 (pow_nonneg (mul_nonneg (hC_anc_nn 0 hj) (hZ_nn _ (Nat.zero_le _))) _)
+          · linarith only [hnn1]
+        · have hj1 : 1 ≤ j := Nat.pos_of_ne_zero hj0
+          have hsplit := pendWitness_eq_flip_union_num P H I hj1 x
+          have hun : P_full.eventProb (pendWitness P H I j x) ≤
+              P_full.eventProb (liftFlipEvent (PrivVal := I.PrivVal) (pendFlipLeavesRaw P H I j x)) +
+              P_full.eventProb (pendNumLeaves P H I j x) +
+              P_full.eventProb (pendAncPart P H I j x) := by
+            have hu : ∀ E₁ E₂ : Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal),
+                P_full.eventProb (E₁ ∪ E₂) ≤ P_full.eventProb E₁ + P_full.eventProb E₂ := fun E₁ E₂ => by
+              unfold Replay.FiniteProductSpace.eventProb
+              linarith [Finset.sum_union_inter (s₁ := E₁) (s₂ := E₂) (f := P_full.prob),
+                Finset.sum_nonneg (s := E₁ ∩ E₂) fun ω _ => P_full.prob_nonneg ω]
+            rw [hsplit, pendNumPart, ite_eq_right hj0]
+            have hu1 := hu (liftFlipEvent (PrivVal := I.PrivVal) (pendFlipLeavesRaw P H I j x))
+              (pendNumLeaves P H I j x ∪ pendAncPart P H I j x)
+            have hu2 := hu (pendNumLeaves P H I j x) (pendAncPart P H I j x)
+            linarith only [hu1, hu2]
+          have hfl := fullProductSpace_liftFlip_eventProb H.L P.q P.hq0 P.hq_lt1 H.m I.P_priv
+            (pendFlipLeavesRaw P H I j x)
+          have h1 : P_flip.eventProb (pendFlipLeavesRaw P H I j x) ≤
+              (1 / 6 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)) := hflip_leaves_bd j hj x
+          have h2 : P_full.eventProb (pendNumLeaves P H I j x) ≤
+              (1 / 3 : ℝ) * Real.exp (-(Freedman.AtailPar * H.zClock j)) := (hnum_leaves_bd j hj x).1
+          have h3 := hanc_part_bd j hj x
+          linarith only [hun, hfl, h1, h2, h3])
+      (fun _ _ => le_rfl)
+      (fun j hj hb => (hanc_contr j hj hb).1)
+  -- Assemble all 5 conclusions!
+  refine ⟨hsub_pw,
+    fun j hj x => (hZ_le_pt j x).trans (hZ_bound j hj),
+    fun j _ x => pendFlipLeavesRaw_dependsOnlyOn P H I (hchi_small j) x,
+    fun j hj x => (hflip_leaves_bd j hj x).trans (by linarith [Real.exp_pos (-(Freedman.AtailPar * H.zClock j))]),
+    fun j hj x => ?_⟩
+  by_cases hj0 : j = 0
+  · subst hj0; simp [pendNumPart, Replay.FiniteProductSpace.eventProb]; exact (Real.exp_pos _).le
+  · have hj1 : 1 ≤ j := Nat.pos_of_ne_zero hj0
+    have hun : P_full.eventProb (pendNumPart P H I j x) ≤
+        P_full.eventProb (pendNumLeaves P H I j x) + P_full.eventProb (pendAncPart P H I j x) := by
+      unfold pendNumPart; rw [ite_eq_right hj0]
+      unfold Replay.FiniteProductSpace.eventProb
+      linarith [Finset.sum_union_inter (s₁ := pendNumLeaves P H I j x)
+        (s₂ := pendAncPart P H I j x) (f := P_full.prob),
+        Finset.sum_nonneg (s := pendNumLeaves P H I j x ∩ pendAncPart P H I j x)
+          fun ω _ => P_full.prob_nonneg ω]
+    have h1 : P_full.eventProb (pendNumLeaves P H I j x) ≤
+        (1 / 2 : ℝ) * Real.exp (-c_p * Real.exp (ξ_p * H.zClock j)) := (hnum_leaves_bd j hj x).2
+    have h2 : P_full.eventProb (pendAncPart P H I j x) ≤
+        (1 / 2 : ℝ) * Real.exp (-c_p * Real.exp (ξ_p * H.zClock j)) := by
+      have ha := hanc_part_bd j hj x
+      split_ifs at ha with hb
+      · have hr_le : lookbackStage P H j ≤ H.J_clear :=
+          le_trans (lookbackStage_lt P H hj1).le hj
+        have hpow_le : (C_anc j * Z (lookbackStage P H j)) ^ ancBranchCount P H j ≤
+            (C_anc j * Real.exp (-(Freedman.AtailPar * H.zClock (lookbackStage P H j)))) ^
+              ancBranchCount P H j :=
+          pow_le_pow_left₀ (mul_nonneg (hC_anc_nn j hj) (hZ_nn _ hr_le))
+            (mul_le_mul_of_nonneg_left (hZ_bound _ hr_le) (hC_anc_nn j hj)) _
+        exact ha.trans (hpow_le.trans (hanc_contr j hj hb).2)
+      · exact ha.trans (by positivity)
+    linarith only [hun, h1, h2]
+
+/-! ### 3C. Clearing Mark `D_j(x)` Flip/Num Split -/
+
+/-- Flip-only part of the clearing-installation covering mark `D_j(x)` at stage `j ≥ 1`, site `x`. -/
+def clearMarkFlipRaw (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H)
+    (j : ℕ) (x : Torus3D H.L) : Finset ((Torus3D H.L × Fin (H.m - 1)) → Bool) :=
+  let sites := Finset.univ.filter fun y : Torus3D H.L =>
+    (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ I.cm.C_clr_rad * (H.clock j) ^ (-4 : ℝ)
+  sites.biUnion fun y =>
+    pendFlipLeavesRaw P H I (j - 1) y ∪
+      if (H.clock j) ^ Freedman.aPar < H.lam then
+        spatialCountAlarmFlipEvent H.L H.m j
+          (Nat.ceil (I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar))) y
+      else ∅
+
+/-- Numerical (stretched-exponential) part of the clearing-installation covering mark `D_j(x)`. -/
+def clearMarkNum (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H)
+    (j : ℕ) (x : Torus3D H.L) : Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal) :=
+  let sites := Finset.univ.filter fun y : Torus3D H.L =>
+    (ResetGeom.torusL1Dist H.L x y : ℝ) ≤ I.cm.C_clr_rad * (H.clock j) ^ (-4 : ℝ)
+  sites.biUnion fun y =>
+    pendNumPart P H I (j - 1) y ∪
+      (Finset.univ.filter fun s : Fin H.m => s.val + 1 = j).biUnion fun s =>
+        I.sw.ordNumFail s y ∪ I.ht.heatNumFail s y
+
+/-- Flip-coordinate support of `clearMarkFlipRaw P H I j x` lies inside `B₁(x, 2 * witnessRadius P H j)`. -/
+lemma clearMarkFlipRaw_dependsOnlyOn (P : ScaleParams) (H : HorizonConfig P)
+    (I : ReplayCore P H) {j : ℕ}
+    (hchi_small : I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar) + 1 ≤
+      (H.clock j) ^ (-Freedman.K0Par) / 2)
+    (hchi_prev : I.sw.C_chi * (H.clock (j - 1)) ^ (-Freedman.chiPar) + 1 ≤
+      (H.clock (j - 1)) ^ (-Freedman.K0Par) / 2)
+    (hclr_le_W : I.cm.C_clr_rad * (H.clock j) ^ (-4 : ℝ) ≤ (witnessRadius P H j : ℝ))
+    (x : Torus3D H.L) :
+    ResetGeom.dependsOnlyOn
+      ((Finset.univ.filter fun u : Torus3D H.L =>
+          ResetGeom.torusL1Dist H.L x u ≤ 2 * witnessRadius P H j) ×ˢ
+        (Finset.univ : Finset (Fin (H.m - 1))))
+      (clearMarkFlipRaw P H I j x) := by
+  intro f₁ f₂ hagree
+  simp only [clearMarkFlipRaw, Finset.mem_biUnion, Finset.mem_filter, Finset.mem_univ, true_and,
+    Finset.mem_union]
+  refine exists_congr fun y => and_congr_right fun hy => ?_
+  have hy_W : ResetGeom.torusL1Dist H.L x y ≤ witnessRadius P H j := by
+    exact_mod_cast hy.trans hclr_le_W
+  have hsub_W : ∀ (u : Torus3D H.L), ResetGeom.torusL1Dist H.L y u ≤ witnessRadius P H j →
+      ResetGeom.torusL1Dist H.L x u ≤ 2 * witnessRadius P H j := fun u hu => by
+    have htri := ResetGeom.torusL1Dist_triangle H.L x y u; omega
+  have h1 : f₁ ∈ pendFlipLeavesRaw P H I (j - 1) y ↔ f₂ ∈ pendFlipLeavesRaw P H I (j - 1) y := by
+    refine pendFlipLeavesRaw_dependsOnlyOn P H I hchi_prev y f₁ f₂ fun idx hidx => ?_
+    have hu := (Finset.mem_filter.mp (Finset.mem_product.mp hidx).1).2
+    have hmono := witnessRadius_mono P H (Nat.sub_le j 1)
+    exact hagree idx (Finset.mem_product.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+      hsub_W idx.1 (hu.trans hmono)⟩, Finset.mem_univ _⟩)
+  have h2 : (f₁ ∈ if (H.clock j) ^ Freedman.aPar < H.lam then
+        spatialCountAlarmFlipEvent H.L H.m j
+          (Nat.ceil (I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar))) y else ∅) ↔
+      (f₂ ∈ if (H.clock j) ^ Freedman.aPar < H.lam then
+        spatialCountAlarmFlipEvent H.L H.m j
+          (Nat.ceil (I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar))) y else ∅) := by
+    split_ifs with hlate
+    · refine spatialCountAlarmFlipEvent_dependsOnlyOn H.L H.m j _ y f₁ f₂ fun idx hidx => ?_
+      have hu := (Finset.mem_filter.mp (Finset.mem_product.mp hidx).1).2
+      have hR_le : Nat.ceil (I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar)) ≤ witnessRadius P H j := by
+        have h1R : (Nat.ceil (I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar)) : ℝ) ≤
+            (H.clock j) ^ (-Freedman.K0Par) / 2 := by
+          have := Nat.ceil_lt_add_one (show 0 ≤ I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar) by
+            have := I.sw.hCchi_ge1; have := H.clock_pos j; positivity)
+          linarith
+        have hW : (H.clock j) ^ (-Freedman.K0Par) ≤ (witnessRadius P H j : ℝ) := by
+          unfold witnessRadius; rw [← exp_mul_zClock P H j Freedman.K0Par]; exact Nat.le_ceil _
+        have hle : (Nat.ceil (I.sw.C_chi * (H.clock j) ^ (-Freedman.chiPar)) : ℝ) ≤ (witnessRadius P H j : ℝ) := by
+          linarith [h1R, hW, Real.rpow_nonneg (H.clock_pos j).le (-Freedman.K0Par)]
+        exact_mod_cast hle
+      exact hagree idx (Finset.mem_product.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        hsub_W idx.1 (hu.trans hR_le)⟩, Finset.mem_univ _⟩)
+    · simp
+  exact or_congr h1 h2
+
+
+/-- Global post-cutoff discard event: EITHER some site remains pending
+after the last clearing stage `H.J_clear`, OR some post-cutoff stage `s ≥ H.J_clear` aborts! -/
+def globalDiscardEvent (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H) :
+    Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal) :=
+  (Finset.univ.biUnion fun x : Torus3D H.L => I.cm.stagePendingEv H.J_clear x) ∪
+    (((Finset.univ.filter fun s : Fin H.m => H.J_clear ≤ s.val) ×ˢ
+      (Finset.univ : Finset (Torus3D H.L))).biUnion fun p => I.cm.postCutoffAbort p.1 p.2)
+
+/-- **Global Discard Probability Bound**:
+wires `ResetGeom.feasible_ancestor_simultaneous_failure_bound`, `stageReplayDAG_cubic_log_treeBound`,
+`Replay.stretched_exp_absorption`, `spatialCountAlarm_prob_le_exp_neg_P`, and
+`ResetGeom.global_discard_prob_le` to prove `Pr(globalDiscardEvent) ≤ C_disc * t_m^{AtailPar/2 - 61}`! -/
+theorem globalDiscardEvent_prob_le
+    {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (Nc : ℕ)
+    {C_ord C_heat c_fail γ_fail C_chi : ℝ}
+    (hCord : 0 ≤ C_ord) (hCheat : 0 ≤ C_heat) (hcf : 0 < c_fail) (hγf : 0 < γ_fail)
+    (hCchi : 1 ≤ C_chi) :
+    ∃ (t_disc C_disc : ℝ), 0 < t_disc ∧ t_disc ≤ 1 / 2 ∧ 0 ≤ C_disc ∧
+      ∀ (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H),
+        P.q = q → P.Nc = Nc → H.clock 0 ≤ t_disc →
+        (H.L : ℝ) ≤ 4 * (H.clock H.m) ^ (-20 : ℝ) →
+        I.sw.C_ord_cut ≤ C_ord → I.ht.C_heat_cut ≤ C_heat →
+        c_fail ≤ I.sw.c_tile_fail → γ_fail ≤ I.sw.γ_tile_fail →
+        I.sw.C_chi ≤ C_chi →
+        (∀ x : Torus3D H.L,
+          (fullProductSpace H.L P.q P.hq0 P.hq_lt1 H.m I.PrivCoord I.PrivVal I.P_priv).eventProb
+            (I.cm.stagePendingEv H.J_clear x) ≤ Real.exp (-(Freedman.AtailPar * H.zClock H.J_clear))) →
+        (fullProductSpace H.L P.q P.hq0 P.hq_lt1 H.m I.PrivCoord I.PrivVal I.P_priv).eventProb
+            (globalDiscardEvent P H I) ≤
+          C_disc * (H.clock H.m) ^ (Freedman.AtailPar / 2 - 61) := by
+  have habs_pos : 0 < |Real.log q| := abs_pos.mpr (Real.log_neg hq0 hq1).ne
+  obtain ⟨t_sp, htsp_pos, _, hsp_thm⟩ := spatialCountAlarm_prob_le_exp_neg_P hq0 hq1 hCchi
+  let C_cubic : ℝ := (1 + 1 / |Real.log q|) * ((C_heat + 37) + ((Nc : ℝ) + 2) * (C_ord + 37))
+  have hCcub_nn : 0 ≤ C_cubic := by dsimp only [C_cubic]; positivity
+  let t_dag : ℝ := Real.exp (-(C_cubic / ((c_fail / 2) * (min 1 (γ_fail / 4)) ^ 4)))
+  obtain ⟨t_numP, htnumP_pos, _, hnumP_bd⟩ :=
+    exp_neg_rpow_le_exp_neg_mul_log (c_e := c_fail / 2) (γ := γ_fail) (P_exp := Freedman.PPar + 1)
+      (by linarith) hγf (by linarith [Freedman.PPar_pos])
+  -- `(1 + z_m) * t_m^{(PPar - 1)/2 - 60} ≤ t_m^{AtailPar / 2 - 61}` (huge room since `PPar ≫ AtailPar`!)
+  have hPA : Freedman.AtailPar + 2 < Freedman.PPar := by
+    have h1 := Freedman.P_gt_threshold
+    have hα : Freedman.alphaPar < 1 := by unfold Freedman.alphaPar Freedman.nuPar Freedman.K0Par; norm_num
+    have hA := Freedman.AtailPar_pos
+    have hK : (12 : ℝ) = Freedman.K0Par := rfl
+    have hmul : 4 * Freedman.AtailPar + 10 * Freedman.K0Par < Freedman.PPar * Freedman.alphaPar :=
+      (div_lt_iff₀ Freedman.alphaPar_pos).mp h1
+    nlinarith [Freedman.PPar_pos]
+  obtain ⟨t_log, htlog_pos, _, hlog_bd⟩ :=
+    linear_log_le_rpow_neg (C := 1 + 1 / |Real.log q|) (α := 1) (by positivity) zero_lt_one
+  let t_disc : ℝ := min (1 / 4) (min t_sp (min t_dag (min t_numP t_log)))
+  have htd_pos : 0 < t_disc :=
+    lt_min (by norm_num) (lt_min htsp_pos (lt_min (Real.exp_pos _) (lt_min htnumP_pos htlog_pos)))
+  let C_disc : ℝ := 128 * Real.exp (Freedman.PPar * |Real.log q|)
+  refine ⟨t_disc, C_disc, htd_pos, (min_le_left _ _).trans (by norm_num),
+    by dsimp only [C_disc]; positivity, ?_⟩
+  intro P H I hq hNc ht0 hL4 hCord_le hCheat_le hc_t hγ_t hCchi_le hpendJ
+  let P_full := fullProductSpace H.L P.q P.hq0 P.hq_lt1 H.m I.PrivCoord I.PrivVal I.P_priv
+  let P_flip := StageState.flipProductSpace H.L P.q P.hq0 P.hq_lt1 H.m
+  let PostNodes : Finset (Fin H.m × Torus3D H.L) :=
+    (Finset.univ.filter fun s : Fin H.m => H.J_clear ≤ s.val) ×ˢ Finset.univ
+  have ht_le : ∀ j, H.clock j ≤ t_disc := fun j => (clock_le_clock0 P H j).trans ht0
+  have ht_sp_le : H.clock 0 ≤ t_sp := (ht_le 0).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have ht_dag_le : ∀ j, H.clock j ≤ t_dag := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have ht_numP_le : ∀ j, H.clock j ≤ t_numP := fun j =>
+    (ht_le j).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans (min_le_left _ _))))
+  have ht_log_le : H.clock H.m ≤ t_log :=
+    (ht_le H.m).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+      ((min_le_right _ _).trans (min_le_right _ _))))
+  -- Bound each post-cutoff abort event by `exp(-(PPar - 1) * z_J)` via `feasible_ancestor_simultaneous_failure_bound`
+  have habort : ∀ p ∈ PostNodes,
+      P_full.eventProb (I.cm.postCutoffAbort p.1 p.2) ≤
+        Real.exp (-((Freedman.PPar - 1) * H.zClock H.J_clear)) := fun p hp => by
+    have hsJ : H.J_clear ≤ p.1.val := (Finset.mem_filter.mp (Finset.mem_product.mp hp).1).2
+    obtain ⟨α, _, A_all, A_feas, C, Fail, hsub, hcnt, hf, hcov⟩ := I.cm.postCutoffAbort_cover p.1 p.2 hsJ
+    have hts := H.clock_pos (p.1.val + 1)
+    have hts1 := H.clock_le_one (p.1.val + 1)
+    have hstep_f : ∀ a ∈ A_feas, P_full.eventProb (Fail a) ≤
+        Real.exp (-c_fail * (H.clock (p.1.val + 1)) ^ (-γ_fail)) * P_full.eventProb (C a) := fun a ha => by
+      refine (hf a ha).trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) (P_full.eventProb_nonneg _))
+      have hpow : (H.clock (p.1.val + 1)) ^ (-γ_fail) ≤ (H.clock (p.1.val + 1)) ^ (-I.sw.γ_tile_fail) :=
+        Real.rpow_le_rpow_of_exponent_ge hts hts1 (neg_le_neg hγ_t)
+      have hmul : c_fail * (H.clock (p.1.val + 1)) ^ (-γ_fail) ≤
+          I.sw.c_tile_fail * (H.clock (p.1.val + 1)) ^ (-I.sw.γ_tile_fail) :=
+        mul_le_mul hc_t hpow (Real.rpow_nonneg hts.le _) (le_trans hcf.le hc_t)
+      linarith
+    -- Invoke `ResetGeom.feasible_ancestor_simultaneous_failure_bound` on `A_feas.biUnion Fail`!
+    have hfeas := ResetGeom.feasible_ancestor_simultaneous_failure_bound P_full
+      (stageReplayDAG H.L P.Nc H.m (replayStepRadius P H)) I.sw.dagBound I.sw.dagCuts I.ht.hdag_step
+      (.prelimReset p.1 p.2) A_all A_feas hsub C Fail (A_feas.biUnion Fail)
+      (Real.exp_pos _).le hcnt hstep_f Finset.Subset.rfl
+    have hcub := stageReplayDAG_cubic_log_treeBound P H I.sw.dagBound
+      (C_o := C_ord) (C_h := C_heat) I.sw.hdagBound_pos hCord hCheat
+      (fun v hv => (I.sw.hdagBound_ord v hv).trans
+        (mul_le_mul_of_nonneg_right hCord_le (by linarith [zClock_nonneg P H v.stageIdx])))
+      (fun v hv => (I.ht.hdagBound_heat v hv).trans
+        (mul_le_mul_of_nonneg_right hCheat_le (sq_nonneg _)))
+    have hinp : (1 + ∑ w ∈ (stageReplayDAG H.L P.Nc H.m (replayStepRadius P H)).preds (.prelimReset p.1 p.2),
+          (Replay.treeBound (stageReplayDAG H.L P.Nc H.m (replayStepRadius P H)) I.sw.dagBound w : ℝ)) ≤
+        Real.exp (C_cubic * (1 + H.zClock (p.1.val + 1)) ^ 3) := by
+      have h1 := (hcub.2 (.prelimReset p.1 p.2) le_rfl).2
+      have hCeq : C_cubic = (1 + 1 / |Real.log P.q|) * ((C_heat + 37) + ((P.Nc : ℝ) + 2) * (C_ord + 37)) := by
+        dsimp only [C_cubic]; rw [hq, hNc]
+      rw [hCeq]
+      unfold Replay.inputBound at h1
+      push_cast at h1
+      exact h1
+    have habs := Replay.stretched_exp_absorption hCcub_nn (by linarith : c_fail / 2 < c_fail) hγf hts
+      (by simpa [show c_fail - c_fail / 2 = c_fail / 2 by ring] using ht_dag_le (p.1.val + 1))
+    have hnum_bd : P_full.eventProb (A_feas.biUnion Fail) ≤
+        Real.exp (-((Freedman.PPar + 1) * H.zClock (p.1.val + 1))) := by
+      calc P_full.eventProb (A_feas.biUnion Fail)
+          ≤ Real.exp (-c_fail * (H.clock (p.1.val + 1)) ^ (-γ_fail)) *
+              Real.exp (C_cubic * (1 + H.zClock (p.1.val + 1)) ^ 3) :=
+            hfeas.trans (mul_le_mul_of_nonneg_left hinp (Real.exp_pos _).le)
+        _ = Real.exp (C_cubic * (1 + H.zClock (p.1.val + 1)) ^ 3) *
+              Real.exp (-c_fail * (H.clock (p.1.val + 1)) ^ (-γ_fail)) := mul_comm _ _
+        _ ≤ Real.exp (-(c_fail / 2) * (H.clock (p.1.val + 1)) ^ (-γ_fail)) := habs
+        _ ≤ Real.exp (-((Freedman.PPar + 1) * H.zClock (p.1.val + 1))) :=
+            hnumP_bd (H.clock (p.1.val + 1)) hts (ht_numP_le (p.1.val + 1))
+    have hsp_bd : P_full.eventProb (if (H.clock (p.1.val + 1)) ^ Freedman.aPar < H.lam then
+          liftFlipEvent (PrivVal := I.PrivVal) (spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+            (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2) else ∅) ≤
+        Real.exp (-(Freedman.PPar * H.zClock (p.1.val + 1))) := by
+      split_ifs with hlate
+      · rw [fullProductSpace_liftFlip_eventProb]
+        have hmono : spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+              (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2 ⊆
+            spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+              (Nat.ceil (C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2 := fun f hf => by
+          simp only [spatialCountAlarmFlipEvent, Finset.mem_filter, Finset.mem_univ, true_and] at hf ⊢
+          refine hf.trans (Finset.card_le_card (Finset.filter_subset_filter _ fun u hu => ?_))
+          refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hu).2.trans ?_⟩
+          exact Nat.ceil_mono (mul_le_mul_of_nonneg_right hCchi_le (Real.rpow_nonneg hts.le _))
+        exact (P_flip.eventProb_mono hmono).trans (hsp_thm P H hq ht_sp_le (Nat.succ_pos _) hlate p.2)
+      · simp [Replay.FiniteProductSpace.eventProb]; exact (Real.exp_pos _).le
+    have hun : P_full.eventProb (I.cm.postCutoffAbort p.1 p.2) ≤
+        P_full.eventProb (A_feas.biUnion Fail) +
+          P_full.eventProb (if (H.clock (p.1.val + 1)) ^ Freedman.aPar < H.lam then
+            liftFlipEvent (PrivVal := I.PrivVal) (spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+              (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2) else ∅) := by
+      refine (P_full.eventProb_mono hcov).trans ?_
+      let S₂ := if (H.clock (p.1.val + 1)) ^ Freedman.aPar < H.lam then
+        liftFlipEvent (PrivVal := I.PrivVal) (spatialCountAlarmFlipEvent H.L H.m (p.1.val + 1)
+          (Nat.ceil (I.sw.C_chi * (H.clock (p.1.val + 1)) ^ (-Freedman.chiPar))) p.2) else ∅
+      change P_full.eventProb (A_feas.biUnion Fail ∪ S₂) ≤ P_full.eventProb (A_feas.biUnion Fail) + P_full.eventProb S₂
+      unfold Replay.FiniteProductSpace.eventProb
+      have hsum_eq := Finset.sum_union_inter (f := P_full.prob) (s₁ := A_feas.biUnion Fail) (s₂ := S₂)
+      have hnn := Finset.sum_nonneg (s := A_feas.biUnion Fail ∩ S₂) fun ω _ => P_full.prob_nonneg ω
+      linarith only [hsum_eq, hnn]
+    have hz_ge : H.zClock H.J_clear ≤ H.zClock (p.1.val + 1) := zClock_mono P H (by omega)
+    have h4 : H.clock (p.1.val + 1) ≤ 1 / 4 := (ht_le (p.1.val + 1)).trans (min_le_left _ _)
+    have hz_ge1 : Real.log 2 ≤ H.zClock (p.1.val + 1) := by
+      unfold HorizonConfig.zClock Replay.logClock
+      exact Real.log_le_log two_pos (by rw [le_div_iff₀ hts]; linarith)
+    have h2le : 2 * Real.exp (-(Freedman.PPar * H.zClock (p.1.val + 1))) ≤
+        Real.exp (-((Freedman.PPar - 1) * H.zClock (p.1.val + 1))) := by
+      rw [show (2 : ℝ) * Real.exp (-(Freedman.PPar * H.zClock (p.1.val + 1))) =
+        Real.exp (Real.log 2 - Freedman.PPar * H.zClock (p.1.val + 1)) by
+        rw [Real.exp_sub, Real.exp_log two_pos, div_eq_mul_inv, ← Real.exp_neg]]
+      exact Real.exp_le_exp.mpr (by linarith only [hz_ge1])
+    have hnum_le : Real.exp (-((Freedman.PPar + 1) * H.zClock (p.1.val + 1))) ≤
+        Real.exp (-(Freedman.PPar * H.zClock (p.1.val + 1))) :=
+      Real.exp_le_exp.mpr (by linarith [zClock_nonneg P H (p.1.val + 1)])
+    have hmonoJ : Real.exp (-((Freedman.PPar - 1) * H.zClock (p.1.val + 1))) ≤
+        Real.exp (-((Freedman.PPar - 1) * H.zClock H.J_clear)) :=
+      Real.exp_le_exp.mpr (by
+        have := mul_le_mul_of_nonneg_left hz_ge (show 0 ≤ Freedman.PPar - 1 by linarith only [hPA, Freedman.AtailPar_pos])
+        linarith only [this])
+    linarith
+  -- Invoke `ResetGeom.global_discard_prob_le`!
+  have hnodes_card : (PostNodes.card : ℝ) ≤ (1 + 1 / |Real.log q|) * (1 + H.zClock H.m) * (H.L : ℝ) ^ 3 := by
+    dsimp only [PostNodes]
+    rw [Finset.card_product, Finset.card_univ, TraceBridge.card_torus3D, Nat.cast_mul, Nat.cast_pow]
+    have h1 : ((Finset.univ.filter fun s : Fin H.m => H.J_clear ≤ s.val).card : ℝ) ≤ (H.m : ℝ) := by
+      have hc : (Finset.univ.filter fun s : Fin H.m => H.J_clear ≤ s.val).card ≤ H.m := by
+        simpa [Fintype.card_fin] using Finset.card_filter_le (Finset.univ : Finset (Fin H.m)) _
+      exact_mod_cast hc
+    have hm_le : (H.m : ℝ) ≤ (1 + 1 / |Real.log q|) * (1 + H.zClock H.m) := by
+      have hj := stage_mul_abs_log_q_le_zClock P H H.m
+      rw [hq] at hj
+      have hdiv : (H.m : ℝ) ≤ H.zClock H.m / |Real.log q| := (le_div_iff₀ habs_pos).mpr hj
+      have h1q : 0 ≤ 1 / |Real.log q| := by positivity
+      rw [div_eq_mul_inv, mul_comm, ← one_div] at hdiv
+      have hzm := zClock_nonneg P H H.m
+      nlinarith only [hdiv, h1q, hzm]
+    exact mul_le_mul_of_nonneg_right (h1.trans hm_le) (by positivity)
+  have hgd := ResetGeom.global_discard_prob_le P_full H.L (globalDiscardEvent P H I)
+    (fun x => I.cm.stagePendingEv H.J_clear x) PostNodes (fun p => I.cm.postCutoffAbort p.1 p.2)
+    (A := Freedman.AtailPar) (P_exp := Freedman.PPar - 1) (z_J := H.zClock H.J_clear)
+    (z_m := H.zClock H.m) (C_ab := 1 + 1 / |Real.log q|)
+    (Real.exp_pos _).le Finset.Subset.rfl hpendJ habort hnodes_card
+  -- Convert `L^3 * exp(-A z_J)` and `(1+1/|log q|)(1+z_m) L^3 exp(-(P-1) z_J)` to `C_disc * t_m^{A/2 - 61}`!
+  have htm := H.clock_pos H.m
+  have htm1 := H.clock_le_one H.m
+  have hL3 : (H.L : ℝ) ^ 3 ≤ 64 * (H.clock H.m) ^ (-60 : ℝ) := by
+    calc (H.L : ℝ) ^ 3 ≤ (4 * (H.clock H.m) ^ (-20 : ℝ)) ^ 3 :=
+          pow_le_pow_left₀ (Nat.cast_nonneg _) hL4 3
+      _ = 64 * (H.clock H.m) ^ (-60 : ℝ) := by
+          rw [mul_pow, ← Real.rpow_natCast ((H.clock H.m) ^ (-20 : ℝ)) 3,
+            ← Real.rpow_mul htm.le]; norm_num
+  have hJ_ge : H.zClock H.m / 2 - |Real.log q| ≤ H.zClock H.J_clear := by
+    rw [← hq]; exact H.hJ_z_ge
+  have hexp_A : Real.exp (-(Freedman.AtailPar * H.zClock H.J_clear)) ≤
+      Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2) := by
+    rw [← exp_neg_mul_zClock P H H.m (Freedman.AtailPar / 2), ← Real.exp_add]
+    have h1 := mul_le_mul_of_nonneg_left hJ_ge Freedman.AtailPar_pos.le
+    have h2 := mul_le_mul_of_nonneg_right (show Freedman.AtailPar ≤ Freedman.PPar by linarith only [hPA]) habs_pos.le
+    exact Real.exp_le_exp.mpr (by linarith only [h1, h2])
+  have hexp_P : Real.exp (-((Freedman.PPar - 1) * H.zClock H.J_clear)) ≤
+      Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2) := by
+    have h1 := mul_le_mul_of_nonneg_right (show Freedman.AtailPar ≤ Freedman.PPar - 1 by linarith only [hPA])
+      (zClock_nonneg P H H.J_clear)
+    exact (Real.exp_le_exp.mpr (by linarith only [h1])).trans hexp_A
+  have hlogm : (1 + 1 / |Real.log q|) * (1 + H.zClock H.m) ≤ (H.clock H.m) ^ (-1 : ℝ) :=
+    hlog_bd (H.clock H.m) htm ht_log_le
+  have h1_le_inv : (1 : ℝ) ≤ (H.clock H.m) ^ (-1 : ℝ) := by
+    have := Real.rpow_le_rpow_of_nonpos htm htm1 (by norm_num : (-1 : ℝ) ≤ 0); simpa using this
+  have hterm1 : (H.L : ℝ) ^ 3 * Real.exp (-(Freedman.AtailPar * H.zClock H.J_clear)) ≤
+      64 * Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2 - 61) := by
+    calc (H.L : ℝ) ^ 3 * Real.exp (-(Freedman.AtailPar * H.zClock H.J_clear))
+        ≤ (64 * (H.clock H.m) ^ (-60 : ℝ)) *
+            (Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2)) :=
+          mul_le_mul hL3 hexp_A (Real.exp_pos _).le (by positivity)
+      _ = 64 * Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2 - 60) := by
+          rw [show 64 * (H.clock H.m) ^ (-60 : ℝ) *
+                (Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2)) =
+              64 * Real.exp (Freedman.PPar * |Real.log q|) *
+                ((H.clock H.m) ^ (-60 : ℝ) * (H.clock H.m) ^ (Freedman.AtailPar / 2)) by ring,
+            ← Real.rpow_add htm]; congr 2; ring
+      _ ≤ 64 * Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2 - 61) := by
+          refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+          exact Real.rpow_le_rpow_of_exponent_ge htm htm1 (by linarith)
+  have hterm2 : (1 + 1 / |Real.log q|) * (1 + H.zClock H.m) * (H.L : ℝ) ^ 3 *
+        Real.exp (-((Freedman.PPar - 1) * H.zClock H.J_clear)) ≤
+      64 * Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2 - 61) := by
+    calc _ ≤ (H.clock H.m) ^ (-1 : ℝ) * (64 * (H.clock H.m) ^ (-60 : ℝ)) *
+              (Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2)) := by
+            refine mul_le_mul (mul_le_mul hlogm hL3 (by positivity) (Real.rpow_nonneg htm.le _))
+              hexp_P (Real.exp_pos _).le (by positivity)
+      _ = 64 * Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2 - 61) := by
+            rw [show (H.clock H.m) ^ (-1 : ℝ) * (64 * (H.clock H.m) ^ (-60 : ℝ)) *
+                  (Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2)) =
+                64 * Real.exp (Freedman.PPar * |Real.log q|) *
+                  (((H.clock H.m) ^ (-1 : ℝ) * (H.clock H.m) ^ (-60 : ℝ)) *
+                    (H.clock H.m) ^ (Freedman.AtailPar / 2)) by ring,
+              ← Real.rpow_add htm, ← Real.rpow_add htm]; congr 2; ring
+  change P_full.eventProb (globalDiscardEvent P H I) ≤
+    128 * Real.exp (Freedman.PPar * |Real.log q|) * (H.clock H.m) ^ (Freedman.AtailPar / 2 - 61)
+  linarith only [hgd, hterm1, hterm2]
+
+/-- **Concrete Simultaneous Path-Hitting Survival Bound**:
+wires the concrete ordinary late-reversal marks `ordInstallFlipEvent` and clearing marks `ClrEv`
+directly into `ResetGeom.simultaneous_path_hitting_survival_bound`. -/
+theorem concrete_simultaneous_path_hitting_survival_bound
+    (P : ScaleParams) (H : HorizonConfig P) (I : ReplayCore P H)
+    (x₀ : Torus3D H.L) {n k₁ k₂ : ℕ} (hn : 1 ≤ n) (hL : 4 * n + 4 < H.L)
+    (hk₁ : k₁ ≤ H.m) (hk₂ : k₂ ≤ H.J_clear)
+    {C_u_max C_ord_cut C_clr_cut : ℝ} (hCu_ge1 : 1 ≤ C_u_max) (hCu_le : I.sw.C_u ≤ C_u_max)
+    (hC1 : 0 < C_ord_cut) (hC2 : 0 < C_clr_cut)
+    (hcut₁ : H.clock k₁ ≤ (C_ord_cut / (n : ℝ)) ^ (1 / (3 * Freedman.uPar)))
+    (hcut₂ : H.clock k₂ ≤ (C_clr_cut / (n : ℝ)) ^ (1 / (1 + Freedman.ehPar)))
+    (T_ret T_omit : FullOmega H.L H.m I.PrivCoord I.PrivVal → Finset (Torus3D H.L))
+    (ClrEv : ℕ → Torus3D H.L → Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal))
+    (PathHit : Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal))
+    (hpath_metric : ∀ ω ∈ PathHit,
+      (∀ y : Torus3D H.L, (ResetGeom.torusL1Dist H.L x₀ y : ℝ) / 2 - (n : ℝ) / 4 ≤
+        ResetGeom.collapsedDist H.L (T_ret ω) x₀ y) ∧
+      ∃ γ : Fin (n + 1) → Torus3D H.L,
+        ResetGeom.IsForwardPath H.L x₀ n γ ∧ ∀ k : Fin (n + 1), γ k ∈ T_ret ω ∪ T_omit ω)
+    (homit_cover : ∀ ω ∈ PathHit, ∀ v ∈ T_omit ω,
+      (∃ j ∈ Finset.Ico k₁ (H.m + 1), 1 ≤ j ∧ (H.clock j) ^ Freedman.aPar < H.lam ∧
+        fullOmegaFlips ω ∈ ordInstallFlipEvent H.L H.m j
+          (Nat.ceil (I.sw.C_u * (H.clock j) ^ (-Freedman.uPar))) v) ∨
+      (∃ j ∈ Finset.Ico k₂ (H.J_clear + 1), ω ∈ ClrEv j v))
+    (hclr_p : ∀ j ∈ Finset.Ico k₂ (H.J_clear + 1), ∀ v : Torus3D H.L,
+      (fullProductSpace H.L P.q P.hq0 P.hq_lt1 H.m I.PrivCoord I.PrivVal I.P_priv).eventProb (ClrEv j v) ≤
+        (H.clock j) ^ (Freedman.AtailPar / 2)) :
+    let P_full := fullProductSpace H.L P.q P.hq0 P.hq_lt1 H.m I.PrivCoord I.PrivVal I.P_priv
+    let θ₁ : ℝ := 1 - 2 * Freedman.aPar - 3 * Freedman.uPar
+    let β₁ : ℝ := 3 * Freedman.uPar
+    let θ₂ : ℝ := Freedman.AtailPar / 2
+    let β₂ : ℝ := 1 + Freedman.ehPar
+    let C_ball : ℝ := (5 * C_u_max) ^ 3 * (2 * P.q * (1 - P.q))⁻¹
+    P_full.eventProb PathHit ≤
+      125 * (C_ball * C_ord_cut ^ (θ₁ / β₁) / (1 - P.q ^ θ₁) * (n : ℝ) ^ (3 - θ₁ / β₁) +
+        C_clr_cut ^ (θ₂ / β₂) / (1 - P.q ^ θ₂) * (n : ℝ) ^ (3 - θ₂ / β₂)) := by
+  intro P_full θ₁ β₁ θ₂ β₂ C_ball
+  let OrdEv : ℕ → Torus3D H.L → Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal) := fun j v =>
+    if 1 ≤ j ∧ (H.clock j) ^ Freedman.aPar < H.lam then
+      liftFlipEvent (PrivVal := I.PrivVal)
+        (ordInstallFlipEvent H.L H.m j (Nat.ceil (I.sw.C_u * (H.clock j) ^ (-Freedman.uPar))) v)
+    else ∅
+  let ClrEv' : ℕ → Torus3D H.L → Finset (FullOmega H.L H.m I.PrivCoord I.PrivVal) := fun j v =>
+    if j ≤ H.J_clear then ClrEv j v else ∅
+  refine ResetGeom.simultaneous_path_hitting_survival_bound P_full x₀ hn hL hk₁
+    (le_trans hk₂ H.hJ_le) (H.clock_pos 0) P.hq0 P.hq_lt1 Freedman.late_cascade_exponent_pos
+    (div_pos Freedman.AtailPar_pos two_pos) (mul_pos (by norm_num) Freedman.uPar_pos)
+    (by unfold β₂ Freedman.ehPar; norm_num) hC1 hC2
+    (by rwa [← clock_eq_clock0_mul_pow P H k₁]) (by rwa [← clock_eq_clock0_mul_pow P H k₂])
+    T_ret T_omit OrdEv ClrEv' PathHit hpath_metric ?_ ?_ ?_
+    (by have := sub_pos.mpr P.hq_lt1; have := P.hq0; dsimp only [C_ball]; positivity)
+  · intro ω hω v hv
+    rcases homit_cover ω hω v hv with ⟨j, hj, hj1, hlate, hfl⟩ | ⟨j, hj, hclr⟩
+    · refine Or.inl ⟨j, hj, ?_⟩
+      dsimp only [OrdEv]; rw [ite_eq_left ⟨hj1, hlate⟩]
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hfl⟩
+    · have hjJ : j ≤ H.J_clear := Nat.lt_succ_iff.mp (Finset.mem_Ico.mp hj).2
+      refine Or.inr ⟨j, Finset.mem_Ico.mpr ⟨(Finset.mem_Ico.mp hj).1, by have := H.hJ_le; omega⟩, ?_⟩
+      dsimp only [ClrEv']; rw [ite_eq_left hjJ]; exact hclr
+  · intro j _ v
+    dsimp only [OrdEv]; split_ifs with h
+    · rw [fullProductSpace_liftFlip_eventProb H.L P.q P.hq0 P.hq_lt1 H.m I.P_priv]
+      have hmono : ordInstallFlipEvent H.L H.m j (Nat.ceil (I.sw.C_u * (H.clock j) ^ (-Freedman.uPar))) v ⊆
+          ordInstallFlipEvent H.L H.m j (Nat.ceil (C_u_max * (H.clock j) ^ (-Freedman.uPar))) v := fun f hf => by
+        obtain ⟨u, hu, hfu⟩ := (Finset.mem_filter.mp hf).2
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, u, hu.trans (Nat.ceil_mono
+          (mul_le_mul_of_nonneg_right hCu_le (Real.rpow_nonneg (H.clock_pos j).le _))), hfu⟩
+      refine ((StageState.flipProductSpace H.L P.q P.hq0 P.hq_lt1 H.m).eventProb_mono hmono).trans ?_
+      rw [← clock_eq_clock0_mul_pow P H j]
+      exact ordInstallFlipEvent_prob_le P H hCu_ge1 h.1 h.2 v
+    · simp only [Replay.FiniteProductSpace.eventProb, Finset.sum_empty]
+      have := sub_pos.mpr P.hq_lt1; have := P.hq0; have := H.clock_pos 0
+      dsimp only [C_ball]; unfold Replay.clock; positivity
+  · intro j hj v
+    dsimp only [ClrEv']; split_ifs with hjJ
+    · rw [← clock_eq_clock0_mul_pow P H j]
+      exact hclr_p j (Finset.mem_Ico.mpr ⟨(Finset.mem_Ico.mp hj).1, Nat.lt_succ_of_le hjJ⟩) v
+    · simp only [Replay.FiniteProductSpace.eventProb, Finset.sum_empty]
+      have := P.hq0; have := H.clock_pos 0; unfold Replay.clock; positivity
+
+
+end
+
+end Anderson3D.Multiscale.MasterRepair

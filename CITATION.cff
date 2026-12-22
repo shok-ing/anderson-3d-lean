@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the papers below."
+title: "The three-dimensional Anderson model with random signs: Lean 4 proofs"
+type: software
+license: MIT
+authors:
+  - family-names: Hokanson
+    given-names: Silas
+    orcid: "https://orcid.org/0009-0003-1817-1684"
+repository-code: "https://github.com/shok-ing/anderson-3d-lean"
+references:
+  - type: article
+    title: "Purely absolutely continuous spectrum for weak Bernoulli disorder in three dimensions"
+    authors:
+      - family-names: Hokanson
+        given-names: Silas
+        orcid: "https://orcid.org/0009-0003-1817-1684"
+    year: 2026
+    notes: "Produced by AI systems (GPT 6.3 Astra, Gemini Neon and Claude), directed by the author."
+  - type: article
+    title: "Quantum diffusion at fixed weak disorder for the three-dimensional Anderson model with random signs"
+    authors:
+      - family-names: Hokanson
+        given-names: Silas
+        orcid: "https://orcid.org/0009-0003-1817-1684"
+    year: 2026
+    notes: "Produced by AI systems (GPT 6.3 Astra, Gemini Neon and Claude), directed by the author."

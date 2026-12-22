@@ -1,0 +1,42 @@
+\section{Proofs of the further consequences}\label{qd:cors}
+
+In this section $\sigma$ is smaller than the thresholds of Theorem~\ref{qd:main} and of \cite[Theorem 1.1]{qd:companion}, and
+$I$ is the intersection of the intervals of the two theorems. It still contains $J$, and \eqref{qd:limit} remains true for
+packets with energies in a smaller interval. By Theorem~\ref{qd:analytic} there is a number $K$ such that $D\le K$ outside a
+$\nu_\sigma$-null set. Change $D$ to $1$ on this set and increase $K$ to at least $1$. By Lemma~\ref{qd:nullsets} this does not
+affect \eqref{qd:limit}. So we may assume $0<D\le K$ on $I$. We do not track how $K$ depends on $\sigma$.
+
+\begin{proof}[Proof of Theorem~\ref{qd:lower}]
+For $R>0$ let $\Phi_R(y)=\min(|y|^2,R)$ and
+\[
+ \mathsf h_R(D)=\int_{\mathbb R^3}\Phi_R(y)\,\mathfrak g_D(y)\,dy .
+\]
+As $R\to\infty$, $\mathsf h_R(D)$ increases to the second moment $6D$. For each $T$ and $R$
+\[
+ \frac{X_T(\psi)}T\ge\sum_x\bigl|(e^{-iTH_\sigma}\psi)(x)\bigr|^2\,\Phi_R\bigl(x/\sqrt T\bigr),
+\]
+and by Theorem~\ref{qd:main} the right side converges in probability to $\int_I\mathsf h_R(D)\,d\mu_\psi$. Since
+$6D\le6K$ and $\mu_\psi$ is finite, $\int_I(6D-\mathsf h_R(D))\,d\mu_\psi$ tends to zero almost surely as
+$R\to\infty$, by monotone convergence. Given $\delta,\varepsilon>0$ choose $R$ such that this difference exceeds $\delta/2$ with
+probability at most $\varepsilon$. Then
+\[
+ \limsup_{T\to\infty}\mathbb P\Bigl(\frac{X_T(\psi)}T<6\int_ID\,d\mu_\psi-\delta\Bigr)\le\varepsilon .
+\]
+The slope is at most $6K\|\psi\|^2$. Almost surely $\mu_\psi$ has all its mass $\|\psi\|^2$
+on $I$. Then the slope is positive if $\psi\ne0$, because $D>0$ on $I$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{qd:cor}]
+(i) Both sides of \eqref{qd:limit} are bounded by $\|\Phi\|_\infty\|\psi\|^2$, which is integrable. Convergence in
+probability with an integrable bound implies convergence in $L^1$.
+
+(ii) By \cite[Theorem 1.1]{qd:companion} the interval $I$ is almost surely contained in the spectrum, so
+$\mathbf 1_{I'}(H_\sigma)\ne0$. Hence almost surely there is a site $y$ with $\mathbf 1_{I'}(H_\sigma)\delta_y\ne0$. The first
+such site in a fixed enumeration of $\mathbb Z^3$ depends measurably on $X$, and so does the normalized vector.
+
+(iii) Let $I'\subset I_1\cap I_2$ be an open interval and $\psi=\mathbf 1_{I'}(H_\sigma)\delta_0$. Take
+$\Phi(y)=\cos y_1$, for which $\int\Phi\,\mathfrak g_D=e^{-D}$. Limits in probability are unique, so
+$\int_{I'}e^{-D_1}d\mu_{\delta_0}=\int_{I'}e^{-D_2}d\mu_{\delta_0}$ almost surely. The expectation is
+$\int_{I'}(e^{-D_1}-e^{-D_2})\,d\nu_\sigma=0$. As $I'$ is arbitrary, $D_1=D_2$ almost everywhere with respect to $\nu_\sigma$ on
+$I_1\cap I_2$.
+\end{proof}

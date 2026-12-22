@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Quantum diffusion at fixed weak disorder on Z^3 with random signs: a Lean 4 proof"
+type: software
+license: MIT
+authors:
+  - family-names: Hokanson
+    given-names: Silas
+    orcid: "https://orcid.org/0009-0003-1817-1684"
+repository-code: "https://github.com/shok-ing/anderson-3d-lean"
+preferred-citation:
+  type: article
+  title: "Quantum diffusion at fixed weak disorder for the three-dimensional Anderson model with random signs"
+  authors:
+    - family-names: Hokanson
+      given-names: Silas
+      orcid: "https://orcid.org/0009-0003-1817-1684"
+  year: 2026
+  notes: "Produced by AI systems (GPT 6.3 Astra, Gemini Neon and Claude), directed by the author."

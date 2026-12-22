@@ -1,0 +1,344 @@
+\section{Finite experiment and induction bounds}\label{anderson:design}
+
+We use natural logarithms, counting measure on lattices and the Euclidean
+operator norm unless a different norm is indicated. The notation
+$\lesssim$ allows a fixed multiplicative constant and $\asymp$ denotes
+two-sided comparison. All constants will be uniform in the horizon and
+in $E\in I$. We take $I$ with closure in the free band and work with
+bounds uniform up to that closure. A superscript $\circ 2$ indicates the
+entrywise square. Real and imaginary parts of square matrices are the
+Hermitian parts $(M+M^*)/2$ and $(M-M^*)/(2i)$, respectively. On complex
+symmetric matrices these agree with entrywise real and imaginary parts.
+We write $\operatorname{dist}$ for the periodic nearest-neighbor distance
+and round spatial radii up to lattice units. Cube enlargements are
+concentric. Bounds called negligible below are $O_D(t^D)$ for every
+fixed $D>0$ at the clock $t$ in use.
+
+\subsection{Parameters and reports}
+
+Use the following fixed positive exponents.
+\begin{equation}\label{anderson:params}
+ \begin{gathered}
+ \delta=.01,\quad\eta=10^{-7},\quad\beta=10^{-5},\quad
+ a=.0001,\quad\chi=.001,\\
+ \nu=10^{-16},\quad u=10^{-20},\quad e=.0035,\quad e_h=.0036,\\
+ s=10^{-28},\qquad a_*=s/100,\qquad k=a_*/1000 .
+ \end{gathered}
+\end{equation}
+Take $K_0=12$, $\alpha_0=\nu/(30K_0)$ and fix
+\[
+ A_{\rm tail}>100K_0/\alpha_0,\qquad
+ P>(4A_{\rm tail}+10K_0)/\alpha_0 .
+\]
+Choose an integer $B\ge100$ with
+$(1-2a-3\chi)(B+1)>P+1$. This bounds the number of changes of sign in
+the spatial tests. Choose the fixed broad coordinate and spatial bounds
+with slack as in Section~\ref{anderson:start}. The grid below uses a
+fixed number $N_c$ of colors. Choose
+\[
+ 0<d<\min(10^{-27},\eta/(100N_c)).
+\]
+Then fix $0<w<1/4$ sufficiently small for the weighted row estimate in
+Section~\ref{anderson:matrix}, put $q=1-w$, and take the disorder
+threshold sufficiently small after these choices. For a large positive
+integer horizon $m$ put
+\begin{equation}\label{anderson:schedule}
+ \lambda=\frac{\sigma}{\sqrt{1-q^m}},\qquad
+ t_j=\lambda^2q^j,\qquad z_j=\log(1/t_j),\quad 0\le j\le m .
+\end{equation}
+Take $m$ large enough that $\lambda\le2\sigma$ and let $L=L_m$ be the
+least power of two at least $t_m^{-20}$. The variance of a remaining
+observation through the horizon at clock $t_j$ is $t_j-t_m$. We keep
+the offset $t_m$ in numerical diagonals. A step at clock $t$ is called
+late if $\lambda>t^a$. An ordinary sweep uses its starting clock and
+clearing uses its ending clock.
+
+At each site start the report at zero. The first nonzero report has
+a fair sign, and the sign changes between reports $j$ and $j+1$ with
+probability
+\[
+ p^{\rm flip}_j=\tfrac12\left(1-
+              \sqrt{(1-q^j)/(1-q^{j+1})}\right),\qquad 1\le j<m .
+\]
+Use independent coins across times and sites. The modulus at $j$ is
+$\sqrt{\lambda^2-t_j}$. Multiplying by the conditional mean of the
+next sign shows that the reports form a martingale. Their deterministic
+squares imply that the variance of a one-step increment is $wt_j$.
+The last reports have precisely the true law $\sigma X_x$. A request for
+the true value reads through the remaining steps at its site. Its
+conditional mean given the current report is that report. We use one
+realization of all these variables, and of the additional random orders
+and signs described below, for all energies. The information used at one
+energy will be specified in Section~\ref{anderson:replay}.
+
+\subsection{The damped inverse}
+
+A terminal is a site installed at its true real value. All other sites
+are active. Use the full torus inverse and its restriction to active
+rows and columns,
+\[
+ R_y=(-\operatorname{Adj}+\operatorname{diag}y-E)^{-1},
+ \qquad G=(R_y)_{\rm active,active}.
+\]
+The active diagonal at $i$ has the form $y_i=a_i-t_i r_i$ with
+$a_i$ real and $\Im r_i\asymp1$. At a stage boundary $t_i=t$ on
+all actives. During the sweep from $t$ to $qt$, $t_i$ is $t$ before
+updating the site and $qt$ afterwards. On a coupled site $a_i$ is its
+report with $a_i^2+t_i=\lambda^2$. An auxiliary site uses substitute
+real increments at a fixed positive scale $\ell_i$.
+Set
+\begin{equation}\label{anderson:coordinates}
+ \begin{array}{c|ccc}
+  & A_i & W_{ii} & U_i\\ \hline
+ \text{coupled}&1+2a_i r_i-t_i r_i^2&A_iG_{ii}-r_i&W_{ii}\\
+ \text{auxiliary}&\ell_i&\ell_iG_{ii}&W_{ii}-r_i/\ell_i .
+ \end{array}
+\end{equation}
+Use the square roots near one and set
+\[
+ \begin{aligned}
+ W_{ij}&=\sqrt{A_i}\,G_{ij}\sqrt{A_j}\quad (i\ne j),
+       &p_i&=\Im r_i/|A_i|,\\
+ h&=\sqrt t\,W,\qquad F=|h|^{\circ2},
+       &K&=h^{\circ2},\\
+ S_i&=\sum_{j\ne i}F_{ij}|U_j|^2,
+       &H_i&=\sum_{j\ne i}F_{ij}^2,\qquad H=t^{1+\delta}.
+ \end{aligned}
+\]
+Write $F^\circ$ for the physical $F$ with its diagonal set to zero.
+Thus $U_i$ measures the discrepancy in a diagonal equation and $S_i$
+controls its weighted second moment off the diagonal. In the
+clearing calculation we will use $h$ locally for $\sqrt t\,G$ in
+physical units. The conductance Laplacian and its inverse on charges $z$
+of total sum zero are denoted by $D,X$, with forms
+\[
+ D(f)=\tfrac12\sum_{ij}p_i p_j F_{ij}|f_i-f_j|^2,\qquad
+ X(z)=\langle z,D^+ z\rangle .
+\]
+We require $D$ to have only constants in its kernel. Write
+$\Lambda^+(z)$ for the inverse nearest-neighbor lattice Laplacian form
+on the full torus, padding absent coordinates by zero. Inverse forms
+annihilate the constant mode.
+
+There are two sets of numerical parameters. The exact parameters, also
+called the shadow, are computed on the full system at the actual energy.
+The stored parameters $\widehat r$ used for decisions are piecewise
+constant in energy and local. The real reports and scales are shared.
+Terminal values and site labels coincide in the two calculations. At
+each stage boundary the induction bounds are
+\begin{equation}\label{anderson:stage}
+ \begin{aligned}
+ &U=0,\qquad \|\widehat r-r\|_\infty\le t^{5000},\\
+ &\|(I+K)/2\|\le .9,\qquad H_i\le .75H,\\
+ &|W_{ij}|\le C(1+\operatorname{dist}(i,j))^{-\beta}
+                          \qquad(i\ne j),\\
+ &X(z)\asymp\|z\|_2^2+t_0t\,\Lambda^+(z),\\
+ &X(z)\le(1+t^k)\sum_i p_i^{-2}|z_i|^2+C't\Lambda^+(z).
+ \end{aligned}
+\end{equation}
+We keep $r_i$ in a fixed compact subset of the upper half-plane,
+$\kappa_i=a_i+1/r_i$ for coupled sites in a compact subset of the
+lower half-plane, $|a_i|\le C_w\lambda$ and $|A_i-1|\le C\lambda$.
+Sites with compromised information or a substitute diagonal that must
+later be installed are marked pending. This designation is separate from
+the numerical type in \eqref{anderson:coordinates}.
+
+\subsection{One sweep}
+
+Use a dyadic grid of tiles of side the least power of two at least
+$t^{-6}$, with a common independent uniform translation. Color by
+the three tile residues modulo a fixed sufficiently large power of two.
+Process colors in order, starting at zero. The rows tested for a tile
+are in its $t^{-5}$ enlargement. Take a cube $Q_0$ of twice the tile side
+and $Q_1=4Q_0$, padding the latter by $8t^{-4}$ and by the zero distance
+classes of Section~\ref{anderson:geometry} for the cut inverse.
+With this coloring all padded boxes in a color are disjoint and
+separated by at least $10t^{-5}$. Their order within the color will
+be immaterial.
+
+Pending sites inherited from a previous stage or marked by a failed
+trial in this sweep are called hard pending. At entry to a tile, set
+$R=\lceil t^{-u}\rceil$. Schedule as auxiliary all active slots in that
+tile within $10BR$ of the hard pending set, including that set itself.
+Convert scheduled coupled sites simultaneously before choosing the
+order of the slots. Use
+\[
+ \ell_i=|\widehat A_i|,\qquad
+ \widehat r_i^{\,a}=\ell_i^2\Re(\widehat r_i/\widehat A_i)+\mathrm i\Im\widehat r_i,
+ \qquad a_i^a=\Re\widehat y_i+t_i\Re\widehat r_i^{\,a}.
+\]
+In the shadow take $r_i^a=(a_i^a-y_i)/t_i$. The physical diagonal in
+each calculation is unchanged, so the error in $r_i$ is unchanged.
+Since
+\[
+ \Im(r_i/A_i)=(1+t_i|r_i|^2)\Im r_i/|A_i|^2
+\]
+before conversion, the new $U_i$ equals $(\ell_i/A_i)U_i+O(t)$.
+The off-diagonal factors on $W$ are $\sqrt{\ell_i/A_i}$ at converted
+endpoints. Their moduli and the ratios of new to old $p_i$ are
+$1+O(t^{5000})$. Sites newly scheduled only because of their distance
+to hard pending sites are provisional. They do not extend the guard
+further. Keep their unused physical report and conditional law.
+
+Visit the tile slots in a fresh uniform random permutation, skipping
+departed sites. An ordinary auxiliary update adds an independent
+$\pm\ell_i\sqrt{wt}$ with equal probabilities to $a_i$ with $r_i$
+fixed. A coupled update reads a one-step increment $\Delta$, adds it to
+$a_i$ and sends
+\[
+                  r_i\longmapsto r_i/(1-\Delta r_i).
+\]
+Both updates set $t_i=qt$. The coupled rule preserves $\kappa_i$ and
+$p_i$, since $2a_i\Delta+\Delta^2=wt$ gives
+$A_i'=A_i/(1-\Delta r_i)^2$. The stored update follows the same
+formula. All these operations are on two still-present coordinates
+over a site, described below.
+
+A late sign reversal at a coupled slot replaces this update by an
+exploration. Count its site as a center and read through to its true
+value, even if the sign changes back. At each center read the true
+values of all active sites within $R$ still unqueried in the
+exploration. Add those reversing from their current or saved report
+to the list of centers. Provisional sites can be reached even after
+a substitute update, and use the saved report. Stop with a count
+alarm before acting if there would be more than $B$ centers in this
+exploration. Otherwise install the entire queried set simultaneously
+as terminals. It lies within $3BR$ of the root and cannot reach hard
+pending sites. Keep a second count of all centers in this trial in
+each ball of radius $10t^{-\chi}$. Exceeding $B$ in such a ball also
+gives a count alarm. We allow the prospective numerical update at this
+second crossing in estimates. Count alarms take priority over
+simultaneous numerical failures.
+
+On failure undo all numerical changes of this tile, including
+conversions, and retain the information already read. Mark every
+surviving active site of the tile and its $3BR$ enlargement hard
+pending. Use the first entirely auxiliary order and choice of signs
+passing the tests in a fixed finite enumeration from this restored
+state, with its newly required conversions. Section~\ref{anderson:sweep}
+proves existence. No physical reply is drawn in the search. At the
+end of the sweep mark surviving provisional sites pending. A processed
+coupled site made pending by a later failure may keep its coupled
+diagonal until installation or conversion. No centered request uses
+its compromised law.
+
+\subsection{Records and tests}\label{anderson:records}
+
+For a sweep split each active index into two coordinates, called ports,
+of masses $w,q$ respectively. An update deletes the first port, leaving
+the reserve of mass $q$. Installation deletes all remaining ports of
+the site. The total mass over $i$ is $t_i/t$. With $b_v$ the mass at
+port $v$ over site $i(v)$ use
+\[
+ T_{vz}=b_v^{1/4}b_z^{1/4} h_{i(v),i(z)},\qquad P_v=\sqrt{b_v}\,p_{i(v)} .
+\]
+In port formulas $K=T^{\circ2}$, $F=|T|^{\circ2}$ and $D$ has weights
+$P_vP_z F_{vz}$, with $X$ its inverse form as before. The physical row
+statistics $S_i,H_i$ always refer to sites. For a matrix $M$ and a
+set $V$ to be deleted let
+\[
+ \operatorname{Schur}_V M=M_{R,R}-M_{R,V}M_{V,V}^{-1}M_{V,R},
+ \qquad R=V^c .
+\]
+At each deletion record on survivors, with primes denoting the new
+state,
+\begin{equation}\label{anderson:jl}
+ J=\operatorname{Schur}_V(I-K)-(I-K'),\qquad
+ L_1=D'-\operatorname{Schur}_V D .
+\end{equation}
+Extend by zero on lost coordinates. We measure the sum of $J$ on the
+fixed starting ports in $Q_0$ in operator norm, and the sum of $L_1$ in
+the fixed local potential norm of Section~\ref{anderson:forms}, using
+all incident edges on the extension. All records within one trial are
+taken after its initial conversions. At color $l$ put
+$r=\delta/2+\eta/4-ld$ in exponents, distinct from the site variables
+$r_i$. Require at every prefix the following bounds with the stored
+cut data at the representative energy.
+\begin{equation}\label{anderson:tests}
+ \begin{array}{lc}
+  \toprule
+  \text{Quantity}&\text{Upper bound}\\ \midrule
+  |\Delta U_i|,\ (1+\operatorname{dist}(i,j))^\beta|\Delta W_{ij}|,
+                      \ i\ne j & t^s\\
+  \text{Accumulated upper estimate for the increase of } H_i
+                      &H t^{k/4}\\
+  S_i &t^{r-d}/2\\
+  \text{Norm of each sum in \eqref{anderson:jl}} &t^{a_*/2}\\
+  \|(I+G^0_{SS}D_S)^{-1}\| & t^{-100}\\ \bottomrule
+ \end{array}
+\end{equation}
+Here $\Delta$ refers to net change from just after conversion on each
+surviving pair in the tested region. Freeze a record upon loss of a
+tested endpoint. The fourth-sum upper estimate retains contributions
+of removed columns as detailed in Section~\ref{anderson:matrix}. The
+last line uses the entering inverse, the set $S$ of sites physically
+edited in the prefix and their net diagonal change $D_S$.
+The inner bounds used in probability estimates are one quarter of
+the displayed bounds on the first, second and fourth lines,
+$t^{r-d/2}$ on the third and $t^{-80}$ on the last. For propagation
+we can use twice the displayed bounds. The tests use only the data
+along the executed path.
+
+\subsection{Resets, clearing and cutoff}
+
+At the new clock $qt$ restore $U=0$ with real reports and scales fixed,
+using the exact and stored operations of Section~\ref{anderson:reset}.
+For a stage ending at $t_j$ with $z_j\le z_m/2$ we next try to clear
+pending sites. With $t$ now denoting this ending clock, connect pending
+sites at distances at most $t^{-8}$. Each component of at most $t^{-\nu}$
+sites is a core. Take all these components from one snapshot. Read
+the true core values, with no centering requirement on the core.
+The trial in Section~\ref{anderson:heat} queries exterior sites, each
+such query and installation being called a heat. On success install
+the group of exterior sites and core at the true values. On failure
+retain all replies, revert the changes and mark all contacts pending.
+Larger components remain pending. Restore $U=0$ once more on survivors.
+After the last scheduled clearing discard a realization if any site
+is pending at any admissible energy, or on any later failure anywhere
+in energy. No more clearings occur and only the first reset is then
+used. We explain the simultaneous meaning of these operations in
+Section~\ref{anderson:replay}.
+
+\subsection{A concentration estimate}
+
+\begin{lemma}\label{anderson:freedman}
+Suppose $X_j$ are Hermitian $D$-dimensional martingale differences
+at finitely many steps, $\|X_j\|\le b$ and
+$\mathbb E_{j-1} X_j^2\preceq v_j I$ with predictable $v_j\ge0$
+and $\sum_j v_j\le V$. Then
+\[
+ \mathbb P\left(\max_n\left\|\sum_{j\le n}X_j\right\|>x\right)
+    \le 2D \exp[-c\min(x^2/V,x/b)]\qquad (x>0).
+\]
+For rectangular increments use the Hermitian matrix with the increment
+and its adjoint in the two off-diagonal blocks.
+\end{lemma}
+
+\begin{proof}
+For positive matrices $X,Y$ and $p=2^j$, $j\ge1$, triangularize
+$XY$ by a unitary. The sum of the $p$th powers of the absolute diagonal
+entries is bounded by the sum of the $p$th powers of the column norms.
+By convexity on the diagonal in a spectral decomposition the latter
+is at most the first trace on the right in
+\[
+ |\operatorname{tr}((XY)^p)|
+ \le \operatorname{tr}\big(((XY)^*XY)^{p/2}\big)
+ =\operatorname{tr}\big((X^2Y^2)^{p/2}\big),
+\]
+where the equality follows by cyclicity. Iterate this inequality with $X=\exp(A/p)$ and $Y=\exp(B/p)$,
+$A,B$ Hermitian. Since $XY=I+(A+B)/p+O(p^{-2})$, passage to the limit
+gives $\operatorname{tr}\exp(A+B)\le\operatorname{tr}(\exp A\exp B)$.
+
+For $0<\theta\le1/b$ the scalar exponential bound on $[-1,1]$ and
+functional calculus give
+$\mathbb E_{j-1}\exp(\theta X_j)\preceq \exp(C\theta^2 v_j)I$.
+The trace inequality makes
+\[
+ \operatorname{tr}\exp\left(\theta\sum_{j\le n}X_j
+                  -C\theta^2\sum_{j\le n}v_j I\right)
+\]
+a nonnegative supermartingale starting at $D$. Stop at a largest
+eigenvalue crossing of $x$, apply also to $-X_j$, and choose a small
+constant multiple of $\min(x/V,1/b)$ for $\theta$. The zero variance
+or zero increment case is immediate.
+\end{proof}

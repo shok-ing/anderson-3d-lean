@@ -1,0 +1,211 @@
+\section{The Lean proof}\label{qd:lean}
+
+A proof of Theorem~\ref{qd:main} in Lean~4 with the library Mathlib accompanies this paper. This section says what it
+proves, how it can be checked, and where it differs from the text. Lean checks the proof of a theorem as the theorem is
+stated in Lean. It does not check the text of this paper or of any other paper.
+
+\subsection{The statement}
+
+The final statement reads as follows. Here \texttt{Config3D} is the space of sign patterns with the product measure
+\texttt{bernoulliMeasure3D}, \texttt{Hilb3D} is $\ell^2(\mathbb Z^3)$, \texttt{evol} is $e^{-\mathrm iTH_\sigma}$, \texttt{spos T x} is
+$x/\sqrt T$, \texttt{vectorMeasure} is the spectral measure $\mu_\psi$, and \texttt{heat (D E)} is the density $\mathfrak g_{D(E)}$. We
+write the quantifiers in the usual notation.
+
+\begin{small}
+\begin{verbatim}
+def DiffusesOn (s u v : Real) (D : Real -> Real) : Prop :=
+  forall psi : Config3D -> Hilb3D,
+    AEStronglyMeasurable psi bernoulliMeasure3D ->
+    (almost surely, psi w in range (spectralProj s w (Ioo u v))) ->
+    forall Phi : R3 -> Real, Continuous Phi ->
+    (exists B, forall y, |Phi y| <= B) ->
+    forall eps > 0, Tendsto (fun T => bernoulliMeasure3D {w | eps <=
+      | (sum over x, ||evol s w T (psi w) x||^2 * Phi (spos T x))
+        - integral over E of (integral over y, Phi y * heat (D E) y)
+          d (vectorMeasure s w (psi w)) |}) atTop (nhds 0)
+
+def DiffusionTheorem : Prop :=
+  forall a b, -6 < a -> a <= b -> b < 6 ->
+    exists u v, -6 < u and u < a and b < v and v < 6 and
+    exists s0 > 0, forall s, 0 < s -> s < s0 ->
+      exists D : Real -> Real,
+        Measurable D and (forall E, 0 < D E) and DiffusesOn s u v D
+
+theorem diffusion_main : DiffusionTheorem
+\end{verbatim}
+\end{small}
+
+This is a transcription into plain characters, with bound variables renamed and three expressions written in
+words. The exact source is in the files \texttt{PrefixStageDiffusion.lean} and \texttt{PrefixStageMain.lean}
+of the code, whose address is in Subsection~\ref{qd:leansize}. The theorem
+\texttt{diffusion\_main} has no hypotheses. In particular, purely absolutely continuous spectrum is not assumed. The
+theorem of the companion paper is proved in the same code, under the name \texttt{anderson\_main}. The function $D$ is defined on the
+whole line, and only its values on $(u,v)$ matter. None of the definitions on which the statement depends refers to the
+construction, to a horizon or to the factor $\kappa$.
+
+Theorem~\ref{qd:lower} is contained in \texttt{diffusion\_finite}. This is one statement with one interval, one $\sigma$, one $D$
+and one bound $K$. It contains the limit law, the inequality $0<D\le K$, the lower bound for the growth of $X_T$ for every
+packet, and, in every open subinterval of $I$, a packet that has norm one almost surely and finite second moment at every time and in every
+sample. The three parts of Corollary~\ref{qd:cor} are separate theorems.
+
+\subsection{Address, axioms and size}\label{qd:leansize}
+
+The code is public in the folder \texttt{diffusion} of the repository
+\begin{center}\small\href{https://github.com/shok-ing/anderson-3d-lean/tree/v1}{\texttt{https://github.com/shok-ing/anderson-3d-lean/tree/v1}}\end{center}
+at the tag \texttt{v1}. The folder \texttt{spectrum} contains the code of the companion paper and, in \texttt{spectrum/paper}, that paper. Each folder is built on its own.
+
+The code uses Lean 4.35.0-rc3 and the Mathlib commit
+\begin{center}\small\texttt{5e0c4e5239cb0a2d86d68a884bf52cfd963fce22}.\end{center}
+The theorem \texttt{diffusion\_main} rests on 912 modules of the project. Of these, 907 are in the
+library \texttt{Anderson3D} and 5 in the library \texttt{AndersonTools}. The further consequences need twelve more modules. One more
+module, \texttt{PrefixStageNonempty}, is not needed for any of these theorems. It shows that the families of horizons in the statements about
+the layers are not empty. In all, the project has 925 modules.
+
+On 22 December 2026 the 925 modules were compiled in one run from an empty project folder, with a compiled copy of Mathlib. There was no
+error, and one warning, on the name under which \texttt{MsdLogDet} imports a file of Mathlib. In this build Lean reports for each of the theorems \texttt{diffusion\_main},
+\texttt{diffusion\_finite} and \texttt{anderson\_main} the three standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, and no others. Then the program \texttt{leanchecker}, which comes with Lean, gave the compiled declarations of each
+of the 925 modules to the kernel again, and accepted all of them. Mathlib itself was taken as given and was not checked again in this way.
+
+The file \texttt{Restate.lean} states Theorem~\ref{qd:main} once more, using only Mathlib and five short definitions at the top of the file.
+There $\mu_\psi$ is given by its moments. The file proves this statement from \texttt{diffusion\_main}, and it also proves that packets of norm one
+exist. Lean accepts the file, and a command at its end confirms that the two statements contain no constant of the project. The
+file is not a part of the proof or of the default build.
+
+\subsection{How to check it}
+
+With the version manager \texttt{elan} installed, the following commands in the folder \texttt{diffusion} fetch the compiled Mathlib and build the
+project.
+\begin{verbatim}
+lake exe cache get
+lake build
+\end{verbatim}
+The axioms are printed by a file that imports the module of the theorem and contains
+\begin{verbatim}
+#print axioms DiffuSketch.diffusion_main
+#print axioms DiffuSketch.diffusion_finite
+\end{verbatim}
+The command \texttt{lake env leanchecker} followed by the name of a module gives the declarations of this module to the kernel once more, in a separate process. After the build,
+the command \texttt{lake env lean Restate.lean} checks the restatement. A reader who
+wants to know what has been proved has to read the statement and the definitions that it uses. The latter are in the modules
+\texttt{Defs}, \texttt{OperatorSpectral}, \texttt{SpectralProjection}, \texttt{VectorMeasure}, \texttt{DiffuOp}, \texttt{DiffuLevy},
+\texttt{DiffuPacket} and \texttt{PrefixStageDiffusion}.
+
+AI agents of this project reviewed the Lean statement and the assembly of the final theorem, and found no error and no open hypothesis. This does not replace a review by a
+specialist.
+
+\subsection{Correspondence of results}
+
+The table lists the Lean theorems that correspond to the results of the text. The statements agree in content but not
+always in form, see Subsection~\ref{qd:leandiff}. Names of theorems are given without their namespace.
+
+\begingroup
+\small
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{}p{.36\textwidth}p{.33\textwidth}p{.25\textwidth}@{}}
+\toprule
+Result & Name in Lean & Module\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{qd:main} & \texttt{diffusion\_main} & \texttt{PrefixStageMain}\\
+Theorem~\ref{qd:lower}, Remark~\ref{qd:finite} & \texttt{diffusion\_finite} & \texttt{DiffuFinalFin}\\
+Corollary~\ref{qd:cor}(i) & \texttt{DiffusesOn.l1} & \texttt{DiffuFinalCor}\\
+Corollary~\ref{qd:cor}(ii) & \texttt{diffusion\_withPackets} & \texttt{DiffuFinalCor}\\
+Corollary~\ref{qd:cor}(iii) & \texttt{coef\_unique} & \texttt{DiffuFinalCor}\\
+\cite[Theorem 1.1]{qd:companion} & \texttt{anderson\_main} & \texttt{MainTheorem}\\
+$\nu_\sigma$ absolutely continuous on $I$ & \texttt{acW\_small} & \texttt{DiffuCond}\\
+\addlinespace
+Lemma~\ref{qd:greedy} & \texttt{greedy\_cuts} & \texttt{PrefixLemma}\\
+Lemma~\ref{qd:reach} & \texttt{exists\_reach} & \texttt{VarStepReach}\\
+Lemma~\ref{qd:baire} & \texttt{Fat.exists\_diag} & \texttt{VarStepDiag}\\
+Section~\ref{qd:horizons}, the sequence & \texttt{exists\_horSeq\_sweep} & \texttt{VarStepSweep}\\
+\addlinespace
+Definition~\ref{qd:gooddef} & \texttt{RunData}, \texttt{Good} & \texttt{DiffuIface}\\
+Theorem~\ref{qd:exists} & \texttt{goodRuns} & \texttt{PrefixStageMain}\\
+\quad (G2) & \texttt{run\_records} & \texttt{BdryRunRec}\\
+\quad (G3) & \texttt{run\_energy} & \texttt{BdryRunRec}\\
+\quad (G4) & \texttt{run\_rows} & \texttt{BdryRunRows}\\
+\quad (G5) & \texttt{exists\_prefix} & \texttt{DiffuPrefixRun}\\
+\quad (G6) & \texttt{run\_endpoint} & \texttt{BdryRunRec}\\
+Theorem~\ref{qd:analytic} & \texttt{RunData.diffusion\_good} & \texttt{DiffuThm}\\
+\quad with Theorem~\ref{qd:exists} as hypothesis & \texttt{diffusion\_of\_good} & \texttt{DiffuThm}\\
+\addlinespace
+Theorem~\ref{qd:sweepthm} & \texttt{sweepEstimate\_run} & \texttt{AugSweepRun}\\
+Lemma~\ref{qd:elim} & \texttt{elimination} & \texttt{AugSweepElim}\\
+Lemma~\ref{qd:extbound} & \texttt{ext\_bound} & \texttt{AugSweepElim}\\
+Expansion \eqref{qd:record} & \texttt{record\_eq} & \texttt{AugSweepRec}\\
+Tail bound \eqref{qd:tilefreed} & \texttt{trial\_freedman} & \texttt{AugSweepFreed}\\
+\addlinespace
+Lemma~\ref{qd:flips} & \texttt{run\_flips\_eventually} & \texttt{PrefixTreeInst}\\
+Definition~\ref{qd:tame}, Lemma~\ref{qd:decide}(ii) & \texttt{TameOn}, \texttt{stableOn\_le} & \texttt{PrefixTree}\\
+Lemma~\ref{qd:decide}, other parts & several lemmas & \texttt{PrefixTree}, \texttt{PrefixTreeAnalysis}, \texttt{PrefixLemma}\\
+Proposition~\ref{qd:layers}, sweep & \texttt{sweepInput} & \texttt{PrefixRuleSweep}\\
+Proposition~\ref{qd:layers}, resets & \texttt{resetInput\textsubscript{1}}, \texttt{resetInput\textsubscript{2}} & \texttt{PrefixResetInput}\\
+Proposition~\ref{qd:layers}, clearing & \texttt{clearInput} & \texttt{PrefixClearInput}\\
+Lemma~\ref{qd:exactloc} & \texttt{exists\_loc\_run} & \texttt{DiffuExactRun}\\
+Limit law \eqref{qd:lawconv} & \texttt{lawAvoid} & \texttt{PrefixStageMain}\\
+ & \texttt{exists\_limit\_law} & \texttt{PrefixLimitLaw}\\
+\addlinespace
+Theorem~\ref{qd:homthm} & \texttt{homogenization} & \texttt{DiffuHom}\\
+Lemma~\ref{qd:frozenlemma} & \texttt{frozen\_trial}, \texttt{frozen\_lower} & \texttt{DiffuMin}\\
+Lemma~\ref{qd:freeze}, $B$ and $C$ & \texttt{DB\_m}, \texttt{C\_frozen} & \texttt{DiffuChain}\\
+\quad transposed statement, as used & \texttt{DBt\_j}, \texttt{eta\_frozen} & \texttt{DiffuChain}\\
+\quad $K$, $B'$, $C'$ & \texttt{sq\_small} & \texttt{DiffuChain}\\
+Proposition~\ref{qd:collapse} & \texttt{collapse} & \texttt{DiffuColl}\\
+Proposition~\ref{qd:insert}(i) & \texttt{im21} & \texttt{DiffuIns}\\
+Proposition~\ref{qd:insert}(ii) & \texttt{im22} & \texttt{DiffuIns2}\\
+\addlinespace
+Identity \eqref{qd:paths} & \texttt{path\_mat} & \texttt{DiffuPath}\\
+Proposition~\ref{qd:finmass} & \texttt{fin\_mass} & \texttt{DiffuDampFin}\\
+Proposition~\ref{qd:dampthm} & \texttt{ins\_van}, \texttt{zz\_small} & \texttt{DiffuDampZ}\\
+ & \texttt{damped\_of\_small} & \texttt{DiffuDampCmp}\\
+Proposition~\ref{qd:profile} & \texttt{exists\_profile} & \texttt{DiffuDamp}\\
+\addlinespace
+Proposition~\ref{qd:abelprop} & \texttt{weakAbel\_of\_torus} & \texttt{DiffuVolRun}\\
+ & \texttt{exists\_matrix} & \texttt{DiffuDamp}\\
+Lemma~\ref{qd:nullsets} & \texttt{vm\_null\_of\_dos} & \texttt{DiffuIso}\\
+Proposition~\ref{qd:iso} & \texttt{isotropy\_pos} & \texttt{DiffuIso}\\
+Proposition~\ref{qd:timelimit} & \texttt{time\_limit} & \texttt{DiffuLimit}\\
+Section~\ref{qd:time}, tests and packets & \texttt{levy\_in\_mean} & \texttt{DiffuLevy}\\
+ & \texttt{packet\_limit} & \texttt{DiffuPacket}\\
+\end{longtable}
+\addtocounter{table}{-1}
+\endgroup
+
+Proposition~\ref{qd:construction} has no single counterpart. Its content is spread over the modules on the stages of the
+construction and enters through \texttt{exists\_horSeq\_sweep} and the theorems listed for (G2), (G3) and (G6). A list for the steps of its proof is in
+Subsection~\ref{qd:indlean}. Proposition~\ref{qd:stored}, Lemmas~\ref{qd:mult}, \ref{qd:recbounds}, \ref{qd:Ksmall} and~\ref{qd:counts} are proved in the text in a form that
+does not appear as one theorem in the code.
+
+\subsection{Differences between the text and the formal proof}\label{qd:leandiff}
+
+The text follows the formal proof in its plan and in the main steps. It is not a transcription of it, and the
+formal proof is not a line-by-line check of the text. The differences that we know are these.
+
+\begin{itemize}
+\item \emph{Tiles.} The formal construction uses tiles of side $\lceil t^{-6}\rceil$ with an irregular last tile and additional colors at the seam of the
+torus. The text uses side lengths that are powers of two, and so has no seam.
+\item \emph{Cuts in the energy.} Formally the greedy cells of the level cuts are formed on a dyadic mesh of $[-8,8]$, old cuts outside
+that interval are kept, and the bound for the number of cells is $3|S|+1$ instead of the $2|S|+1$ of Lemma~\ref{qd:greedy}. A cell is an interval $(a,b]$ between
+two neighboring cuts of a finite set, and it is closed on the right. As in the text, exact states are used at energies off the finitely many cuts of the run. The proof of the limit law works at the
+energies of a countable set that is closed under taking midpoints, where the text speaks of cells.
+\item \emph{Constants in the rules.} The rules (R3) to (R9) of the text and of the formal proof have the same form, with one factor $\kappa$ that occurs on one side of
+each comparison. Some constants differ. The initial mesh has the exponent $5001$ (text: $5004$). In the block tests of the clearing the formal proof divides the bounds by $\kappa$, where the text multiplies
+them, the bounds have other constant factors, and the radius in the diagonal test is a fixed multiple of $t^{.31\delta}$. The only test of the scores is the bound $8\kappa\ell$. The formal proof follows the scores from the base
+$\frac52\ell$ with increments of at most $5\ell$ (text: $\frac94\ell+t^{2500}$ and $\frac23\ell$), and it has other shifts of the energy, margins in the comparison of matrices, and
+numbers and sizes of cuts than the companion paper.
+\item \emph{Potential norm.} The norm in the tests is formed with the inverse Laplacian of the torus. It depends on $L_n$, and its convergence
+is proved. The text uses the local norm \cite[(12)]{qd:companion}.
+\item \emph{Exceptional sets.} Both proofs exclude a countable set of limit steps $q_*$. The formal proof also excludes a countable set of values for the steps $q_n$ of the
+horizons, which the text does not need.
+\item \emph{Sweep estimate.} The exponents differ. The formal estimate is stated at an exact energy with an exceptional event of small probability.
+\item \emph{Homogenization.} The formal proof works along ultrafilters at a fixed sample and energy. The text uses subsequences.
+\item \emph{Terminal sites.} The formal proof uses an explicit bound for the density of sites with an exceptional path. The text quotes the companion paper.
+\item \emph{Packets with finite second moment.} The commutator bound of Remark~\ref{qd:finite} is proved in the text only. The
+formal proof obtains the finite second moments from the decay of the entries of $F(H_\sigma)$. That the packet does not vanish
+is shown there only for functions $F$ that are equal to $1$ on an interval. For general $F\ne0$ this is proved in the text only.
+\item \emph{Data at auxiliary sites.} In the formal environment the sign is recorded only at sites that are not auxiliary.
+\end{itemize}
+None of these points concerns the statement of the theorem.

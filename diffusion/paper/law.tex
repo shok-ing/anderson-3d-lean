@@ -1,0 +1,177 @@
+\section{The law of the environment}\label{qd:law}
+
+In this section we prove \eqref{qd:lawconv}. For a fixed stage the data around a random site must have a limit law along the whole
+sequence of horizons, and this law must be ergodic. The difficulty is not probabilistic. The construction makes decisions, and it compares numbers that depend on the
+horizon. If the two sides of a comparison have the same limit, the decision need not converge. The rules of Section~\ref{qd:input} and
+the order of choices in Subsection~\ref{qd:order} are made such that this does not happen.
+
+Throughout, $\sigma$ is fixed. A horizon is a triple $(q,m,L)$, and \emph{eventually} means: for all admissible horizons with $q$ close to $q_*$ and
+$m,L$ sufficiently large. No property of a particular sequence is used.
+
+\subsection{All horizons on one probability space}
+
+A report starts at $a=0$ and has modulus $\lambda\sqrt{1-q^n}$ at stage $n$. Its sign is fair at stage 1, and between the stages $n$ and $n+1$ it flips with probability
+\[
+ p_n(q)=\frac12\Bigl(1-\sqrt{\frac{1-q^n}{1-q^{n+1}}}\Bigr)\le\frac12\cdot\frac{q^n(1-q)}{1-q^{n+1}}\le\frac12q^n ,
+\]
+independently of the past. We used $1-\sqrt{1-y}\le y$. This probability does not depend on $m$. On $\mathbb Z^3$ take independent fair signs $\eta_x$, independent uniform variables
+$\mathsf U_{x,n}\in[0,1]$, and independent private seeds for the permutations and auxiliary signs. The private seeds take values in finite sets. For each site, each stage and each possible size of a tile we take a separate independent
+seed, and a horizon uses those that belong to its own sizes. In a horizon with step $q$ let the true sign at $x$ be $\eta_x$ and let the flip $n$ at $x$
+occur if $\mathsf U_{x,n}<p_n(q)$. The torus of side $L$ takes its input from a fixed cube of side $L$. This gives the correct law for each horizon.
+
+\begin{lemma}\label{qd:flips}
+Almost surely the following holds at every site. There are only finitely many $n$ at which a flip occurs for some $q$ near $q_*$, and for $q$ sufficiently close to $q_*$ the set of flips is that of $q_*$.
+Consequently the sign of the report at each stage is eventually constant.
+\end{lemma}
+
+\begin{proof}
+Let $q_*<q'<1$. Since $\sum_np_n(q)\le\sum\frac12q'^n<\infty$ uniformly in $q\le q'$, almost surely $\mathsf U_{x,n}\ge\frac12q'^n$ for all but finitely many $n$. For the other $n$
+we have $\mathsf U_{x,n}\ne p_n(q_*)$ almost surely, and $p_n$ is continuous. The sign at stage $j$ is $\eta_x$ times the parity of the flips from $j$ on.
+\end{proof}
+
+\subsection{Sizes}
+
+The construction contains integer sizes of the form $\lceil\varrho(t_s)\rceil$, $\lfloor\varrho(t_s)\rfloor$ or a power of two next to $\varrho(t_s)$, where $\varrho$ is a nonconstant product of a constant, a power of $t_s$ and a power of
+$\log(1/t_s)$. It also contains comparisons of clocks with $\lambda$ or with an integer count. As $m\to\infty$ and $q\to q_*$ we have $t_s\to\sigma^2q_*^s$ and $\lambda\to\sigma$. For $s\ge1$ a size can fail to be eventually constant only if
+$\varrho(\sigma^2q_*^s)$ is an integer or a power of two. This excludes countably many $q_*$. At $s=0$ the clock $t_0=\sigma^2/(1-q^m)$ decreases to
+$\sigma^2$ and sizes are eventually constant in any case. We choose $q_*$ outside these countably many values, for all stages and all sizes. The scheduled clearings end at a
+stage that tends to infinity with $m$. So at each fixed stage a clearing takes place eventually.
+
+\subsection{Decisions}
+
+From now on fix a \emph{pattern}: the position of a root modulo the periods of the grids up to some stage and, in a finite window, the true signs, the signs of the reports at the stages up to this one, and the private seeds of these stages. There are countably many patterns, since the seeds are discrete. For a fixed pattern the construction around the root is a deterministic
+function of $(q,m,L)$, $\kappa$ and $E$. Let $\mathcal E\subset I$ be the countable set of numbers that divide $I$ in a dyadic rational ratio, including the endpoints of $I$.
+
+\begin{definition}\label{qd:tame}
+A discrete quantity is \emph{stable} if for all $\kappa$ outside a countable set it is eventually constant. A real or complex quantity, or a finite collection of them, is
+\emph{tame} if for all $\kappa$ outside a countable set it converges, and if there is one countable set, not depending on $\kappa$, that contains the limits for all these $\kappa$.
+\end{definition}
+
+The last clause is what makes a single factor $\kappa$ sufficient for all tests.
+
+\begin{lemma}\label{qd:decide}
+\begin{enumerate}
+\item A function of finitely many tame quantities is tame if it is continuous at the possible limits. A stable choice between countably many tame quantities is tame. Finite combinations of stable answers, and the first index with a stable
+property in a finite list, are stable.
+\item Let $x,y$ be tame and let the limits of $y$ be positive. The answers to $x\le\kappa y$ and to $x\le y/\kappa$ are stable.
+\item Let a matrix $M$ of fixed size be tame. If $M^{-1}$ exists and is bounded along the family, then $M^{-1}$ is tame. If $y$ is as in \textup{(ii)}, then the answer to $\|M^{-1}\|\le y/\kappa$ is stable, without any assumption on $M$,
+where the norm of the inverse of a singular matrix is infinite.
+\item Let $f$ be a family of continuous functions of $E$ on a fixed closed interval with endpoints in $\mathcal E$ that converges uniformly, for all but countably many $\kappa$, with limits in a countable set of functions. Then
+the maximum, the minimum and the oscillation of $f$ on the interval are tame. Suppose that a property of closed subintervals is a comparison as in \textup{(ii)} of such quantities and passes to closed subintervals, and that it holds in the limit for all short intervals.
+Then the greedy cells of Lemma~\ref{qd:greedy} for this property are stable, and their endpoints are in $\mathcal E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is clear. (ii) Let $\mathcal V$ be a countable set containing all limits of $x$ and $y$. If the limits $\hat x,\hat y$ for a given $\kappa$ satisfy $\hat x\ne\kappa\hat y$, the answer is eventually constant. The exceptions satisfy
+$\kappa=\hat x/\hat y$ with $\hat x,\hat y\in\mathcal V$ and are countably many. The second test is the same with $\kappa^{-1}$. (iii) If $M\to\hat M$ and $\|M^{-1}\|\le C$ then $\hat M$ is invertible, and inversion is continuous there. The test reads
+$\kappa\le y\,\sigma_{\min}(M)$ with the smallest singular value $\sigma_{\min}$, which is a continuous function of $M$ on all matrices. A tie determines $\kappa$ up to a countable set.
+
+(iv) The first assertion is clear, since there are countably many limits. For each dyadic subinterval the answer is stable by (ii). There are countably many of them, so outside a countable set of $\kappa$ there is no tie in the limit in any dyadic subinterval. The limit functions are
+uniformly continuous, so there is a least $n$ for which all $2^n$ parts have the property in the limit. For smaller $n$ some part eventually fails, and for this $n$ all parts eventually have the property. The joining of parts uses finitely many further answers.
+\end{proof}
+
+By the last assertion no value stored by the construction depends on $\kappa$ except through a choice between countably many values. This is the reason for the rule, stated in Section~\ref{qd:input}, that $\kappa$ occurs in answers only.
+
+\subsection{Propagation through the layers}
+
+At each site the construction has, after each of its layers, a finite partition of $I$ into cells. On each cell it stores discrete data, namely the status of the site, its saved sign, whether it is pending, its mass, and real data, namely $a_x$, $\ell_x$ and the stored value of $r_x$. The layers
+of a stage are the colors of the sweep, the first reset, the clearing and the second reset.
+
+\begin{proposition}\label{qd:layers}
+For each layer the following holds in every finite window. The partition is stable with endpoints in $\mathcal E$. On each of its cells the discrete data are stable and the real data are tame.
+\end{proposition}
+
+\begin{proof}
+We use induction over the layers. Data after a layer at a site depend on the data before the layer in a ball whose radius is an integer size of the type considered above. So the radius is eventually constant.
+
+\emph{The start.} The number of parts in (R5) is stable by Lemma~\ref{qd:decide}(ii), since $t_0\to\sigma^2$. On a part with midpoint $e\in\mathcal E$ the stored value is the solution of
+\cite[(10)]{qd:companion}, an equation with a sum over the frequencies of the torus. For parameters in a compact subset of the upper half-plane this sum differs from the corresponding integral by $O(1/L)$. The solution is unique and
+stable there, so it converges as $L\to\infty$ and $t_0\to\sigma^2$, to a limit that depends on $e$ only.
+
+\emph{Existence of inverses in the limit.} Let $j_*$ be the last stage with a clearing, as in Appendix~\ref{qd:induction}. A fixed stage lies before $j_*$ for long horizons, since $j_*\to\infty$. Up to $j_*$ the induction of the appendix holds for all assignments. So the inputs are legal for every pattern, no default output occurs, and
+the bounds used below have constants that do not depend on the horizon. All matrices to be inverted in the layers are of one of two kinds. In the first kind the matrix is a cut of $-\operatorname{Adj}+\operatorname{diag}(y)-E$ with $-\Im y\ge ct_s$ on active sites, real $y$ on
+terminal sites, and the metric condition on the position of the terminal sites in \cite[Lemma 3.2]{qd:companion}. These conditions are closed conditions on real data together with conditions on the discrete data, so they hold in the limit too. By \cite[Lemma 3.2]{qd:companion} the limit matrix is
+invertible at every real energy. Its inverse is continuous in $E$, and the convergence is uniform on closed intervals by compactness. This covers the initial matrix of a clearing trial and its updates, by \cite[(52)]{qd:companion}. The second kind are matrices for which a bound of the inverse is part of a test
+passed before, or is a consequence of such tests with a constant that does not depend on the horizon. For these use Lemma~\ref{qd:decide}(iii).
+
+\emph{A tile of the sweep.} The input cell of the tile is an intersection of finitely many stable cells with endpoints in $\mathcal E$, refined by the cuts (R4). These are greedy cells for the oscillation of the entries of a cut inverse of the first kind, with the tame positive
+bound $\varepsilon$. By Lemma~\ref{qd:decide}(iv) the cuts are stable. The representative $e$ is the midpoint, so it is eventually a fixed element of $\mathcal E$. We run the first trial at $e$. The order of the sites, the auxiliary signs and the new reports are stable, and the new real parameters are continuous functions of the old ones and of the clocks.
+Consider the slots in their order. At a slot the divisor test is an upper bound for the inverse of a matrix, which is stable by Lemma~\ref{qd:decide}(iii). If it is passed, the current inverse is tame. The other tested quantities are then continuous functions of tame quantities: they are built from the entries of $h$,
+the square roots of $A_x$, whose real parts are at least $\frac12$, the inverses of blocks bounded by the tests before, and the norms \cite[(12)]{qd:companion}, which depend on finitely many sites and not on $L$. By (R3) these tests have the form of
+Lemma~\ref{qd:decide}(ii). After the first failed test nothing more is asked. So the answer to the question whether the first trial is accepted is stable. Count alarms are discrete. The retry is the first admissible one in a finite list, and admissibility is stable by the same argument. Hence the new data are as claimed.
+
+\emph{A reset.} The stored reset is a fixed number of iterations of a map which is composed of cut inverses of the first kind and of algebraic operations. The number of iterations and the size of the cuts are sizes of the type considered above. The cuts are treated as before.
+
+\emph{The clearing.} The rules are discussed in the order of their use in Subsection~\ref{qd:indheat}. The pending components in the window, their size, their neighborhoods and the acting site are functions of discrete data. The initial cells (R6) are greedy cells for a comparison of tame quantities. Consider the state of a trial on a cell. The scores $m_i$ are continuous functions of the inverse and of the parameters $(b,\tau)$,
+also at $b=0$, since $\alpha=\rho\tau>0$ and the matrix $P$ in \cite[(54)]{qd:companion} is injective, in the limit too: it consists of columns of an invertible matrix, multiplied by positive weights. The set of hot sites is stable by Lemma~\ref{qd:decide}(ii), as $\ell$ is tame. For a move of $b$ consider the points $(\varrho^kb,\tau)$, $k\ge1$, and $(0,\tau)$. There are countably many, so we can exclude ties in the limit at all of them. The scores increase when $b$ decreases. If in the limit
+the maximal score at some $k$ exceeds $2\ell/\kappa$, take the least such $k$. It is eventually the choice of the construction. If not, then by continuity the limiting maximal score at $(0,\tau)$ is at most $2\ell/\kappa$ and, as there is no tie, it is smaller. By monotonicity eventually no $k$ has a hot site. Moves of $\tau$ are
+choices from a finite list. The update for one heat is a rank-one update whose divisor is the quotient of the determinants of two invertible matrices of the first kind, so it does not vanish in the limit. The replies are true signs. The tests (R8) have the form of Lemma~\ref{qd:decide}(ii). In the diagonal test the clipped sum is a continuous function of the entries and of the radius $t^{.31\delta}$. It does not contain $\kappa$, so it is tame, and $\kappa$ occurs only as a factor of the bound. The number of steps is
+bounded by an integer size. For the children in (R7) the least $n$ is stable, and a part is a child if the minimum of the smallest singular value of the completed cut matrix over the part is less than $\alpha/\kappa$. This is a comparison of tame quantities, also when the matrix is singular at some energy. The number of levels is bounded. When a trial is
+committed, data at the sites of its core are replaced by true values, which is a stable choice.
+\end{proof}
+
+All exceptional sets of $\kappa$ in the proof are countable, and they are indexed by the countable sets of patterns, layers, sites, elements of $\mathcal E$ and tests. So one countable set suffices, and it depends on $\sigma$ and $q_*$ only. We choose $\kappa$ outside this set. Every
+energy $E\in I\setminus\mathcal E$ is an interior point of its cell after each layer. So for each such $E$, each stage and each finite window the stored data at $E$ are eventually constant in their discrete part and convergent in their real part, almost surely with respect to the input.
+
+\subsection{The limit law of the stored data}
+
+Fix $E\in I\setminus\mathcal E$ and a stage $j$. The stored data at a site $x$ after stage $j$ are a function of the input in a ball $B(x,\varrho_j)$ and of the residue of $x$ modulo the period $P_j$ of all colored grids up to stage $j$, a power of two. Here $\varrho_j$ is
+eventually constant, and $P_j$ divides $L$ and $P_{j+1}$. By (R0) and (R1) the function commutes with translations by multiples of $P_j$.
+
+Let $o$ be uniform on $(\mathbb Z/P_j)^3$ and independent of the input. Let $Z^*_j=(Z_j^*(x))_{x\in\mathbb Z^3}$ be the limit of the stored data of the stages up to $j$ when the origin has residue $o$, and let $\nu_{E,j}$ be its law. For different $j$ these laws are consistent, since a uniform residue modulo $P_{j+1}$ is
+uniform modulo $P_j$. They define a law $\nu_E$ for all stages.
+
+\begin{proposition}\label{qd:stored}
+The law $\nu_E$ is invariant and ergodic under translations. For every bounded continuous function $G$ of the stored data of finitely many stages at finitely many sites, the average $L^{-3}\sum_xG(Z(x+\cdot))$ over the torus converges to $\int G\,d\nu_E$ in $L^2(\mathbb P)$ as
+$q\to q_*$ and $m,L\to\infty$.
+\end{proposition}
+
+\begin{proof}
+For fixed residue of $x$ the mean of $G(Z(x+\cdot))$ does not depend on $x$ and converges to the mean for $Z^*_j$ with this residue, by dominated convergence. Averaging over the residues, which is exact because $P_j$ divides $L$, gives convergence of the mean of the torus average. Terms at sites
+whose distance exceeds $C_G+2\varrho_j$ are independent. So the variance is $O_{G,j}(L^{-3})$. The averages over the torus do not change if $x$ is replaced by $x+v$, hence $\nu_E$ is invariant. For a cube $\Lambda'$ of side $l$ in $\mathbb Z^3$ and given $o$, the average of $G(Z_j^*(x+\cdot))$ over
+$\Lambda'$ has mean $\int G\,d\nu_E+O_{G,j}(1/l)$ and variance $O_{G,j}(l^{-3})$. So the ergodic averages of a dense set of functions converge to constants in $L^2(\nu_E)$, and $\nu_E$ is ergodic.
+\end{proof}
+
+\subsection{Exact fields}
+
+The records in Definition~\ref{qd:gooddef} contain the exact parameters $r$ and Green matrices $g$ of the full torus, and not the stored values. They are related as follows.
+
+\begin{lemma}\label{qd:exactloc}
+Fix a stage $s\ge1$. There are constants $C_s,c_s>0$ and, for all integers $k,R\ge1$, functions $\Psi_{k,R}$ of the stored data of stage $s$ in the ball of radius $C_skR$ around a site, given by a continuous function for each value of the discrete data, such that for retained pairs of
+all horizons near the limit and all sites $x$
+\[
+ |r_x-\Psi_{k,R}(x)|\le C_s2^{-k}+C_se^{-c_sR} .
+\]
+For each fixed $v$ the entries $g_s(x,x+v)$ have approximations with the same properties.
+\end{lemma}
+
+\begin{proof}
+At a boundary $r$ solves the equations $U=0$ of the reset. These equations contain, besides $r$, only $E$, the clock, the status of the sites and the numbers $a_x,\ell_x$, which are the same for the exact and for the stored run. By \cite[Lemma 6.1]{qd:companion} the solution is unique in a ball that contains the stored value. A fixed number
+of steps of the reset iteration, started at the stored value, reduces the distance to the solution by a factor two in the maximum norm. Replace every inverse in the iteration by that of a cut of radius $R$, enlarged by the terminal classes that it meets. By
+\cite[Lemma 3.2 and (9)]{qd:companion} this costs $C_se^{-c_sR}$ per step, and the total is a geometric sum. The formula for $g$ is the inverse of a cut with these parameters. The matrices are of the first kind in the proof of Proposition~\ref{qd:layers}, so the functions are continuous in the real data.
+\end{proof}
+
+Let $\mathcal X$ be the product, over all stages $s$, sites $x$ and displacements $v$, of closed bounded sets in which the values $\mathbf 1_{D_s}(x)$, $\mathsf a_s(x)$, $d_s(x)$, $r_s(x)$, the sign of the report, and $g_s(x,x+v)$ lie. For $g_s$ we take the ball whose radius is the bound $C_s'e^{-c_s'|v|}$ from
+Subsection~\ref{qd:goodproof}. This is a compact metrizable space on which translations of $x$ act. For a retained pair of the $n$th horizon let $\xi_n(x)$ be the point given by the fields seen from $x$, with zeros at stages that do not exist. Here $v$ is the representative of least size, and the entry is zero if there is none in a cube of side $L_n$. For
+other pairs let $\xi_n(x)$ be the zero field.
+
+\begin{proof}[Proof of \eqref{qd:lawconv}]
+Let $\mathcal E'$ be the union of $\mathcal E$ and of the finite exceptional sets of all horizons of the sequence. It is countable. Fix $E\in I\setminus\mathcal E'$. Then a pair $(\omega,E)$ is retained at the $n$th horizon unless $\omega$ is discarded. By Lemma~\ref{qd:exactloc} the functions $\Psi_{k,R}$, evaluated at two pairs $(k,R)$, differ by an error that is small uniformly over the horizons, outside an event of vanishing probability. By Proposition~\ref{qd:stored} the same bound holds almost surely for the
+limiting stored data $Z^*$. So $\Psi_{k,R}(Z^*)$ converges uniformly as $k,R\to\infty$, and similarly for $g$. This defines a translation covariant map from the stored data to $\mathcal X$, defined $\nu_E$-almost everywhere. Let $\mathbf P_E$ be the image of $\nu_E$. It is invariant and ergodic, as the image of an ergodic
+law under a covariant map.
+
+Let $G$ be a continuous function on $\mathcal X$. By uniform approximation we may assume that it depends on finitely many coordinates. Replace the exact fields in $G(\xi_n(x))$ by $\Psi_{k,R}$. For retained pairs this costs an error $o_{k,R}(1)$, uniformly in $n$. The averages of the new functions converge to their
+mean under $\nu_E$ by Proposition~\ref{qd:stored}. Let $n\to\infty$, then $k,R\to\infty$. Hence
+\[
+ \mathbb E\,\mathbf 1_{S_n}\Bigl|\langle G(\xi_n)\rangle-\int G\,d\mathbf P_E\Bigr|\to0
+\]
+for every $E\in I\setminus\mathcal E'$. The function $E\mapsto\int G\,d\mathbf P_E$ is measurable as a limit of measurable functions. For $E\in\mathcal E'$ let $\mathbf P_E$ be the point mass at the zero field. Now integrate over $E$ and use dominated convergence.
+\end{proof}
+
+This completes the proof of Theorem~\ref{qd:exists}.
+
+\begin{remark}\label{qd:onelaw}
+All horizons belong to one sequence and have one limit law. If one had a limit law only along subsequences, the matrices $A(E)$ constructed below, and with them $D$, could depend on the subsequence, and one would get diffusion only along special times. Compactness alone is therefore not sufficient. The law
+$\mathbf P_E$ depends on $q_*$ and $\kappa$, but $D$ does not, since \eqref{qd:limit} determines it up to null sets.
+\end{remark}

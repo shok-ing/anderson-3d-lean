@@ -1,0 +1,159 @@
+\section{Response of local observables}\label{qd:response}
+
+We extend \eqref{qd:homeq} from the kernel $F$ to the kernels with measurement rows and draw
+consequences for insertions between two Green matrices. The notation is that of
+Section~\ref{qd:hom}. We write $B_j,C_j,B_j',C_j'$ for the kernels of a fixed finite list of shapes
+at stage $j$, and omit the index at the last stage.
+
+\subsection{Freezing}
+
+\begin{lemma}\label{qd:freeze}
+Fix $s$. In first mean, in the norm $\|\cdot\|_{\infty,2}$ including transposes,
+\begin{equation}\label{qd:freezeeq}
+ B-\bigl(\alpha+(1-\alpha)F\bigr)B_s=O(\epsilon_s),\qquad
+ C-B_s^{\mathsf T}FB_s=O\bigl(\epsilon_s+(1+M_n-s)\alpha\bigr).
+\end{equation}
+Moreover the norms of $K$, $B'$ and $C'$ tend to zero.
+\end{lemma}
+
+\begin{proof}
+The matrix $\mathsf T_j=q(1-wF_j)^{-1}$ satisfies $\mathsf T_j=q+w\mathsf T_jF_j$. With
+$\beta_j=t_j/t_s$ and $F_{j+1}=\mathsf T_jF_j+R_j$ this gives
+\[
+ \mathsf T_j\bigl(\beta_j+(1-\beta_j)F_j\bigr)
+   =\beta_{j+1}+(1-\beta_{j+1})(F_{j+1}-R_j).
+\]
+So the first difference in \eqref{qd:freezeeq}, formed at stage $j$ instead of $M_n$, is multiplied
+by $\mathsf T_j$ in each step, up to errors $O(e_j)$ from \eqref{qd:obs}. Here one uses that $B_s$
+is bounded on bounded functions. By (G2) the symmetric nonnegative matrix $F_j$ satisfies
+$F_jp_j=(1+O(e_j))p_j$, so $\|\mathsf T_j\|\le1+Ce_j$ on $\ell^2$, and the products of these norms are
+bounded. For the transposed statement one needs bounds of the products
+$\mathsf T_i\mathsf T_{i+1}\cdots\mathsf T_j$ on bounded functions. Extend $p_j$ to a site that has
+become inactive by its last value, and by $1$ if it was never active. Then
+$\mathsf T_jp_j\le(1+Ce_j)p_j$ and $p_{j+1}=(1+O(e_j))p_j$ everywhere, and since the matrices
+$\mathsf T_j$ have nonnegative entries, the products are bounded.
+
+For $C$ write \eqref{qd:obs} as $C_{j+1}=qC_j+wB_j^{\mathsf T}B_{j+1}+O(e_j)$. Replace $B_j$ and
+$B_{j+1}$ by $F_jB_s$ and $F_{j+1}B_s$ at a cost $O(\epsilon_s+\beta_j)$. Since
+$wF_jF_{j+1}=F_{j+1}-qF_j+O(e_j)$, the difference $C_j-B_s^{\mathsf T}F_jB_s$ is multiplied by $q$
+in each step, up to $O(\epsilon_s+\beta_j)$. It is bounded at stage $s$. Summation with the weights
+$t_m/t_{j+1}\le(1-\eta_0)^{m-j-1}$ gives the claim.
+
+By (G2) $\|K_j\|\le e_j$, hence $\|\mathsf T'_j\|\le q+Ce_j$ on $\ell^2$. So the norm
+$\|B_j'\|_{\infty,2}$ is multiplied by a factor smaller than one at late stages, with errors that
+tend to zero, and $\|B'\|_{\infty,2}\to0$. For the transpose, $K_j$ is symmetric and
+$\mathsf T_j'^{\mathsf T}=q+wV_jK_j\mathsf T_j'^{\mathsf T}$. As $B_j'^{\mathsf T}$ is bounded on
+$\ell^2$ by the Schur test,
+\[
+ \|B_j'^{\mathsf T}\mathsf T_j'^{\mathsf T}f\|_2\le q\|B_j'^{\mathsf T}f\|_2+Ce_j\qquad(|f|\le1),
+\]
+and the same conclusion holds. The recursion for $C'_j$ now has a source that tends to zero.
+\end{proof}
+
+Let $\mathsf M$ be the full augmented kernel with blocks $F,B,B^{\mathsf T},C$. Since $\alpha\to0$ and
+$(M_n-s)\alpha\to0$ for fixed $s$, the lemma says that
+\begin{equation}\label{qd:collapse0}
+ \mathsf M=\begin{pmatrix}1\\B_s^{\mathsf T}\end{pmatrix}F\begin{pmatrix}1&B_s\end{pmatrix}
+\end{equation}
+up to an error whose limit superior in first mean is $O(\epsilon_s)$.
+
+\subsection{The local weights}
+
+For a label $l$ of the stack, with row $\varrho_l$, let $\eta_l=\varrho_l(\Im g)\varrho_l^*$. The rows
+of the first type are $\sqrt{\mathsf a_x}\,e_x$. Since $g$ is symmetric, $\Im g=(g-g^*)/2i$ is a real
+symmetric matrix, and Ward's identity gives
+\begin{equation}\label{qd:Mp}
+ \mathsf M\begin{pmatrix}p\\0\end{pmatrix}=\eta .
+\end{equation}
+On rows of the first type $\eta=p+O(e_m)$. On measurement rows $\eta=B^{\mathsf T}p$. By
+\eqref{qd:freezeeq} and $Fp=p+O(e_m)$ this is $B_s^{\mathsf T}p_s$ up to errors that vanish as
+$n\to\infty$ and then $s\to\infty$. For fixed $s$ the field $B_s^{\mathsf T}p_s$ is a uniform limit of
+continuous functions of $\xi_n$, by the summable tails in (G5). So $\eta$ is asymptotically local. By
+polarization, for each $v$ the field $(\Im g)_{x,x+v}$, which is zero unless both sites are active, is
+asymptotically local.
+
+\begin{proposition}\label{qd:collapse}
+Let $\vartheta_n/\sqrt{T_n}\to k$, let $\psi(x)=e^{i\vartheta_n\cdot x}$ be lifted to all labels by
+their base point, and let $y$ be a bounded asymptotically local function on the labels, zero at labels
+with $\varrho_l=0$. Then
+\begin{equation}\label{qd:collapseeq}
+ \Bigl\|\mathsf M(\psi y)-\psi\eta\,\frac{\mathbf E_*[\eta_*\cdot y_*]}{\mu+k\cdot Ak}\Bigr\|_2
+ \longrightarrow0
+\end{equation}
+in first mean, where the dot is the sum over the labels at one site.
+\end{proposition}
+
+\begin{proof}
+Apply \eqref{qd:collapse0}. Let $y=(y_1,y_2)$ on the two types of labels. For fixed $s$ the phase
+commutes with $B_s$ up to $o(1)$ as $n\to\infty$, because of the summable tails. Let $\mathsf y$ be the product of
+$y_1+B_sy_2$ with $\mathbf 1_{D_m}$. It is asymptotically local and supported in the final active set. Since $F$ and $p$ vanish off $D_m$, we may write $\mathsf y$ for
+$y_1+B_sy_2$. By Theorem~\ref{qd:homthm}, $F(\psi\mathsf y)$ is
+$\psi p\,\mathbf E_*[p_*\mathsf y_*]/(\mu+k\cdot Ak)$ up to $o(1)$. By translation invariance the
+expectation equals $\mathbf E_*[(p,B_s^{\mathsf T}p)_*\cdot y_*]$. Apply the left factor, which turns
+$\psi p$ into $\psi(p,B_s^{\mathsf T}p)$ up to $o(1)$. As $s\to\infty$, both occurrences of
+$(p,B_s^{\mathsf T}p)$ converge to $\eta$.
+\end{proof}
+
+\subsection{Insertions}
+
+A \emph{local matrix} is a family $Q=Q_n(\omega,E)$ of bounded matrices on $\Lambda_n$ of a fixed
+finite range, supported on $D_m\times D_m$, such that for each $v$ the field $Q_{x,x+v}$ is
+asymptotically local. For a local matrix put
+\[
+ r_Q=\mathbf E_*[(\Im g\,Q)_{00}],
+\]
+the limit of $N^{-1}\operatorname{Tr}(\Im g\,Q)$. This is linear in $Q$. In particular
+$r_{\operatorname{diag}(d)}=\mathbf E_*[d\,\Im g_{00}]=\mu$ by (G2), since $e_m\to0$.
+
+\begin{proposition}\label{qd:insert}
+\begin{enumerate}
+\item Let $Q$ be a local matrix, $\psi$ as in Proposition~\ref{qd:collapse}, and let $u_x$ be row
+vectors whose entries $u_x(x+v)$, $|v|\le R$, are bounded, asymptotically local and supported on the
+active set. Then
+\begin{equation}\label{qd:im21}
+ t\,u_x\,g\,\psi Q\,g^*u_x^*=\psi(x)\,\bigl(u_x\Im g\,u_x^*\bigr)\frac{r_Q}{\mu+k\cdot Ak}+o(1)
+\end{equation}
+in the norm $\|\cdot\|_2$ over $x$, in first mean.
+\item Let $Q$ be a real symmetric local matrix. Then in first mean
+\begin{equation}\label{qd:im22}
+ \frac tN\operatorname{Tr}\bigl(\Im g\,Q\,\Im g\,Q\bigr)\longrightarrow\frac{r_Q^2}{2\mu} .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $x\ne y$ the matrices $\varrho^{\mathsf T}\bar\varrho$ with $\varrho=e_x$, $e_y$, $e_x+e_y$ and
+$e_x+\mathrm ie_y$ span all matrices on $\{x,y\}$. So $Q=\sum_ly_l\,\varrho_l^{\mathsf T}\bar\varrho_l$
+with an asymptotically local function $y$ on the labels of a finite list of shapes, and
+$\psi Q=\sum_l\psi_ly_l\,\varrho_l^{\mathsf T}\bar\varrho_l+O(\sqrt t)$, where the base point of a label
+replaces the row index. For a label $l'$ we have
+\[
+ t\,\varrho_{l'}\,g\,\psi Q\,g^*\varrho_{l'}^*=(\mathsf M(\psi y))_{l'}+O(\sqrt t),
+\]
+and the average of $\eta\cdot y$ is
+$N^{-1}\operatorname{Tr}(\Im g\,Q^{\mathsf T})=N^{-1}\operatorname{Tr}(\Im g\,Q)$, as $\Im g$ is
+symmetric. Hence \eqref{qd:im21} holds for $u_x=\varrho_{l'}$ by \eqref{qd:collapseeq}, and for general
+$u_x$ by polarization in the output.
+
+For (ii) take $k=0$ and only real rows, which span the symmetric matrices. Multiply
+\eqref{qd:collapseeq} by $y$ and average. This gives $\frac tN\operatorname{Tr}(gQg^*Q)\to r_Q^2/\mu$.
+In the same way $\frac tN\operatorname{Tr}(gQgQ)$ is the average of $y\cdot\mathsf M'y$, where
+$\mathsf M'$ is the kernel with blocks $K,B',B'^{\mathsf T},C'$, and it tends to zero by
+Lemma~\ref{qd:freeze}. Now $\Im g=(g-g^*)/2i$ gives
+\[
+ \operatorname{Tr}(\Im g\,Q\,\Im g\,Q)
+   =\tfrac12\operatorname{Tr}(gQg^*Q)-\tfrac12\Re\operatorname{Tr}(gQgQ).\qedhere
+\]
+\end{proof}
+
+For matrices put $\|T\|_{(2)}=(Nt)^{-1/2}\|T\|_{\rm HS}$, and let $b=tg$. By Ward's identity
+$b^*\operatorname{diag}(d)\,b=b\operatorname{diag}(d)\,b^*=t\,\Im g$. So for real symmetric $Q$ the left
+side of \eqref{qd:im22} is $\|\sqrt d\,bQb\sqrt d\|_{(2)}^2$. Let $Q$ be a complex symmetric local
+matrix. Apply \eqref{qd:im22} to the real and the imaginary part of
+$Q-(r_Q/\mu)\operatorname{diag}(d)$, whose traces with $\Im g$ vanish in the limit. Since $d\ge c$ on
+the active set, we obtain
+\begin{equation}\label{qd:swap}
+ \Bigl\|bQb-\frac{r_Q}\mu\,b\operatorname{diag}(d)\,b\Bigr\|_{(2)}^2\longrightarrow0,\qquad
+ \bigl\|\sqrt d\,b\operatorname{diag}(d)\,b\sqrt d\bigr\|^2_{(2)}\longrightarrow\frac\mu2
+\end{equation}
+in first mean. Between two Green matrices, a local matrix acts like a multiple of the damping.

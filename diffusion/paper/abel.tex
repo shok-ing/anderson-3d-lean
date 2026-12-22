@@ -1,0 +1,132 @@
+\section{The resolvent profile on the lattice}\label{qd:abel}
+
+We pass from the torus to $\mathbb Z^3$, from the special dampings $T_nz(E)$ to all small constant
+dampings, and from a matrix to a scalar. In this section we use the second hypothesis of
+Theorem~\ref{qd:analytic}: almost surely the spectrum of $H=H_\sigma$ in $I$ is purely absolutely
+continuous. It follows that the averaged spectral measure $\nu_\sigma$ is absolutely continuous on $I$.
+
+Let $R(w)=(H-w)^{-1}$. For a finitely supported complex function $v$ on $\mathbb Z^3$,
+$\xi\in\mathbb R^3$ and $\eta>0$ put
+\[
+ \mathfrak A_v(E,\eta,\xi)=\eta\sum_{x\in\mathbb Z^3}e^{i\sqrt\eta\,\xi\cdot x}
+       \bigl|(R(E+i\eta)v)(x)\bigr|^2 .
+\]
+For $\xi=0$ this equals $\Im\langle v,R(E+i\eta)v\rangle$, so $|\mathfrak A_v(E,\eta,\xi)|\le
+\mathfrak A_v(E,\eta,0)$. With $\mu$, $A$ and $z$ from Sections~\ref{qd:hom} and~\ref{qd:damping}
+define
+\begin{equation}\label{qd:Dmatrix}
+ \mathsf D(E)=\frac{2\,\Im z(E)}{\mu(E)}\,A(E)=\frac{2A(E)}{m_\infty(E)} .
+\end{equation}
+This is a measurable symmetric matrix. For Lebesgue-almost every $E\in I$ it is positive definite, by
+the lower bound in Theorem~\ref{qd:homthm} and because $\Im z>0$. The upper bound in that theorem and
+the boundedness of $z$ give $\mathsf D(E)\le C\theta^{-1}$. As $\nu_\sigma$ is absolutely continuous on
+$I$, both statements hold for $\nu_\sigma$-almost every $E$.
+
+\begin{proposition}\label{qd:abelprop}
+For every finitely supported complex $v$, every $\xi\in\mathbb R^3$ and every continuous $f$ with compact
+support in $I$,
+\begin{equation}\label{qd:abeleq}
+ \mathbb E\,\Bigl|\int f(E)\,\mathfrak A_v(E,\eta,\xi)\,dE
+    -\pi\int\frac{f(E)}{1+\frac12\xi\cdot\mathsf D(E)\xi}\,d\mu_v(E)\Bigr|\longrightarrow0
+ \qquad\text{as }\eta\downarrow0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{From the torus to the lattice.} Let $\gamma>0$ and $k_n\to k$, and write $t=T_n$. On
+$\{\Im z\ge\gamma\}$ the resolvents at $E+tz(E)$ decay like $C_\gamma t^{-1}e^{-c_\gamma t|x-y|}$, on the
+torus and on $\mathbb Z^3$. Give the sites of a box of side $L_n$ around the origin the same signs in both
+models. Since $L_nt^4\to\infty$, the columns with source $v$ differ by $O_\gamma(t^{-C}e^{-c_\gamma tL_n})$
+in norm. Replace the frequency $\sqrt t\,k_n$ by the nearest frequency of the torus. This changes the
+phase by $o(1)$ for $|x|\le t^{-2}$, and the mass of the columns outside this ball tends to zero. The law
+of the torus sample is invariant under translations and $z(E)$ does not depend on the sample, so an average over the source is an expectation at
+the origin. Proposition~\ref{qd:profile} and \eqref{qd:imres} therefore give
+\begin{equation}\label{qd:latprof}
+ \mathbb E\int_{\{\Im z\ge\gamma\}}\Bigl|\,t\,\Im z\sum_xe^{i\sqrt t\,k_n\cdot x}
+   \bigl|(R(E+tz)v)(x)\bigr|^2
+   -\frac{\Im\langle v,R(E+tz)v\rangle}{1+\mu^{-1}k\cdot Ak}\Bigr|\,dE\longrightarrow0 .
+\end{equation}
+
+\emph{The density.} Let $\mathsf f_v$ be the density of $\mu_v$ on $I$, and let $I_0\subset I$ be
+compact. Then
+\[
+ \Im\langle v,R(E+tz)v\rangle\to\pi\,\mathsf f_v(E)
+ \quad\text{and}\quad\mathfrak A_v(E,\eta,0)\to\pi\,\mathsf f_v(E)
+\]
+in $L^1(d\mathbb P\,dE)$, on $I_0\cap\{\Im z\ge\gamma\}$ and on $I_0$ respectively. For a fixed sample
+approximate $\mathsf f_v$ in $L^1$ by a continuous function and use that the Poisson kernels at the
+shifted points are bounded by $C_\gamma$ times the kernel of width $t$. The part of $\mu_v$ outside a larger
+interval contributes $O(t)$. The integrals are bounded by $\pi\|v\|^2$ up to a constant, which allows dominated convergence in the
+sample.
+
+\emph{All small dampings.} Fix $\gamma>0$ and $\varepsilon\in(0,\gamma/2)$. Approximate $z$ on
+$I_0\cap\{\Im z\ge\gamma\}$ by a function with finitely many values $z_i=a_i+ib_i$, $b_i\ge\gamma$, on
+measurable sets $\Sigma_i$, with error at most $\varepsilon$. For $\eta>0$ put $t_i=\eta/b_i$. By (G1) there is a
+final clock $T_{n_i}$, $n_i=n_i(\eta)$, with $T_{n_i}/t_i\to1$ as $\eta\to0$. It suffices to consider sequences $\eta_l\to0$, and we may pass to subsequences. Since $T_{n_i(\eta_l)}\to0$, the indices
+$n_i(\eta_l)$ tend to infinity as $l\to\infty$, so we may assume that they increase strictly for each of the finitely many $i$. Then \eqref{qd:latprof} applies along $n=n_i(\eta_l)$, on
+$\Sigma_i$, with the frequency $\sqrt\eta\,\xi=\sqrt{T_{n_i}}\,k_{n_i}$, so that
+$k_{n_i}\to\sqrt{b_i}\,\xi$. By the resolvent identity the replacement of $E+T_{n_i}z(E)$ by
+$E+t_iz_i=(E+t_ia_i)+i\eta$ changes the vector $R(\cdot)v$ by $C_\gamma(\varepsilon+o(1))$ times its norm. Thus
+the first term in \eqref{qd:latprof} becomes $\mathfrak A_v(E+t_ia_i,\eta,\xi)$ up to an error
+$C_\gamma(\varepsilon+o(1))\,\mathfrak A_v(E+t_ia_i,\eta,0)$. The denominator is
+\[
+ 1+b_i\,\mu^{-1}\xi\cdot A\xi=1+\tfrac12\,\xi\cdot\mathsf D(E)\xi+O_\gamma(\varepsilon) .
+\]
+Let $\mathsf G=\pi\mathsf f_v/(1+\frac12\xi\cdot\mathsf D\xi)$. We have shown that
+$\sum_i\mathbb E\int_{\Sigma_i}|\mathfrak A_v(E+t_ia_i,\eta,\xi)-\mathsf G(E)|dE$ has a limit superior of at most
+$C_\gamma\varepsilon$. For the fixed finite partition we may undo the translations: translations are
+continuous in $L^1$, the measure of the symmetric difference of $\Sigma_i$ and $\Sigma_i+t_ia_i$ tends to zero, and the
+functions $\mathfrak A_v(\cdot,\eta,\xi)$ are uniformly integrable by the convergence for $\xi=0$. Let
+$\varepsilon\to0$. This gives $\mathfrak A_v(\cdot,\eta,\xi)\to\mathsf G$ in $L^1$ on $I_0\cap\{\Im z\ge\gamma\}$.
+The rest of $I_0$ has small measure for small $\gamma$, and uniform integrability applies again.
+\end{proof}
+
+The limit $\eta\downarrow0$ is a full limit. This is where the variable step of Section~\ref{qd:horizons} is
+used.
+
+\subsection{Isotropy}
+
+\begin{lemma}\label{qd:nullsets}
+Let $N\subset I$ be a Borel set with $\nu_\sigma(N)=0$. Almost surely $\mathbf 1_N(H)=0$, and so $\mu_\psi(N)=0$
+for all $\psi\in\ell^2(\mathbb Z^3)$ simultaneously.
+\end{lemma}
+
+\begin{proof}
+For each $x$ we have $\mathbb E\,\mu_{\delta_x}(N)=\nu_\sigma(N)=0$ by translation invariance. So almost
+surely $\mathbf 1_N(H)\delta_x=0$ for all $x$.
+\end{proof}
+
+\begin{proposition}\label{qd:iso}
+There is a bounded Borel function $D_0:I\to[0,\infty)$ such that $\mathsf D(E)=D_0(E)\,\mathbf 1$ for
+$\nu_\sigma$-almost every $E\in I$, and $D_0>0$ $\nu_\sigma$-almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be a signed permutation of the coordinate axes. It maps $\mathbb Z^3$ to itself, fixes the origin
+and permutes the nearest neighbors. Moving the signs by $S$ preserves their law and conjugates $H$ by
+the corresponding unitary operator, which fixes $\delta_0$. Hence for each $\eta>0$ the pair consisting of
+$\int f\,\mathfrak A_{\delta_0}(E,\eta,\xi)dE$ and $\mu_{\delta_0}$ has the same law as the pair with $\xi$
+replaced by $S^{\mathsf T}\xi$. Let $\mathsf L(\xi)$ denote the limit in \eqref{qd:abeleq} for $v=\delta_0$. By
+\eqref{qd:abeleq} at $\xi$ and at $S^{\mathsf T}\xi$, along the same $\eta\downarrow0$, we get
+$\mathsf L(\xi)=\mathsf L(S^{\mathsf T}\xi)$ almost surely. Take expectations. For all $f$
+\[
+ \int f(E)\Bigl[\frac1{1+\frac12\xi\cdot\mathsf D\xi}
+    -\frac1{1+\frac12(S^{\mathsf T}\xi)\cdot\mathsf D(S^{\mathsf T}\xi)}\Bigr]d\nu_\sigma(E)=0 ,
+\]
+so $\xi\cdot\mathsf D\xi=(S^{\mathsf T}\xi)\cdot\mathsf D(S^{\mathsf T}\xi)$ for $\nu_\sigma$-almost every $E$. Take
+$\xi=e_i+e_j$ and the reflection of one coordinate. This gives $\mathsf D_{ij}=0$ for $i\ne j$. Take $\xi=e_1$ and
+the transpositions of coordinates. This gives equal diagonal entries. Only five pairs $(\xi,S)$ are used.
+\end{proof}
+
+Let $D=D_0$ where $\mathsf D=D_0\mathbf 1$ and $D_0>0$, and $D=1$ on the exceptional $\nu_\sigma$-null set. Then $D$ is a
+bounded Borel function on $I$ with values in $(0,\infty)$. By Lemma~\ref{qd:nullsets} the limit in
+\eqref{qd:abeleq} does not change almost surely if $\frac12\xi\cdot\mathsf D\xi$ is replaced by $\frac12D|\xi|^2$, for
+any $v$. This $D$ is the function in Theorem~\ref{qd:analytic}.
+
+\begin{remark}
+Positivity rests on two facts. One is the lower bound for $A$, that is, for the energy that a slow plane
+wave costs in the final kernel. The other is that $m_\infty<\infty$ almost everywhere. We
+obtain no positive lower bound for $D$ on $I$, since we have no upper bound for $m_\infty$. Absolute
+continuity enters in two ways: it identifies the limit of the resolvent masses, and it turns statements
+about Lebesgue-almost every energy into statements about $\nu_\sigma$-almost every energy.
+\end{remark}

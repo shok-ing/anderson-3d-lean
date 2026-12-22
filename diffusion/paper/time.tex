@@ -1,0 +1,106 @@
+\section{Deterministic times and general packets}\label{qd:time}
+
+We complete the proof of Theorem~\ref{qd:analytic}. The input is \eqref{qd:abeleq} with
+$\mathsf D=D\,\mathbf 1$, for all finitely supported complex $v$. No further property of the spectrum is
+used. The argument follows \cite[Section 4]{qd:goel}. Our energy shift is only a measurable function,
+which has been dealt with in Proposition~\ref{qd:abelprop}.
+
+Let $\mathsf S_s=e^{-isH}$ and let $\mathsf U_p$ be multiplication by $e^{ip\cdot x}$. Fix a smooth function
+$\mathsf F$ with compact support in $I$ and a finitely supported $v$, and put $\varphi=\mathsf F(H)v$. Fix
+$\xi\in\mathbb R^3$. For $T>0$ let $p=\xi/\sqrt T$ and
+\[
+ Z_T(u)=\langle\mathsf S_{uT}\varphi,\mathsf U_p\mathsf S_{uT}\varphi\rangle,\qquad
+ Z_\infty(u)=\int_Ie^{-uD(E)|\xi|^2}\,d\mu_\varphi(E)\qquad(u\ge0).
+\]
+
+\begin{proposition}\label{qd:timelimit}
+We have $\mathbb E|Z_T(1)-Z_\infty(1)|\to0$ as $T\to\infty$.
+\end{proposition}
+
+\begin{proof}
+\emph{Averages over time.} Let $\alpha>0$ and $\eta=\alpha/(2T)$. By Plancherel's theorem for the Laplace transform of
+$\mathsf S_s\varphi$,
+\[
+ \int_0^\infty\alpha e^{-\alpha u}Z_T(u)\,du
+   =\frac\eta\pi\int_{\mathbb R}\langle R(E+i\eta)\varphi,\mathsf U_pR(E+i\eta)\varphi\rangle\,dE .
+\]
+The norm of $R(E+i\eta)(\mathsf F(H)-\mathsf F(E))v$ in $L^2(dE;\ell^2)$ is bounded uniformly in $\eta$, since
+$|\mathsf F(E')-\mathsf F(E)|\le C\min(|E-E'|,1)$. The norms of $R(E+i\eta)\varphi$ and $\mathsf F(E)R(E+i\eta)v$ are
+$O(\eta^{-1/2})$. So the right side equals
+\[
+ \frac1\pi\int|\mathsf F(E)|^2\,\mathfrak A_v\bigl(E,\eta,\sqrt{2/\alpha}\,\xi\bigr)\,dE+O(\sqrt\eta) .
+\]
+By \eqref{qd:abeleq} it converges in $L^1(\mathbb P)$ to
+$\int(1+D|\xi|^2/\alpha)^{-1}d\mu_\varphi=\int_0^\infty\alpha e^{-\alpha u}Z_\infty(u)\,du$. Linear combinations of
+the functions $e^{-nu}$, $n\ge1$, are dense in $L^1(0,\infty)$, and $Z_T$ and $Z_\infty$ are bounded by a constant that does not
+depend on the sample. Therefore
+\begin{equation}\label{qd:weights}
+ \int_0^\infty\mathsf w(u)Z_T(u)\,du\longrightarrow\int_0^\infty\mathsf w(u)Z_\infty(u)\,du
+ \quad\text{in }L^1(\mathbb P)\text{ for every }\mathsf w\in L^1(0,\infty).
+\end{equation}
+
+\emph{A subadditive function.} Put
+\[
+ \rho_T(s)=\bigl(\mathbb E\,\|[\mathsf U_p,\mathsf S_s]\,\mathsf F(H)\delta_0\|^2\bigr)^{1/2}.
+\]
+A random bounded operator is called covariant if conjugation by a translation corresponds to a translation of the
+signs. The functional $\mathbb E\langle\delta_0,\cdot\,\delta_0\rangle$ is a trace on bounded covariant
+operators. The operator $[\mathsf U_p,\mathsf S_s]^*[\mathsf U_p,\mathsf S_s]$ is covariant, since the phases
+cancel. By the trace property, $\rho_T(s)$ does not change if $\delta_0$ is replaced by
+$\mathsf S_r\delta_x$ for any $r$ and $x$. The product rule
+$[\mathsf U_p,\mathsf S_{s+r}]=[\mathsf U_p,\mathsf S_s]\mathsf S_r+\mathsf S_s[\mathsf U_p,\mathsf S_r]$ then gives
+\[
+ \rho_T(s+r)\le\rho_T(s)+\rho_T(r),\qquad\rho_T(-s)=\rho_T(s).
+\]
+Moreover
+$Z_T(u+s/T)-Z_T(u)=\langle\mathsf S_{uT}\varphi,\mathsf S_s^*[\mathsf U_p,\mathsf S_s]\mathsf S_{uT}\varphi\rangle$, so
+\begin{equation}\label{qd:modulus}
+ \mathbb E\,|Z_T(u+s/T)-Z_T(u)|\le\|\mathsf F\|_\infty\|v\|_2\,\|v\|_1\,\rho_T(s) .
+\end{equation}
+
+\emph{Small times.} Let $Z_T^0$, $Z^0_\infty$ be the functions for $v=\delta_0$. We have $\mathsf U_p\delta_0=\delta_0$ and
+$\|[\mathsf U_p,\mathsf F(H)]\|\le C|p|$. Expanding the square gives
+\[
+ \rho_T(uT)^2=2\,\mathbb E\|\mathsf F(H)\delta_0\|^2-2\Re\mathbb E Z^0_T(u)+O(|p|).
+\]
+Let $h>0$ and $0\le s\le hT$. Average the square of $\rho_T(s)\le\rho_T(r)+\rho_T(r-s)$ over $r\in[hT,2hT]$. With
+\eqref{qd:weights} for the indicator of $[0,2h]$ we obtain
+\begin{equation}\label{qd:rho}
+ \limsup_{T\to\infty}\sup_{|s|\le hT}\rho_T(s)^2
+   \le\frac Ch\int_0^{2h}\mathbb E\bigl[Z^0_\infty(0)-Z^0_\infty(u)\bigr]du .
+\end{equation}
+The right side tends to zero as $h\to0$, since $Z_\infty^0$ is continuous at $0$.
+
+\emph{Conclusion.} By \eqref{qd:modulus} and \eqref{qd:rho}, $Z_T(1)$ differs from its average over
+$[1,1+h]$ by a quantity whose limit superior in $L^1(\mathbb P)$ tends to zero as $h\to0$. By
+\eqref{qd:weights} the average converges to that of $Z_\infty$, and $Z_\infty$ is continuous.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{qd:analytic}]
+Let $\varphi=\mathsf F(H)v$ as above. The measures
+\[
+ M_T=\sum_x|(\mathsf S_T\varphi)(x)|^2\,\delta_{x/\sqrt T}\quad\text{and}\quad
+ M_\infty=\Bigl(\int_I\mathfrak g_{D(E)}(y)\,d\mu_\varphi(E)\Bigr)dy
+\]
+on $\mathbb R^3$ have the same total mass $\|\varphi\|^2\le C$. By Proposition~\ref{qd:timelimit} the characteristic function
+of $M_T$ converges in $L^1(\mathbb P)$ to that of $M_\infty$, at each $\xi$. By Fourier inversion and dominated
+convergence $\mathbb E|\int\Phi dM_T-\int\Phi dM_\infty|\to0$ for $\Phi\in C_c^\infty(\mathbb R^3)$. Since the total masses agree, a
+smooth cutoff shows that the expected mass of $M_T$ outside a large ball is small, uniformly for large $T$. So the
+convergence holds for all bounded continuous $\Phi$.
+
+Now let $\psi$ be a packet with energies in $I$ and first assume $\mathbb E\|\psi\|^2<\infty$. Choose smooth functions
+$0\le\mathsf F_i\le1$ with compact support in $I$ that increase to $\mathbf 1_I$, and random vectors $v_i$ with finitely many
+values, all finitely supported, such that $v_i\to\psi$ in $L^2(\mathbb P;\ell^2)$. Then
+$\varphi_i=\mathsf F_i(H)v_i\to\psi$ in the same sense, since $\mathbf 1_I(H)\psi=\psi$ almost surely. For fixed $i$ decompose the
+probability space according to the value of $v_i$. The convergence for each of the finitely many values holds in $L^1(\mathbb P)$, so it holds on
+each part, and for $\varphi_i$. On both sides of \eqref{qd:limit} the replacement of $\psi$ by $\varphi_i$ costs at most
+\[
+ \|\Phi\|_\infty\bigl(\|\psi\|+\|\varphi_i\|\bigr)\|\psi-\varphi_i\| .
+\]
+For the left side this holds because $\mathsf S_T$ is unitary. For the right side note that
+$\mu_\psi$ and $\mu_{\varphi_i}$ differ in total variation by at most $(\|\psi\|+\|\varphi_i\|)\|\psi-\varphi_i\|$. The expectation of this bound tends to
+zero, uniformly in $T$. For a general packet apply the result to $\mathbf 1_{\{\|\psi\|\le m\}}\psi$ and let $m\to\infty$. This
+gives convergence in probability.
+\end{proof}
+
+With Theorem~\ref{qd:exists} and \cite[Theorem 1.1]{qd:companion}, Theorem~\ref{qd:main} is proved.

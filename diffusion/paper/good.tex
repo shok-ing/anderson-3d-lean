@@ -1,0 +1,225 @@
+\section{Good runs}\label{qd:good}
+
+The analytic part of the proof uses only a list of properties of the construction. We state them in one
+definition, so that the reader can see what is used. No property on the list mentions time
+evolution, a diffusion constant, a homogenized matrix or a limit of a response.
+
+\subsection{Notation}\label{qd:notation}
+
+Let $\Lambda$ be the torus of side $L$ with $N=L^3$ sites. We write $\langle b\rangle=N^{-1}\sum_xb(x)$ and
+$\|b\|_2=\langle|b|^2\rangle^{1/2}$ for functions on $\Lambda$. The operator norm is not affected by this
+normalization. For a matrix $M$ whose rows and columns are indexed by $\Lambda$ or by finitely many copies of
+$\Lambda$ put
+\[
+ \|M\|_{\infty,2}=\sup_{|f|\le1}\|Mf\|_2 ,
+\]
+where the norm on several copies is also normalized with $N^{-1}$. If $M$ is random, the supremum is taken
+separately for each sample, so the test function may depend on the sample in
+any way.
+
+A \emph{record} at clock $t$ consists of an active set $D\subset\Lambda$, functions
+$\mathsf a,d$ and a matrix $g$, all extended by zero off $D$. In the application
+\[
+ \mathsf a_x=|A_x|,\qquad d_x=\Im r_x,\qquad p_x=\frac{d_x}{\mathsf a_x}\quad(x\in D),
+\]
+and $g$ is the active Green matrix. The two kernels are
+\[
+ F_{xy}=t\,\mathsf a_x|g_{xy}|^2\mathsf a_y,\qquad
+ K_{xy}=t\,\mathsf a_x\,g_{xy}^2\,\mathsf a_y .
+\]
+They agree with the kernels $F,K$ of the companion paper up to a correction of the diagonal of size $O(t)$ and, for $K$, up to
+a diagonal unitary matrix on both sides. The Dirichlet form of the record is
+\begin{equation}\label{qd:dir}
+ \mathcal E(f)=\frac12\sum_{x,y}t\,d_xd_y|g_{xy}|^2|f_x-f_y|^2 ,
+\end{equation}
+and $X(z)=\sup_f\{2\Re\langle z,f\rangle-\mathcal E(f)\}$ is the inverse form on neutral charges, that is,
+on functions $z$ on $D$ with $\sum z_x=0$. Let $\Lambda^+(z)$ be the inverse form of the nearest-neighbor
+Laplacian of the torus, with $z$ extended by zero.
+
+A \emph{shape} is a pair $(v,\zeta)$ with $v\in\mathbb Z^3$ and $\zeta\in\{1,\mathrm i\}$. The \emph{measurement row} of
+this shape at $x$ is
+\[
+ \varrho_{x}=e_x+\zeta e_{x+v}\quad\text{if }x,x+v\in D,\qquad \varrho_x=0\quad\text{otherwise}.
+\]
+For a finite list of shapes let $R$ be the matrix of all these rows. With $\operatorname{diag}(\sqrt{\mathsf a})$ on top of
+$R$ we form the stack $\mathcal U$ and the two augmented kernels
+\begin{equation}\label{qd:aug}
+ t\,|\mathcal Ug\,\mathcal U^{\mathsf T}|^{\circ2}=\begin{pmatrix}F&B\\B^{\mathsf T}&C\end{pmatrix},\qquad
+ t\,(\mathcal Ug\,\mathcal U^{\mathsf T})^{\circ2}=\begin{pmatrix}K&B'\\B'^{\mathsf T}&C'\end{pmatrix}.
+\end{equation}
+Transposes are ordinary transposes, without conjugation. So
+$B_{x,(y,o)}=t\,\mathsf a_x|(g\varrho^{\mathsf T}_{y,o})_x|^2$ and
+$C_{(x,o),(y,o')}=t\,|\varrho_{x,o}\,g\,\varrho_{y,o'}^{\mathsf T}|^2$. For the second kernel we use only shapes with
+$\zeta=1$.
+
+\subsection{The definition}
+
+A \emph{run} at disorder $\sigma$ on the open interval $I$ consists of a probability space $(\Omega,\mathbb P)$ and, for
+each $n\in\mathbb N$: a torus $\Lambda_n$ of side $L_n$ with $N_n$ sites; signs $X^{(n)}$ on $\Lambda_n$ and the operator
+$H_n=-\operatorname{Adj}+\sigma X^{(n)}$; stages $j=0,\dots,M_n$ with clocks $t_{n,j}$ and
+$T_n=t_{n,M_n}$; a set $S_n\subset\Omega\times I$ of \emph{retained pairs}; for each retained pair and each stage a
+record $(D_j,\mathsf a_j,d_j,g_j)$; a complex function $W$ on $\Lambda_n$; and for each $r\in\mathbb N$ a random set $U_r\subset\Lambda_n$ that
+does not depend on the energy. All objects are measurable in $(\omega,E)$. The dependence on $n$, $\omega$ and
+$E$ is often suppressed.
+
+We say that a quantity $f_n(\omega,E)$ is $O(\epsilon)$, or $o(1)$, \emph{in first mean} if
+$\mathbb E\int_I\mathbf 1_{S_n}|f_n|\,dE$ has this bound. For a kernel this refers to its norm
+$\|\cdot\|_{\infty,2}$, and bounds for kernels in this norm always include the transposed kernel.
+
+\begin{definition}\label{qd:gooddef}
+The run is \emph{good} if there are constants $0<c\le C$, $\theta>0$, $\eta_0>0$, numbers $0\le e_j\le\frac14$ with
+$\sum e_j<\infty$, and sequences $\delta_s\to0$, $\pi_r\to0$, all independent of $n$, such that the following holds.
+\begin{enumerate}
+\item[(G1)] \emph{Clocks.} The signs $X^{(n)}$ are independent and fair. We have
+$\frac34\le t_{n,j+1}/t_{n,j}\le1-\eta_0$, $t_{n,j}\to\tau_j>0$ as $n\to\infty$ for each $j$, $M_n\to\infty$, $T_n\to0$ and
+$L_nT_n^4\to\infty$. For each $\varepsilon>0$ and all small $s>0$ some $T_n$ satisfies $|T_n/s-1|\le\varepsilon$. There are
+events $\mathcal D_n\subset\Omega$ with $\mathbb P(\mathcal D_n)\to0$ such that the set of pairs $(\omega,E)$ with $\omega\notin\mathcal D_n$ that are
+not retained has measure $o(T_n)$.
+\item[(G2)] \emph{Records.} For retained pairs and all $j$: $c\le\mathsf a,d\le C$ on $D_j$; $D_{j+1}\subset D_j$;
+$|D_{M_n}|\ge cN_n$; $g$ is symmetric;
+\[
+ \Im g=t\,g\,\operatorname{diag}(d)\,g^* ;\qquad
+ |d_x\Im g_{xx}-p_x^2|\le e_jp_x^2 ;
+\]
+$|p_{j+1}-p_j|\le e_jp_j$ on $D_{j+1}$; and $\|K_j\|\le e_j$.
+\item[(G3)] \emph{Forms.} On neutral charges on $D_j$
+\begin{equation}\label{qd:broad}
+ c\bigl(\|z\|^2+\theta t_j\Lambda^+(z)\bigr)\le X_j(z)\le C\bigl(\|z\|^2+\theta t_j\Lambda^+(z)\bigr),
+\end{equation}
+where $\|z\|^2=\sum|z_x|^2$, and with $q=t_{j+1}/t_j$, on neutral charges on $D_{j+1}$,
+\begin{equation}\label{qd:affine}
+ \Bigl|\frac{X_{j+1}(z)}{Y_j(z)}-1\Bigr|\le e_j,\qquad Y_j(z)=q\,X_j(z)+(1-q)\sum_xp_{j,x}^{-2}|z_x|^2 .
+\end{equation}
+\item[(G4)] \emph{Measurement rows.} For each finite list of shapes there is a constant $C'$ such that for all $n$ and $j$, with
+$w=1-q$ and $\mathsf T_j=q(1-wF_j)^{-1}$, in first mean and up to errors $C'e_j$,
+\begin{equation}\label{qd:obs}
+ F_{j+1}=\mathsf T_jF_j,\qquad B_{j+1}=\mathsf T_jB_j,\qquad C_{j+1}=qC_j+wB_j^{\mathsf T}\mathsf T_jB_j .
+\end{equation}
+For real shapes there are random diagonal matrices $V_j$ with $\|V_j\|\le1$ such that with
+$\mathsf T'_j=q(1-wK_jV_j)^{-1}$ and with the same errors
+\begin{equation}\label{qd:obs2}
+ B'_{j+1}=\mathsf T'_jB'_j,\qquad C'_{j+1}=qC'_j+wB_j'^{\mathsf T}V_j\mathsf T'_jB'_j .
+\end{equation}
+\item[(G5)] \emph{Environment.} There are a compact metrizable space $\mathcal X$ with an action
+$(\tau_v)_{v\in\mathbb Z^3}$ by homeomorphisms and, for each $n$, $\omega$, $E$ and $x\in\Lambda_n$, a point $\xi_n(x)\in\mathcal X$ with
+$\xi_n(x+v)=\tau_v\xi_n(x)$. There is a Markov kernel $E\mapsto\mathbf P_E$ of probability measures on $\mathcal X$, each invariant and
+ergodic under the action, such that for every continuous $G$ on $\mathcal X$
+\begin{equation}\label{qd:lawconv}
+ \mathbb E\int_I\mathbf 1_{S_n}\,\Bigl|\langle G(\xi_n)\rangle-\int G\,d\mathbf P_E\Bigr|\,dE\longrightarrow0 .
+\end{equation}
+For each fixed stage $s$ there are continuous functions on $\mathcal X$ whose values at $\xi_n(x)$, for all large $n$ and all retained pairs, are
+$\mathbf 1_{D_s}(x)$, $\mathsf a_s(x)$, $d_s(x)$ and $g_s(x,x+v)$, where $v$ runs through a fixed set of representatives of the torus. At a fixed stage, for retained pairs and uniformly in $n$, the numbers
+$\sup|g_s(x,x+v)|^2$ are summable with weight $1+|v|^2$, and each ball of a certain radius $r_s$ meets $D_s$.
+Finally, there are continuous functions $\mathsf W_s$, $\mathsf X_s$ on $\mathcal X$ such that for each $s$ and all large $n$, in
+first mean,
+\[
+ \langle\mathbf 1_{D_s\setminus D_{M_n}}\rangle\le\delta_s,\qquad
+ \langle|W-\mathsf W_s(\xi_n)|\rangle\le\delta_s,\qquad
+ \langle|X^{(n)}-\mathsf X_s(\xi_n)|\rangle\le\delta_s .
+\]
+\item[(G6)] \emph{End.} For retained pairs $W$ vanishes off $D_{M_n}$, $|W|\le C$, $\Im W=d_{M_n}$, the inverse
+$G=(H_n-E-T_nW)^{-1}$ exists and $g_{M_n}$ is its compression to $D_{M_n}$. Every directed path of $r$ steps that starts
+outside $U_r$ meets $D_{M_n}$, where the steps are $e_1,2e_1,e_1\pm e_2,e_1\pm e_3$. For each $r$ and all large $n$ we have $\mathbb E|U_r|\le\pi_rN_n$.
+\end{enumerate}
+\end{definition}
+
+The proof of Theorem~\ref{qd:main} consists of two independent parts.
+
+\begin{theorem}\label{qd:exists}
+For every compact $J\subset(-6,6)$ there are an open interval $I$ with $J\subset I\subset\overline I\subset(-6,6)$ and a number
+$\sigma_0>0$ such that for every $0<\sigma<\sigma_0$ there is a good run at disorder $\sigma$ on $I$.
+\end{theorem}
+
+\begin{theorem}\label{qd:analytic}
+Let $I$ be an open interval with $\overline I\subset(-6,6)$ and let $\sigma>0$. Suppose that there is a good run at
+disorder $\sigma$ on $I$ and that almost surely the spectrum of $H_\sigma$ in $I$ is purely absolutely continuous. Then there is a
+deterministic measurable $D:I\to(0,\infty)$, bounded outside a null set of $\nu_\sigma$, for which \eqref{qd:limit} holds for
+every packet with energies in $I$ and every bounded continuous $\Phi$.
+\end{theorem}
+
+Together with \cite[Theorem 1.1]{qd:companion}, applied to $\overline I$, these theorems imply Theorem~\ref{qd:main}. We decrease
+$\sigma_0$ if necessary. Theorem~\ref{qd:exists} is proved in the rest of this section, except for (G4), which is the subject of
+Section~\ref{qd:sweep}, and the limit law in (G5), which is the subject of Section~\ref{qd:law}. Theorem~\ref{qd:analytic} is
+proved in Sections~\ref{qd:hom} to~\ref{qd:time}.
+
+\subsection{The deterministic properties}\label{qd:goodproof}
+
+Take the sequence of horizons of Subsection~\ref{qd:order}. The coupling of the runs on one probability space
+is fixed in Section~\ref{qd:law}. We renumber the stages such
+that stage $0$ of the good run is stage $j_0$ of the construction. A pair is retained if the sample is not discarded and the
+energy lies outside the finite exceptional set of the horizon. We put $W=r$ on the final active set, and
+$\theta=\sigma^2$. In the following $a'>0$ is an exponent that may decrease a finite number of times. The numbers $e_j$ are
+chosen of the form $C\rho^{\,j_0+j}$ with $\rho<1$. They dominate $Ct_{n,j_0+j}^{a'}$ for all $n$, since
+$t_{n,j}\le C\beta^j$.
+
+\emph{(G1)} holds with $\eta_0=1-\beta$, by construction and Proposition~\ref{qd:construction}, where $\beta$ is the number in Subsection~\ref{qd:order}(2). We have $L_n\ge T_n^{-20}$, and off the discarded
+event only a finite set of energies is lost.
+
+\emph{(G2).} The bounds for $\mathsf a$ and $d$ are the coordinate bounds of the companion paper. At least half of the sites are active
+by \cite[(8)]{qd:companion}. The matrix $g$ is a compression to the active set of the inverse of a symmetric matrix whose only
+nonreal diagonal entries are those on the active set, with imaginary part $-t\,\Im r_x$. This gives symmetry and Ward's identity. At a boundary $U=0$. On a coupled site this
+means $g_{xx}=r_x/A_x$, and from $\Im(r/A)=(1+t|r|^2)\Im r/|A|^2$ we get $d_x\Im g_{xx}=(1+t|r_x|^2)p_x^2$. On an auxiliary site
+$g_{xx}=r_x/\ell_x^2$ and $d_x\Im g_{xx}=p_x^2$. The number $p_x$ is not changed by coupled or auxiliary updates, changes by a factor
+$1+O(t^{5000})$ at a conversion, and changes by $O(t^{a'})$ in a reset, by \cite[Lemma 6.1]{qd:companion}. The bound for $K_j$ is the next lemma.
+
+\begin{lemma}\label{qd:Ksmall}
+There are $a'>0$ and a constant $C$, depending on $\sigma$ but not on $n$, such that $\|K_j\|\le Ct_j^{a'}$ at every
+stage boundary $j\ge1$ of every horizon of the sequence.
+\end{lemma}
+
+\begin{proof}
+A diagonal unitary matrix on both sides does not change the norm, so we may use the kernel $K=h^{\circ2}$ of the companion paper. The
+correction of the diagonal costs $O(t)$. By \cite[(5), (16)]{qd:companion} we have $\|(I+K)/2\|\le.9$ and $\|K\|\le1+Ct$. For a matrix $M$ with
+$\|(I+M)/2\|\le\rho_1<1$ and a set $V$ of indices let $\mathcal T_V(M)=I-\operatorname{Schur}_V(I-M)$. For a vector $v$ on
+$V^c$ let $u$ be its extension with $(Mu)_V=u_V$. Then $(Mu)_{V^c}=\mathcal T_V(M)v$ and
+$\|u\|\le C_{\rho_1}\|v\|$. Subtracting $\|u_V\|^2$ from $\|Mu\|^2$ gives
+\begin{equation}\label{qd:schurnorm}
+ \|\mathcal T_V(M)\|^2\le1+C_{\rho_1}(\|M\|^2-1)_+,\qquad
+ \|\mathcal T_V(M)\|\le\|M\|\ \text{ if }\ \|M\|\le1 .
+\end{equation}
+By \cite[(21)]{qd:companion} the kernel at the end of the sweep satisfies
+$I-K_{\rm out}=\operatorname{Schur}_{\rm lost}(I-QD_cKD_cQ^{\mathsf T}-\mathcal R)$, where $Q$ is the isometry
+$v\mapsto(\sqrt wv,\sqrt qv)$, $D_c$ is diagonal with $\|D_c\|\le1+O(t^{5000})$ and $\|D_c-1\|=O(\lambda)$, and $\|\mathcal R\|\le Ct^{a_*/2}$. For
+$\mathcal R=0$ the elimination gives $qM(1-wM)^{-1}$ with $M=\mathcal T_V(D_cKD_c)$ for the set $V$ of lost sites, as in
+\cite[Section 5.4]{qd:companion}. The term $\mathcal R$ costs $O(t^{a_*/2})$, since $\mathcal T_V$ is Lipschitz
+on the ball $\|(I+M)/2\|\le\rho_1$. The resets and the clearing change $K$ by $O(t^{a'})$ in norm, by
+\cite[Lemma 6.1 and Section 10]{qd:companion}, apart from a restriction to survivors.
+
+In the first sweep $\|M\|\le1+Ct$ by \eqref{qd:schurnorm} and $\Re\langle v,Mv\rangle\le(2\rho_1-1)\|v\|^2$. Hence
+\[
+ \Bigl\|\frac{qM}{1-wM}\Bigr\|\le\frac{q(1+Ct)}{1-w(2\rho_1-1)},
+\]
+which is smaller than one by a fixed amount if $\sigma$ is small. From then on the norm stays below some $\rho_2<1$, and the same formulas give
+\[
+ \|K_{j+1}\|\le\frac{q\,\|K_j\|}{1-w\|K_j\|}+Ct_j^{a'} .
+\]
+The factor $q/(1-w\rho_2)$ is smaller than one, so the norms decay geometrically up to the error, with uniform constants. After a fixed number of
+stages the factor $q/(1-w\|K_j\|)$ is at most $q^{1/2}$, and if $a'<\frac12$ summation of the geometric series gives $\|K_j\|\le Ct_j^{a'}$.
+\end{proof}
+
+\emph{(G3).} The bound \eqref{qd:broad} is the broad comparison in \cite[(5)]{qd:companion}, because $\sigma^2\le t_0\le4\sigma^2$. For
+\eqref{qd:affine} we use \cite[(17)--(19)]{qd:companion}. At the end of a sweep the form on the surviving reserves is compared with the unperturbed
+target \cite[(19)]{qd:companion}, which is
+$q X_j(z)+w\sum_xM_x^{-1}|z_x|^2$ with $M_x=p_x^2(1+O(t))$. The relative error is $O(t^{a_*/2})$ in both directions. Sites that are
+lost are taken into account by zero extension of the charge. The clearing changes the form by a relative error $O(t^{s/2})$ on the
+survivors, by \cite[Section 10]{qd:companion}, and each reset by $O(t^{s/2}\log(2/t))$, where here $s=10^{-28}$ is the exponent of the companion paper.
+
+\emph{(G5), the parts that do not concern the limit.} The kernels at a fixed stage decay exponentially,
+$|g_{xy}|\le Ct^{-1}\exp(-c't\,d_{\mathrm T}(x,y))$ by \cite[Lemma 3.2]{qd:companion}, with
+$d_{\mathrm T}(x,y)\ge\frac12\operatorname{dist}(x,y)-t^{-1.03}$ by \cite[(8)]{qd:companion}. A ball of terminal sites of radius $R$ contains a path with
+$d_{\mathrm T}=0$ and length $R$, so $R\le2t^{-1.03}+1$. This gives the summable tails and the radius $r_s$. The fraction of sites
+removed from stage $s$ on is at most $C\sum_{j\ge s}(t_j^{3\chi-3u}+t_j^{23-e_h})$ for every sample, by the packing bound in the proof of
+\cite[Lemma 3.1]{qd:companion}. The sign of the report of a site changes after stage $s$ with probability at most $Ct_s/\lambda^2$, so we may take
+for $\mathsf X_s$ the sign of the report at stage $s$. Now consider a site that is active at the end and whose sign does not change after stage $s$. It
+is coupled at the end, by \cite[Proposition 11.1]{qd:companion}, and a conversion is never reversed. So it has never been converted. A
+coupled update without change of sign moves $r_x$ by $O(t/\lambda)$, and a reset moves it by $O(t^{a'})$. These changes are summable over
+the stages. The fraction of sites that are active at stage $s$ and either removed or changed in sign later is at most $C_\sigma t_s^{a'}$ in mean. Hence
+$\langle|W-\mathbf 1_{D_s}r^{(s)}|\rangle\le C_\sigma t_s^{a'}$ in first mean, where $r^{(s)}$ is the parameter of stage $s$, and we take
+$\mathsf W_s=\mathbf 1_{D_s}r^{(s)}$.
+
+\emph{(G6).} At the end all terminal sites carry their true potential and all active sites are coupled at their last
+report, by \cite[Proposition 11.1]{qd:companion}. The last report is the true value, and the damping is $T_nr$. The set $U_r$
+consists of the sites $x$ at which the event $Y_{m,r}(x)$ of that proposition occurs. By \cite[(74)]{qd:companion} its density in mean is
+at most $\mathbb P(\mathcal D_n)$ plus a constant times a negative power of $r$.
+
+It remains to prove (G4) and the limit law \eqref{qd:lawconv}.

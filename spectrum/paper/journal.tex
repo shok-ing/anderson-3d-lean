@@ -1,0 +1,77 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.18in,right=1.18in,top=1.06in,bottom=1.05in,
+            headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs,booktabs,graphicx,xcolor}
+\definecolor{Ink}{HTML}{172F41}
+\definecolor{Sea}{HTML}{00675F}
+\definecolor{Slate}{HTML}{446173}
+\definecolor{Pale}{HTML}{BED0D4}
+\usepackage[colorlinks,linkcolor=Sea,urlcolor=Sea,citecolor=Sea,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,unicode=true]{hyperref}
+\hypersetup{pdfauthor={Silas Hokanson}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{.6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=4000
+\raggedbottom
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\makeatletter
+\let\journal@bib\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \journal@bib{#1}%
+  \small\setlength{\itemsep}{3.2pt plus 1pt minus 1pt}%
+  \setlength{\parsep}{0pt}\setlength{\parskip}{0pt}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3ex \@plus -1ex \@minus -.2ex}{1.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{Ink}\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.5ex \@plus -1ex \@minus -.2ex}{.85ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{Ink}\raggedright}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-2.2ex \@plus -.5ex}{.65ex}%
+  {\normalfont\normalsize\bfseries\color{Ink}\raggedright}}
+\def\ps@journal{%
+ \def\@oddhead{\vbox{\hbox to \textwidth{\color{Slate}\sffamily\footnotesize
+  \ShortTitle\hfil\thepage}\vskip4pt\hbox to \textwidth{\color{Pale}\rule{\textwidth}{.45pt}}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\newtheoremstyle{paper}{8pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}
+ {\itshape}{}{\color{Ink}\bfseries}{.}{.5em}{}
+\newtheoremstyle{exampletext}{8pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}
+ {\normalfont}{}{\color{Ink}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{exampletext}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\providecommand{\TypesetTitle}{\PaperTitle}
+\newcommand{\PaperFront}{%
+ \thispagestyle{empty}
+ \noindent{\color{Sea}\rule{.145\linewidth}{2.5pt}}\par
+ \vspace{1.25em}
+ {\color{Ink}\raggedright\fontsize{23}{26.4}\selectfont\bfseries\noindent\TypesetTitle\par}
+ \vspace{1em}
+ {\noindent\large\PaperAuthor\par}
+ \vspace{1.2em}
+ \begingroup
+ \setlength{\leftskip}{.04\linewidth}
+ \setlength{\rightskip}{.04\linewidth}
+ \noindent{\color{Sea}\sffamily\bfseries\small Abstract}\par
+ \vspace{.32em}
+ \noindent\PaperAbstract\par
+ \endgroup
+ \vspace{.65em}
+ \noindent{\color{Pale}\rule{\linewidth}{.5pt}}\par
+ \vspace{.42em}}

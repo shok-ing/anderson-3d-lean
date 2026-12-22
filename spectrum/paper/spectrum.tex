@@ -1,0 +1,154 @@
+\section{Control of singular mass}\label{anderson:spectrum}
+
+We finish the proof using only Proposition~\ref{anderson:endpoint}.
+First consider a fixed real symmetric nearest-neighbor matrix $H$ on the
+torus with hopping $-1$ and bounded diagonal. At a real energy in the
+specified bounded interval suppose \eqref{anderson:mask} holds with $t$
+in place of $t_m$, $0<t<1$. Set
+\[
+ R=(H-E-it)^{-1},\qquad
+ q_i=\Im R_{ii}=t\|R\delta_i\|_2^2 .
+\]
+Let $G_k$ be the set of sites from which every forward path of $k$ steps
+meets $A$. Thus $G_0=A$, $G_k\subset G_{k+1}$ and every successor of a
+point of $G_{k+1}\setminus A$ belongs to $G_k$. Write $G=G_n$ and
+$B=G^c$ for this section. We use $P_D$ for restriction or coordinate
+projection onto $D$ and write subscripts for submatrices.
+
+\begin{lemma}\label{anderson:tail}
+There are $K>1$ and $C_0<\infty$ depending only on the fixed bounds such
+that for $n\ge1$
+\[
+               \sum_{q_i>K^n}q_i\le C_0\sum_{i\in B}q_i .
+\]
+\end{lemma}
+
+\begin{proof}
+We first bound individual columns on $G$. The identity
+$\Im U=U^*(\Im V)U$ implies $\|U_{A,i}\|_2\le C/\sqrt t$ for $i\in A$.
+For any $x$, putting $y=x+e_1$ in the equation for column $i$ gives
+\[
+ U_{x i}=(H_{yy}-E-V_y)U_{yi}
+         -\sum_{h\in\mathcal V\setminus\{e_1\}} U_{x+h,i}
+         -\mathbf1_{\{y=i\}} .
+\]
+For fixed $i\in A$ square and sum over $x\in G_{k+1}\setminus A$.
+Every translation $x\mapsto x+h$ is injective with image in $G_k$ on this
+set, and the source contributes at most one. Adding the bound on $A$ gives
+\[
+ \|U_{G_{k+1},i}\|_2^2\le C\big(t^{-1}+\|U_{G_k,i}\|_2^2\big).
+\]
+Consequently $\max_{i\in A}\|U_{G,i}\|_2\le C_1^n/\sqrt t$.
+By transpose symmetry the rows at sites in $A$, restricted to the columns
+in $G$, now satisfy the same bound. Use the row equation with these
+columns and take a maximum over $G_{k+1}\setminus A$ at each step. The
+bounded coefficients and the source row of norm at most one give
+$\max_{i\in G}\|U_{G,i}\|_2\le C_2^n/\sqrt t$ after another $n$ steps.
+
+The inverse $Z=(H-E-itP_G)^{-1}$ exists. A kernel vector would vanish
+on $G$ and thus belong to the kernel of $H-E-V$. We have
+$\|Z_{G,G}\|\le1/t$ by the imaginary part of the equation. Applying
+\[
+ Z=U+Z(itP_G-V)U
+\]
+on $G$ gives $\sqrt t\,\|Z_{G,i}\|_2\le C_3^n$ for $i\in G$.
+Take $K=4\max(1,C_3^2)$, so $2C_3^{2n}\le K^n/2$ for all $n\ge1$.
+For $q_i>K^n$ and $i\in G$,
+\[
+ \tfrac12 q_i\le t\|R_{B,i}\|_2^2+2t\|(R-Z)_{G,i}\|_2^2 .
+\]
+
+To sum the second term put $Y=I_B+itR_{B,B}$. Invertibility of $Z^{-1}$
+implies invertibility of $Y$, and
+\[
+ (Z-R)_{G,G}=-itR_{G,B}Y^{-1}R_{B,G}.
+\]
+Keep in $Y^{-1}$ the singular directions of $Y$ with singular values at
+least $1/2$. The corresponding term on the right has operator norm at
+most $2/t$ and Hilbert--Schmidt norm at most $2\|R_{B,G}\|_{\rm HS}$.
+By subtraction the remaining term has norm at most $4/t$. Its rank is
+at most the dimension of the discarded right singular subspace, on which
+$t\|R_{B,B}v\|_2\ge\|v\|_2/2$. This dimension is bounded by
+$4t^2\|R_{B,B}\|_{\rm HS}^2$ by summing over an orthonormal basis.
+Thus
+\[
+ t\|(Z-R)_{G,G}\|_{\rm HS}^2\le
+ C t\|R_{B,*}\|_{\rm HS}^2=C\sum_{i\in B}q_i .
+\]
+The same row sum controls the first term. Adding the sites in $B$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{anderson:main}]
+Take $H=H_{\sigma,L_m}$ and $t=t_m$ in the lemma. Put
+$Y=\{x:Y_{m,n}(x)\text{ occurs}\}$. For almost every energy the same
+inequality holds with $Y$ replacing $B$, including on a discarded
+realization where $Y$ is the whole torus. This inequality involves
+only the measurable true diagonals and the energy-independent membership
+indicators of $Y$. No measurable choice of $A,V$ is needed.
+The spectral theorem gives
+$\int_{\mathbb R}q_i(E)\,dE=\pi$ sample by sample. Integrate over $I$,
+take expectations and divide by volume. By translation invariance of
+the true signs,
+\begin{equation}\label{anderson:tailsites}
+ \mathbb E\int_I q_0(E)\mathbf1_{\{q_0(E)>K^n\}}\,dE
+          \le C_0\pi\max_x\mathbb P(Y_{m,n}(x)).
+\end{equation}
+This uses no independence of $Y$ from $H$.
+
+Let $q^{\infty}_t(E)$ denote the corresponding Poisson diagonal at the
+origin for the infinite sample. Couple signs inside the centered box of
+side $L_m$ and periodize to obtain the torus. The two origin diagonals
+differ by at most $Ct^{-2}\exp(-ctL_m)$ uniformly in $E$. Indeed conjugate
+each inverse by the exponential of $ct$ times distance to zero, truncating
+the distance before taking limits. The operator being inverted changes by
+norm at most $t/2$ for small $c$. Thus each column at zero has norm at
+most $(2/t)e^{-ctL_m/5}$ near the boundary. Compare the two operators
+on the whole lattice by decoupling the box and adding its periodic
+bonds. The difference is a bounded hopping matrix on the boundary and
+the resolvent identity gives the stated error. It follows from
+\eqref{anderson:tailsites} that
+\[
+ \lim_{n\to\infty}\limsup_{m\to\infty}
+ \mathbb E\int_I q^\infty_{t_m}\,
+     \mathbf1_{\{q^\infty_{t_m}>2K^n\}}\,dE=0 .
+\]
+
+For each sample $q^\infty_{t_m}(E)\,dE$ converges vaguely on $I$ to
+$\pi\mu_0$, where $\mu_0$ is the spectral measure at the origin. This is
+the Poisson approximate identity applied via the spectral theorem.
+For each fixed $n$ take the samplewise lower limit in $m$,
+\[
+ Z_n=\liminf_{m\to\infty}\int_I q^\infty_{t_m}(E)
+            \mathbf1_{\{q^\infty_{t_m}(E)>2K^n\}}\,dE .
+\]
+The integrands are jointly measurable by the finite-box approximation
+at each fixed positive height. The variables $Z_n$ decrease.
+Fatou's lemma gives
+\[
+ 0\le\mathbb E\inf_n Z_n\le\inf_n\mathbb E Z_n
+ \le\inf_n\liminf_m\mathbb E\int_I q^\infty_{t_m}
+      \mathbf1_{\{q^\infty_{t_m}>2K^n\}}\,dE=0 .
+\]
+Thus $\inf_n Z_n=0$ almost surely, on one event for these countably
+many thresholds. On every such sample, any compact
+Lebesgue null set $D\subset I$ admits relatively compact open covers $O$
+inside $I$ of arbitrarily small length. By the lower bound for masses
+of open sets under vague convergence,
+\[
+ \pi\mu_0(D)\le 2K^n |O|+Z_n .
+\]
+First shrink the length and then let $n$ tend to infinity. Regularity
+gives absolute continuity on $I$. By translation invariance this holds
+simultaneously for all basis sites on one event of full probability.
+A spectral projection vanishing on the basis is zero, proving the
+absolute continuity assertion.
+
+Almost surely for every integer side length there is a cube with all
+signs positive, by independence on disjoint translates. On this single
+event truncate the plane wave of frequency $k$ to each of these cubes
+and normalize in $\ell^2$. The squared residual at energy
+$\sigma-2\sum_j\cos k_j$ is $O(1/\text{side length})$ by counting the
+boundary layer. Hence $[-6+\sigma,6+\sigma]$ lies in the spectrum and
+contains $\overline I$ after decreasing the threshold. This proves the
+support assertion.
+\end{proof}

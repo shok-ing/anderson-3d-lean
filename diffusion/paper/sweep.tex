@@ -1,0 +1,267 @@
+\section{One stage as a map of squared Green matrices}\label{qd:sweep}
+
+In this section the horizon, a stage boundary and an energy $E$ are fixed. We write $t$ for the clock,
+$q=1-w$ for the step, $N=L^3$, and we use the notation of Subsection~\ref{qd:notation} for the record $(D,\mathsf a,d,g)$ and
+the kernels $F,B,C,K,B',C'$ at this boundary. A subscript $+$ denotes the same objects at the next boundary, whose clock is $qt$. Put
+\[
+ \mathsf T=q(1-wF)^{-1},\qquad \mathsf T'=q(1-wKV)^{-1}
+\]
+where $V$ is a diagonal matrix with $\|V\|\le1$. Property (G4) is a consequence of the following theorem.
+
+\begin{theorem}\label{qd:sweepthm}
+There is a number $a'>0$ with the following property. Let $q\in[1-w_0,1)$ and let a finite list of shapes be given. There is a constant $C$ such that
+for all $\kappa\in[\frac{15}{16},1]$, all $\sigma<\sigma(q)$, all horizons as in Proposition~\ref{qd:construction} and all stages with $t^{a}\le\lambda$, where $a$ is the exponent of the companion paper, the
+following holds for each $E\in I$ outside a finite set. There is a random variable $\mathcal X_E\ge0$, measurable in $(\omega,E)$, with
+\[
+ \mathbb E\,\mathcal X_E^2\le Ct^{2a'} ,
+\]
+such that at every sample that is not discarded before the next boundary the norms $\|\cdot\|_{\infty,2}$ of the matrices
+\[
+ F_+-\mathsf TF,\qquad B_+-\mathsf TB,\qquad C_+-(qC+wB^{\mathsf T}\mathsf TB)
+\]
+and of their transposes are at most $\mathcal X_E$. For real shapes there is a measurable diagonal matrix $V$ with $\|V\|\le1$ such that
+\[
+ B'_+-\mathsf T'B',\qquad C'_+-(qC'+wB'^{\mathsf T}V\mathsf T'B')
+\]
+and the transposes satisfy the same bound.
+\end{theorem}
+
+Two points of the statement are essential. The supremum over test functions is inside the expectation, so a test function
+may depend on all randomness, also on that of later stages. And the bound is a mean bound for a normalized $\ell^2$ norm on the whole
+torus. A bound with high probability in operator norm cannot hold, since on a long torus some tile fails. The law is never conditioned on the success of
+the run. Success only restricts the samples at which the bound is claimed.
+
+To obtain (G4), integrate over $E$ and use the Cauchy--Schwarz inequality. The matrices $V$ of the definition are
+those of the theorem. The first stages with $t^a>\lambda$ are finitely many and are skipped by the choice of $j_0$ in Subsection~\ref{qd:order}.
+
+\subsection{Records of a sweep}
+
+A slot of the sweep carries a site $x$. If $x$ is terminal nothing happens. Otherwise the inverse changes by a matrix of finite rank supported near $x$. Let $Z$ be the set of
+sites installed in this step, which is empty for an ordinary update. On the full inverse we have, by \cite[Section 7]{qd:companion},
+\begin{equation}\label{qd:slot}
+ G^{\rm new}=G-\sum_{y,z}\beta_{yz}\,G_{:y}G_{z:}
+\end{equation}
+with $\beta$ supported on $\{(x,x)\}$ or on $Z\times Z$. In this section we use physical units, $h=\sqrt t\,g$ and $c_{yz}=\beta_{yz}/\sqrt t$, so that
+$h^{\rm new}=h-\sum c_{yz}h_{:y}h_{z:}$ on surviving sites. The coefficient of the hypothetical single update of $x$, without any removal, is
+$c_x=A_x\gamma_x/\sqrt t$ with $\gamma$ from \cite[(27)]{qd:companion}.
+
+Let $\mathcal U_0$ be the matrix with the following rows: for each active site $i$ at the start a \emph{bit} row $e_i$ and a
+\emph{reserve} row $e_i$, and all measurement rows. Put $\mathcal H=\mathcal U_0h\,\mathcal U_0^{\mathsf T}$, and let $M$ be the entrywise square
+$|\mathcal H|^{\circ2}$ in the first case of the theorem and $\mathcal H^{\circ2}$ in the second. Let $M_k$ be this matrix before the slot $k$, restricted to the set
+$\mathcal S_k$ of live indices. A step with site $x$ removes the bit of $x$ from the live set, and with each installed site its bit, its reserve
+and the measurement rows that contain it. Put
+\[
+ \theta_x=w|A_x|^2\quad\text{or}\quad\theta_x=wA_x^2
+\]
+in the two cases, with $A_x$ taken at the visit, after a possible conversion. Define the \emph{record} $\mathcal J_k$, a matrix on $\mathcal S_{k+1}$, by
+\begin{equation}\label{qd:record}
+ M_{k+1}=\mathbf 1_{\mathcal S_{k+1}}\Bigl(M_k+(M_k)_{:x}\frac{\theta_x}{1-\theta_x(M_k)_{xx}}(M_k)_{x:}\Bigr)\mathbf 1_{\mathcal S_{k+1}}+\mathcal J_k ,
+\end{equation}
+where the pivot index $x$ is its bit, and with no pivot term if $x$ is terminal. An exploration that alone would have more than $B$ centers causes a count alarm and has no numerical action \cite[Section 7]{qd:companion}. For such an outcome we put $\beta=0$ and remove only the bit of $x$, so that the
+record is the restriction of minus the pivot term. This outcome does not occur in a committed trial, but it is needed for the means below. We have $|M_{xx}|\le Ct$, so the denominator is close to one. This is a definition. It involves no
+approximation. Let $\mathcal J=\sum_k\mathcal J_k$ be the sum over all committed slots of the sweep.
+
+\subsection{Exact elimination}
+
+Let $v$ be a function on the final live set. It may depend on the whole sample. Define $u$ on all indices by $u=v$ on the final live set, $u=0$ on indices that are lost without
+being a pivot, and, going backwards in time, at a pivot
+\begin{equation}\label{qd:back}
+ \bigl(1-\theta_x(M_k)_{xx}\bigr)u_x=\theta_x\sum_{l\in\mathcal S_{k+1}}(M_k)_{xl}u_l .
+\end{equation}
+
+\begin{lemma}\label{qd:elim}
+With $n$ the last slot we have $(M_nv)_i=((M_0+\mathcal J)u)_i$ for all final live indices $i$, and
+$u_x=\theta_x((M_0+\mathcal J)u)_x$ at every pivot $x$.
+\end{lemma}
+
+\begin{proof}
+Let $u^{(k)}$ be the restriction of $u$ to $\mathcal S_k$. By \eqref{qd:record} and \eqref{qd:back}, for $i\in\mathcal S_{k+1}$,
+\[
+ (M_{k+1}u^{(k+1)})_i=(M_ku^{(k+1)})_i+(M_k)_{ix}u_x+(\mathcal J_ku)_i=(M_ku^{(k)})_i+(\mathcal J_ku)_i ,
+\]
+since $u=0$ at the other lost indices. Iterate this. A record has a zero row at each index that is no longer live after its slot, so in the row of
+a pivot the sum over all slots equals the sum over the earlier ones, and \eqref{qd:back} says $u_x=\theta_x(M_ku^{(k)})_x$.
+\end{proof}
+
+The lemma is an identity for each sample. No inverse of a matrix that contains $\mathcal J$ occurs.
+
+\begin{lemma}\label{qd:extbound}
+If $|v|\le1$ then $|u|\le C$. In addition let $v$ be supported on reserve and measurement rows that survive the whole stage, and let
+$\tilde u$ be the solution on the bits of all sites of $D$ of
+\begin{equation}\label{qd:ideal}
+ \tilde u=\widetilde\Theta(M_{XX}\tilde u+M_{XY}v),\qquad M=M_0,
+\end{equation}
+where $X$ is the set of bits, $Y$ the set of other indices, and $\widetilde\Theta=w\mathsf a^2$ or $w\mathsf a^2V$ with the modulus at the start of the stage, $V_x=A_x^2/|A_x|^2$ at
+pivots and $V=0$ elsewhere. Then
+\begin{equation}\label{qd:defect}
+ N^{-1/2}\|u-\tilde u\|\le C\Bigl(N^{-1/2}\|\mathcal Ju\|+\bigl(|D\setminus D_+|/N\bigr)^{1/2}+t^{100}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Ward's identity before the slot of $x$,
+$\Im g_{xx}=\sum_lt\,m_l\,\Im r_l|g_{xl}|^2$ with masses $m_l\ge q$. The defect bound $|U_x|\le Ct^{a_*}$ and the identity for $\Im(r/A)$ give
+$|A_x|^2\Im g_{xx}=(1+O(t^{a_*}))\Im r_x$. Hence, with $\rho=\frac wq(1+Ct^{a_*})\le\frac12$,
+\[
+ |\theta_x|\sum_{l\in X\cap\mathcal S_k}|(M_k)_{xl}|\,\Im r_l\le\rho\,\Im r_x .
+\]
+The sum of $|(M_k)_{xl}|$ over $l\in Y$ is at most $C$ by the bound for rows. We show $|u_x|\le b\,\Im r_x$ on bits for a suitable constant
+$b$, by backwards induction. By \eqref{qd:back}
+\[
+ |1-\theta_xM_{xx}||u_x|\le b(\rho\Im r_x-|\theta_xM_{xx}|\Im r_x)+C\Im r_x\le b\,\Im r_x(1-|\theta_xM_{xx}|)
+\]
+if $b(1-\rho)\ge C$. This proves the first claim.
+
+For the second, conjugate $\widetilde\Theta M_{XX}$ by $\operatorname{diag}(\mathsf a)$. Its entries are then bounded by those of $wF$. The matrix $F$ is symmetric and
+$Fp=(1+O(t^{a_*}))p$ by the same Ward identity at the start. The Schur test with weight $p$ gives $\|wF\|\le w(1+Ct^{a_*})<1$. So $\tilde u$ exists. The difference
+$y=\tilde u-u$ satisfies $y=\widetilde\Theta M_{XX}y+z$, where $z$ equals $-\theta_x(\mathcal Ju)_x$ at pivots, up to terms with $\theta_x-\widetilde\Theta_x=O(t^{100})$ from conversions,
+and is bounded on the sites of $D$ that are removed before their visit.
+\end{proof}
+
+Insert $\tilde u$ for $u$ in the first identity of Lemma~\ref{qd:elim}. Since $M_0$ has bounded absolute row and column sums, the error in normalized $\ell^2$ is again bounded by
+the right side of \eqref{qd:defect}. On rows in $Y$ we obtain the kernel
+\[
+ M_{YY}+M_{YX}(1-\widetilde\Theta M_{XX})^{-1}\widetilde\Theta M_{XY} .
+\]
+Multiply the reserve rows and columns by $\mathsf a$ and everything by $q$, which accounts for the new clock. In the first case the blocks become
+\[
+ q\bigl(F+F(1-wF)^{-1}wF\bigr)=\mathsf TF,\qquad\mathsf TB,\qquad qC+wB^{\mathsf T}\mathsf TB .
+\]
+In the second case the identity
+$\mathsf a^{-1}(1-w\mathsf a^2VM_{XX})^{-1}w\mathsf a^2V\mathsf a^{-1}=wV(1-wKV)^{-1}$ gives the blocks $\mathsf T'B'$ and $qC'+wB'^{\mathsf T}V\mathsf T'B'$. All stacked matrices are symmetric, so the
+statements about transposes are contained in those for the other off-diagonal block.
+
+Two corrections remain. First, $F_+,B_+,C_+$ vanish in rows and columns of sites removed during the stage. Their density is at most a positive power of $t$
+by the proof of \cite[Lemma 3.1]{qd:companion}. The kernels $F$, $B$, $C$ and $\mathsf T$ and their transposes map bounded functions to bounded functions, with uniform bounds. For $F$ and $\mathsf T$ this follows from $Fp=(1+O(t^{a_*}))p$, and in the second case the entries of $K,B',C'$ are bounded in modulus by those of
+$F,B,C$. So this costs a power of $t$ in $\|\cdot\|_{\infty,2}$. Second, the resets and the clearing after the sweep change $g$ on survivors such that
+\[
+ \sqrt t\,\|(g_+-g^{\rm end})_{i,D_+}\|_2\le Ct^{a'},\qquad\bigl||A_i^+|-\mathsf a_i\bigr|\le Ct^{a'} ,
+\]
+by \cite[Lemma 6.1 and (72)]{qd:companion}. The difference of squares $\bigl||g_+|^2-|g^{\rm end}|^2\bigr|$ then has
+row sums $O(t^{a'-1})$, by the Cauchy--Schwarz inequality, and by symmetry the same holds for columns. For the sweep itself the change of
+$|A_i|$ on a survivor is $O(t/\lambda)$ without reversal, and $O(t^{100})$ at a conversion.
+
+We conclude that Theorem~\ref{qd:sweepthm} follows if we show
+\begin{equation}\label{qd:Jgoal}
+ \mathbb E\Bigl[\mathbf 1_{\rm ok}\sup_{|u|\le C}N^{-1}\|\mathcal Ju\|^2\Bigr]\le Ct^{2a'} ,
+\end{equation}
+where $\mathbf 1_{\rm ok}$ is the indicator of samples not discarded before the next boundary.
+
+\subsection{Size, square sum and mean of a record}\label{qd:recsize}
+
+Consider a slot of the \emph{first} trial of a tile whose prestate satisfies the global prestate bounds \cite[(26)]{qd:companion}, with the constants stated there, and all inner bounds of the trial. Such a prestate is called \emph{good}. In this subsection the constants may depend on the list of shapes.
+Each row of $\mathcal U_0$ has at most two entries and each site occurs in boundedly many rows. The bounds of the companion paper for $h$ therefore hold for the stack:
+\[
+ |\mathcal H_{il}|\le Ct^{1/2},\quad\sum_l|\mathcal H_{il}|^2\le C,\quad\sum_l|\mathcal H_{il}|^4\le CH,\quad\|\mathcal H\|\le Ct^{-1/2},\quad H=t^{1+\delta}.
+\]
+
+\begin{lemma}\label{qd:mult}
+Let $v$ be a vector on the indices with $\sum_l|v_l|^4\le CH$. Then $\|\operatorname{diag}(v)\mathcal H\|\le\beta_1$ with $\beta_1=C't^{\delta/4}$. This applies to each row and each column of $\mathcal H$, and to its shift by a fixed displacement.
+\end{lemma}
+
+\begin{proof}
+First let $v$ be a vector on the sites. By Ward's identity $hh^*\le C\Im g$. The kernel $|v_i||g_{il}||v_l|$ has norm at most $\sup_i\sum_l|g_{il}||v_l|^2\le\sup_i\|g_{i:}\|_2(\sum|v_l|^4)^{1/2}$ by
+the Schur test with weight $|v|$. Since $\|g_{i:}\|_2\le Ct^{-1/2}$, we get
+$\|\operatorname{diag}(v)h\|^2\le Ct^{-1/2}(\sum|v|^4)^{1/2}\le C't^{\delta/2}$. The general case follows by splitting $v$ and the rows of $\mathcal H$ into boundedly many parts.
+\end{proof}
+
+Insert \eqref{qd:slot} in \eqref{qd:record}. In the first case, before the restriction to survivors,
+\begin{equation}\label{qd:recexp}
+ \begin{aligned}
+ (\mathcal J_k)_{il}={}&-2\Re\sum_{y,z}c_{yz}\mathcal H_{iy}\mathcal H_{zl}\overline{\mathcal H_{il}}
+ +\sum c_{yz}\overline{c_{y'z'}}\,\mathcal H_{iy}\overline{\mathcal H_{iy'}}\mathcal H_{zl}\overline{\mathcal H_{z'l}}\\
+ &-\frac{\theta_x}{1-\theta_xM_{xx}}M_{ix}M_{xl} .
+ \end{aligned}
+\end{equation}
+In the second case the conjugations are omitted. Let $N_0\le Ct^{-3u}$ be a bound for the number of sites that can be affected by one slot.
+
+\begin{lemma}\label{qd:recbounds}
+At a good prestate there are $\epsilon_1>\epsilon_2>0$, depending only on the exponents, such that for small $t$:
+\begin{enumerate}
+\item $\|\mathcal J_k\|\le t^{\epsilon_1}$ for every slot and every outcome;
+\item $\sum_x\mathbb E_x(\|\mathcal J_xf\|^2+\|\mathcal J_x^*f\|^2)\le t^{\epsilon_1}\|f\|^2$ for all vectors $f$, where $x$ runs through any set of possible slots, $\mathcal J_x$ is the record
+if $x$ is next, and $\mathbb E_x$ is the expectation over the replies at $x$;
+\item $\|\sum_x\mathbb E_x\mathcal J_x\|\le t^{\epsilon_2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use the coefficient bounds \cite[(28), (30)]{qd:companion}. In the present units they read
+\begin{equation}\label{qd:coef}
+ \begin{gathered}
+ |c_{yz}|\le Ct^{-1/2},\qquad|\mathbb E_xc_x|\le Ct^{1/2+a_*},\\
+ \bigl|\mathbb E_x|c_x|^2-w|A_x|^2\bigr|+\bigl|\mathbb E_xc_x^2-wA_x^2\bigr|\le Ct^{a_*},
+ \end{gathered}
+\end{equation}
+and the differences between the actual and the single coefficients satisfy
+$\mathbb E_x|\varepsilon|+\mathbb E_x|\varepsilon|^2\le CN_0^6t^{1-4a}$, with $\mathbb E_x|\varepsilon^{(2)}|\le CN_0^6t^{1/2-4a}$ and $\mathbb E_x|\varepsilon^{(2)}|^2\le CN_0^6t^{-4a}$ for products of two coefficients.
+
+(i) The matrix $\mathcal H_{iy}\mathcal H_{zl}\overline{\mathcal H_{il}}$ equals $\operatorname{diag}(\mathcal H_{:y})\overline{\mathcal H}\operatorname{diag}(\mathcal H_{z:})$ and has norm at most
+$C\beta_1t^{1/2}$. A quadratic term has rank one and norm at most $CH$ by the Cauchy--Schwarz inequality. With at most $N_0^4$ terms and $|c|\le Ct^{-1/2}$ the total is at most $CN_0^4t^{\delta/4}$.
+Restriction does not increase the norm. For an outcome without numerical action only the pivot term is present.
+
+(ii) For fixed displacements of $y,z$ from $x$ the map $x\mapsto z$ is injective, and
+\[
+ \sum_x\sum_i|\mathcal H_{iy}|^2\Bigl|\sum_l\mathcal H_{zl}\overline{\mathcal H_{il}}f_l\Bigr|^2\le\beta_1^2\sum_i\sum_l|\mathcal H_{il}|^2|f_l|^2\le C\beta_1^2\|f\|^2 ,
+\]
+by Lemma~\ref{qd:mult} applied to the vector $\overline{\mathcal H_{i:}}f$ for each $i$. The quadratic terms contribute at most
+$CH\sum_x(\sum_l|\mathcal H_{yl}||\mathcal H_{zl}||f_l|)^2\le CH\|f\|^2$ by the Schur test. Multiply by the second moments of the coefficients, which are $O(1)$ for one coefficient and $O(t^{-1})$ for products, and by
+the number of displacements. For a restriction of the input replace $f$ by $f-\mathbf 1_{\rm lost}f$. The lost set of the slot $x$ lies in a fixed set of at most $CN_0$ indices near $x$, and each index is in at most $CN_0$ of these sets, so (i)
+bounds the additional term by $CN_0t^{2\epsilon_1}\|f\|^2$ before relabeling $\epsilon_1$. The adjoint is treated in the same way.
+
+(iii) First take the hypothetical single updates without restriction. The linear terms sum to the entrywise product of $\overline{\mathcal H}$ with $\mathcal H\mathcal Z\mathcal H$, where
+$\mathcal Z=\operatorname{diag}(\mathbb E_xc_x)$ on bits. Its absolute row sums are at most $\|\mathcal H_{i:}\|_2^2\|\mathcal Z\|\|\mathcal H\|\le Ct^{a_*}$, and the same holds for columns. In the quadratic terms the
+pivot weight $\theta_x$ cancels $\mathbb E_x|c_x|^2$, respectively $\mathbb E_xc_x^2$, up to $O(t^{a_*})$, and $\sum_x|M_{ix}||M_{xl}|$ has bounded row and column sums. This cancellation is the reason for the choice of
+$\theta_x$. No power of $N_0$ occurs in these two bounds, and none could be afforded, since $a_*<u$.
+
+The corrections of the coefficients have small means by \eqref{qd:coef} and the text after it. They cost $CN_0^8t^{1/2-4a}$ in the linear and $CN_0^{10}t^{1/2-4a}$ in the quadratic terms, by the same row sums. The removal of the bit of $x$ costs $O(t)$. All other
+restrictions occur on a cascade, which has probability $O(t^{1-2a})$. The outcomes without numerical action are among these. On this event $\mathbb E_x(\mathbf 1|c|)\le Ct^{1/2-2a}$ and $\mathbb E_x(\mathbf 1|c|^2)\le Ct^{-2a}$. For a lost row $i$ near $x$ the sums
+$\sum_x\sum_l|\mathcal H_{ix}\mathcal H_{xl}\mathcal H_{il}|\le CN_0t^{1/2}$ and $\sum_x\sum_l|M_{ix}M_{xl}|\le CN_0t$ gain the missing powers. The total is $CN_0^{20}t^{1-2a}$.
+\end{proof}
+
+For any slot of any committed trial, good or not, there is the crude bound
+\begin{equation}\label{qd:crude}
+ \|\mathcal J_k\|\le C .
+\end{equation}
+Indeed $\mathcal J_k$ is by \eqref{qd:record} a combination of $M_{k+1}$, $M_k$ and a product of a column and a row of $M_k$, and the row sums of these matrices are bounded
+as long as the bounds of the outer tests hold. These hold at every prefix of a committed trial.
+
+\subsection{Probability}
+
+Fix a tile and the history before it. Run its first trial freely. Let $\mathcal J_k^\circ$ be the record of the slot $k$, compressed to a cube $Q$ around the tile that contains all sites within $t^{-5}$ of a possible change and has at most $Ct^{-40}$ sites, if the prestate of the
+slot is good and no count alarm has occurred in an earlier slot, and zero otherwise. Whether this is the case is known before the slot is drawn. Hence the cut is predictable, and the record of the slot that causes the first violation is included. Given the
+history and the first $k$ slots the next slot is uniform among the $n-k$ remaining ones, and as long as no count alarm has occurred the replies have their product law. After an exploration without numerical action this would fail, since its sites have been read and are still active. By Lemma~\ref{qd:recbounds} the conditional mean of $\mathcal J_k^\circ$ has norm at most $t^{\epsilon_2}/(n-k)$, and
+the conditional second moments in the matrix sense are at most $t^{\epsilon_1}/(n-k)$. The sum of $1/(n-k)$ is $O(\log(2/t))$. The matrix Freedman inequality \cite[Lemma 2.1]{qd:companion}, a consequence of \cite{qd:tropp}, gives
+\begin{equation}\label{qd:tilefreed}
+ \mathbb P\Bigl(\Bigl\|\sum_k\mathcal J_k^\circ\Bigr\|>t^{\epsilon_2/2}\Bigm|\text{history}\Bigr)\le t^{200}
+\end{equation}
+for small $t$. No conditioning on acceptance or on later events occurs.
+
+Let $\operatorname{bad}$ be the event that the first trial has a count alarm, or fails an inner numerical test at the energy $E$, or that the event in \eqref{qd:tilefreed} occurs. Its probability is at most $Ct^{100}$, by
+\cite[Proposition 7.1]{qd:companion} and the count of nearby reversals in \cite[Section 11]{qd:companion}. The decision of the algorithm is made at the representative energy of a cell. On samples that are not discarded before the next boundary the global prestate bounds hold at $E$ at the start of the trial. For such a sample, if the first trial is rejected there, or if a
+prestate is not good at $E$, then a count alarm or a failure of an inner test at $E$ has occurred, by Lemma~\ref{qd:indtile} and the comparison in \cite[Section 8]{qd:companion}. So off the event $\operatorname{bad}$ the first trial is committed, all its prestates are good, and the committed record
+$\mathcal J_{\rm tile}$, compressed to $Q$, has norm at most $t^{\epsilon_2/2}$. On $\operatorname{bad}$ the committed trial may be a retry, or a first trial that was accepted in spite of a violation of an inner bound. Then we use only \eqref{qd:crude} and the number $O(t^{-20})$ of slots. A retry has no
+law that we could use, and none is needed. Together,
+\[
+ \mathbb E\bigl[\mathbf 1_{\rm ok}\|\mathbf 1_Q\mathcal J_{\rm tile}\mathbf 1_Q\|^2\bigr]\le t^{\epsilon_2}+Ct^{100-40}\le2t^{\epsilon_2}.
+\]
+
+Outside $Q\times Q$ the record of a tile is negligible. In \eqref{qd:recexp} the sites $y,z,x$ are near the tile, and $|\beta_{yz}|\le C$ by the bounds for a committed trial. If $i\notin Q$, every term contains one of the factors $\mathcal H_{iy}$, $\mathcal H_{ix}$, and by
+\cite[Lemma 3.2]{qd:companion} these are at most $\exp(-t^{-3})$, with an additional exponential decay in the distance. The same holds for $l\notin Q$. Summation over the $O(t^{-20})$ slots does not change this.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{qd:sweepthm}]
+The cubes $Q$ have bounded overlap for each color and there are boundedly many colors. So for $|u|\le C$, by the Cauchy--Schwarz inequality over the boundedly many cubes that contain a given row,
+\[
+ N^{-1}\|\mathcal Ju\|^2\le CN^{-1}\sum_{\rm tiles}\|\mathbf 1_Q\mathcal J_{\rm tile}\mathbf 1_Qu\|^2+Ct^{100}\le CN^{-1}\sum_{\rm tiles}|Q|\,\|\mathbf 1_Q\mathcal J_{\rm tile}\mathbf 1_Q\|^2+Ct^{100} .
+\]
+The right side does not contain $u$ and therefore bounds the supremum. Its mean on the event ``ok'' is at most $Ct^{\epsilon_2}$, since $\sum|Q|\le CN$. This is \eqref{qd:Jgoal}. There is no union over tiles, so the volume does not enter.
+
+The constants of the companion paper do not depend on $\kappa$. The thresholds in $t$ may depend on the shapes. At the finitely many stages above such a threshold all kernels are bounded, and we increase $C$. For fixed horizon the probability space
+carries finitely many histories up to continuous uniform variables, and for each history the exact records are continuous functions of $E$ off finitely many points. The least number $\mathcal X_E$ for which the bounds of the theorem hold is therefore measurable. In the
+second case one takes the minimum over the finitely many diagonal matrices $V$ with values in $\{0,1,A_x^2/|A_x|^2\}$.
+\end{proof}
+
+\begin{remark}
+The kernel with measurement rows is motivated by \cite[Section 3]{qd:goel}. The elimination in Lemma~\ref{qd:elim}, in which the test function is transported and not the
+matrix, is what makes it possible to use a mean square bound and test functions that depend on the future.
+\end{remark}

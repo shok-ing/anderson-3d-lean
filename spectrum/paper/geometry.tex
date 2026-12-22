@@ -1,0 +1,189 @@
+\section{Geometry and localization of active inverses}\label{anderson:geometry}
+\subsection{Distances at intermediate steps}
+
+Give edges incident to terminals length zero and all other edges length one.
+Write $d_T$ for the path distance, taking the value infinity across components
+in a disconnected cut.
+
+\begin{lemma}\label{anderson:metric}
+Through every sweep and clearing, including a prospective first numerical
+crossing, the terminal set satisfies
+\begin{equation}\label{anderson:metric-bound}
+ d_T(i,j)\ge\tfrac12\operatorname{dist}(i,j)-t^{-1.03},
+ \qquad |\{\text{active sites}\}|\ge L^3/2 .
+\end{equation}
+For a local clearing the distance bound holds with a fixed multiple of
+the error term inside its cut up to the allowed number of edits.
+For arbitrary subcollections of the families below with nominal group
+size at most $c_* n$, the additive term may be replaced by $n/4$, for
+a sufficiently small fixed $c_*>0$.
+\end{lemma}
+
+\begin{proof}
+Consider adding groups of at most \(M\) new terminals separated from each
+other by ordinary distance \(D\), when the current lower bound is
+\(a\,\mathrm{dist}-b\). If \(aD-b>2M\), the new lower bound may use
+\(a-2M/(aD-b)\) for \(a\le1\) and \(b+2M\). On a shortest simple path in the
+new metric, each group can remove at most \(2M\) old length, by counting
+incident edges. Between consecutive visits to different groups, the old
+length was at least \(aD-b\). Thus on a path of old length \(l\) at most
+\(1+l/(aD-b)\) groups are encountered. Substitute \(l\ge
+a\,\mathrm{dist}-b\). Indeed the new length is at least
+$l(1-2M/(aD-b))-2M$. This estimate is deterministic and uniform in
+the locations.
+
+In a sweep at clock \(t\) each center lies within \(O_B(R)\), \(R=\lceil
+t^{-u}\rceil\), of its tile. A ball of radius \(t^{-\chi}\), \(\chi=.001\),
+meets centers from a bounded number of tiles since sides are comparable to
+\(t^{-6}\). An accepted trial or a crossing trial contributes at most
+\(2B+1\) centers to such a ball. This includes the whole new block at a
+count crossing. A queue with more than \(B\) centers is interrupted before
+it acts. The all-auxiliary retry adds no terminals. Consequently there is a
+constant \(C_B\) bounding the number of centers in any such ball. Join
+centers within \(t^{-\chi}/(2C_B)\). Every component has size at most
+\(C_B\), since otherwise a connected subset of size \(C_B+1\) would fit in
+one of the balls of radius \(t^{-\chi}\). The corresponding unions of
+reversal balls have \(M\le C'_B t^{-3u}\) and separation at least \(c_B
+t^{-\chi}\).
+
+At a clearing at clock \(t\), eligible pending cores are separated by
+\(>t^{-8}\). In each one, the core plus the sites removed has \(M\le C
+t^{-1-e_h}\) by the cap \(N=\lfloor t^{-1-e_h}\rfloor\) on individual heats
+and \(|\mathcal C|\le t^{-\nu}\) for the core \(\mathcal C\).
+If all the removed sites are within \(t^{-4}\)
+of that core, separation is at least \(t^{-8}/2\). This includes prospective
+additions inside a queue and the entire core at completion.
+
+For a prefix sort all the additions in order of increasing nominal bounds
+\(M\), independently of the actual chronology. The metric depends only on
+the terminal union. Within each of the two types of operation the nominal
+bounds grow geometrically, so the sum of preceding bounds is \(O_w(M)\).
+Assume \(a\ge1/2\) before a new class. Then \(aD-b\ge D/3\) by the larger
+exponent of separation. Here $a$ is the slope in the metric lower bound,
+local to this proof. The total loss in \(a\) is bounded by
+\(C_{B,w}\sum_j(t_j^{\chi-3u}+t_j^{8-1-e_h})\), smaller than \(1/4\) for
+small \(t_0\), closing the induction. The accumulated \(b\) is at most
+\(C_{B,w}(t^{-3u}+t^{-1-e_h})\). Packing one point per group gives terminal
+fraction at most \(C_{B,w}\sum_j(t_j^{3\chi-3u}+t_j^{24-1-e_h})\), since
+\(L\asymp t_m^{-20}\). All estimates apply to provisional additions in place
+of an accepted trial, omitting earlier rolled-back attempts. They require no
+probabilistic input.
+
+When the maximum nominal size is $c_*n$ the same geometric sum of
+additive losses is at most $n/4$. For the location of contacts in a
+clearing, first restrict the incoming metric to its cut. Cutting removes
+paths, so the bound persists. In this one box the allowed number of edits
+plus the core reduces any simple path length by at most $2M$ regardless
+of location. Section~\ref{anderson:heat} uses only this preliminary bound
+to confine the next primary pivot to within $t^{-4}/2$ of the core and
+the entire queue to within $t^{-4}$. Thus the required separation is
+available for global installations.
+\end{proof}
+
+\subsection{Full inverses and comparisons with cuts}
+
+\begin{lemma}\label{anderson:ct}
+On the torus or a cut whose crossing edges have active endpoints,
+with real terminals and $-\Im y_i\ge ct$ on active sites $A$, suppose
+the metric bound above holds. Then $R=R_y$ exists for every real $E$.
+For $G=R_{A,A}$ and $x$ any source in the same component as the rows
+being estimated, one has
+\[
+ \begin{aligned}
+  \Im G&=G^*\operatorname{diag}(-\Im y_i)_{i\in A}G,
+                     & \|G\|&\le C/t ,\\
+  \|e^{c'td_T(x,\cdot)}R_{A,x}\|_2&\le2\|R_{A,x}\|_2,
+                     & |G_{ij}|&\le Ct^{-1}e^{-c'td_T(i,j)}.
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+A kernel vector vanishes on the active set by taking imaginary parts.
+If nonzero at a terminal $x$, the equation at $x+e_1$ forces another
+nonzero entry at a successor $x+h$ with $h\in\mathcal V$.
+Indeed $x+e_1$ is in the domain and missing neighbors contribute zero.
+The two nonzero sites are terminal, so this move costs zero in $d_T$.
+The first coordinate increases strictly along successive such moves.
+Before wraparound the displacement must exceed the largest allowed
+diameter of a zero class. This proves invertibility even at a principal
+pole of the isolated terminal matrix.
+
+The inverse difference identity with the adjoint gives the first formula
+and hence the norm bound. Conjugation of the matrix being inverted by
+$\exp(c'td_T(x,\cdot))$ changes only active-active edges, with perturbation
+norm $O(c't)$ by bounded degree. The active part of the conjugated column
+at $x$ differs from its old value by $G$ applied to this perturbation
+times the new active part, up to sign. Absorb for small $c'$. Taking
+active sources gives the last estimate.
+\end{proof}
+
+Take a neighborhood of a test set and enlarge it to include all
+zero-distance classes meeting it. These classes have ordinary diameter
+\(O(t^{-1.03})\). All boundary edges cut in this manner are active-active,
+since an incident terminal would join the class. For ordinary tiles start
+with a large cube containing the test cube and pad by \(8t^{-4}\). For heat
+use radius \(8t^{-4}\) from the core. Rounding up to lattice units is
+understood. All edits remain strictly inside and the same cut works after
+them. For the cut inverse \(\widehat R\) take all real terminal entries
+unchanged and allow differences bounded by \(\epsilon\) on active diagonals.
+Keep the same active and terminal indices inside the cut and require
+damping at least \(ct\) on active sites in both inverses, decreasing
+\(c>0\) if necessary.
+For a row \(i\) in the inner region, all active columns, and zero extension
+from the cut box, the resolvent identity gives
+\begin{equation}\label{anderson:cutcompare}
+  \|R_{i,A}-\widehat R_{i,A}\|_2
+      \le C t^{-1}(\epsilon+e^{-c''t d})\|\widehat R_{i,A}\|_2,
+\end{equation}
+where the ordinary distance \(d\) from \(i\) to the cut is at least
+\(t^{-4}/4\). Use the identity for the extended cut row times \(R^{-1}\),
+with residuals from active diagonal changes and boundary hopping into
+exterior active indices. Lemma~\ref{anderson:ct} bounds the boundary
+leakage, since \(d/2-O(t^{-1.03})\ge d/3\). The same bound with the uncut
+row on the right follows by restricting that row to the box, using the
+global exterior values on crossing edges, and bounding the omitted exterior
+tail by Lemma~\ref{anderson:ct}.
+
+For active rows the error at \(\epsilon=O(t^{5000})\) is \(O(t^{4998})\),
+which transfers complete near-row norms even with far active columns. The
+same estimate with \(\epsilon=0\) gives localization of the exterior change
+between two global states differing by edits in a group \(\Gamma\). Use the
+complement of the \(t^{-4}/2\) neighborhood of \(\Gamma\) enlarged on the
+deleted side by all zero classes touching the neighborhood. The classes at
+this boundary coincide for both states, since a class meeting an edit cannot
+reach the boundary. The two exterior cut matrices coincide. Thus a common
+active endpoint at distance \(d\ge t^{-4}\) from \(\Gamma\) has row change
+on common actives at most \(Ct^{-2}e^{-c t d}\). The removed columns obey
+the same tail bound in the earlier inverse.
+
+\subsection{Summation of negligible errors}\label{anderson:tails}
+
+Write $d(i,j)=\operatorname{dist}(i,j)$ here.
+At a fixed stage, any polynomial loss per tile, group, pivot or row is
+harmless when multiplying the preceding exponential tails. More explicitly,
+if a two-endpoint error attached to an anchor \(x\) is bounded by a
+polynomial times
+\(\exp[-ct\max(d(i,x),d(j,x))]\) beyond distance \(ct^{-4}\), sum first over anchors. With at most polynomial multiplicity per anchor, this yields a bound
+\[
+              C t^{-C'}e^{-c_0 t^{-3}}e^{-c_0t\,d(i,j)}
+\]
+by shell counting and the triangle inequality. This works also for groups
+with many edit sites by summing over them. For extended sets of edits use,
+in addition, decay at pair distances \(>t^{-3}\) from the two active
+inverses separately. Splitting the maximum of the two exponents equally
+between a row-to-set distance and a pair distance suffices. A missing pair
+decay estimate for distances \(\le t^{-3}\) costs only polynomial factors on
+that range. The corresponding Euclidean matrix norm is negligible by row and
+column sums. For a form given by edge weights, use the translation estimate
+of Section~\ref{anderson:forms} summed against these bounds. The form norm
+is negligible, with the comparison energy in place of the Euclidean norm. An
+edge change is always truncated together with its diagonal Laplacian terms.
+Truncating just the off-diagonal could leave a nonneutral error with no such
+estimate.
+
+These arguments apply also inside a larger cut box. In particular disjoint
+heat cores with separation \(>t^{-8}\) have disjoint \(8t^{-4}\)-boxes after
+zero-class padding. A box for a later heat has exactly its snapshot
+diagonals despite earlier successful cores installed globally. Compare the
+current global inverse directly with that same cut matrix.

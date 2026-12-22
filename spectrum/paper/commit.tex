@@ -1,0 +1,206 @@
+\section{Combining successful clearings}\label{anderson:commit}
+
+\subsection{Checking the local hypotheses}
+
+Take the state at the preliminary reset and let $t=t_j$ be the new
+clock, with $z_j\le z_m/2$. Thus $t_m\le t^2$.
+The pending components of Section~\ref{anderson:design} are from this
+single state. For each eligible core $\mathcal C$ take the $8t^{-4}$
+neighborhood and all zero classes meeting it. Since
+$|\mathcal C|\le t^{-\nu}$ and it is connected at range $t^{-8}$,
+the cut has at most $Ct^{-12-\nu}\le t^{-30}$ vertices and diameter
+at most $C(t^{-8-\nu}+t^{-4})\le t^{-10}$. Also $L>t^{-10}$.
+There is no cut edge incident to a terminal and the distance from
+the $2t^{-4}$ neighborhood to the boundary is at least $5t^{-4}$.
+Lemma~\ref{anderson:metric} gives the initial metric estimate and
+the provisional one inside this box, with the latter requiring only
+the number of contacts. Thus the location argument of
+Section~\ref{anderson:heat} applies within the box. The resulting
+installations satisfy the global separation in Lemma~\ref{anderson:metric}.
+
+On a common input cell cut data are constant except for subtracting energy.
+Active dampings have the form \(t\Im\widehat r\asymp t\). Every active site
+in the box outside the core is coupled at its true current report. This uses
+that all provisional guard sites remaining active are pending at the sweep
+end, as are any still-active sites whose posterior has been compromised in a
+failed trial. The probability law of unvisited answers, including after
+revealing the core, is supplied separately by Section~\ref{anderson:replay}
+for \eqref{anderson:heat-law}. Numerical values of the core need not be
+close to the true ones.
+
+Apply \eqref{anderson:cutcompare} on near active rows against the
+preliminary exact reset with \(\epsilon\ll t^{5000}\). At every energy in
+the parent cell where the shadow comparison holds this transfers all active
+entries and full near row norms to error at most \(t^{4900}\). The exact
+state has zero defect, bounded \(|r|\), \(|A|^{\pm1}\), weighted spatial cap
+and normalized fourth-cap \(0.75 H\) with \(H=t^{1+\delta}\). Hence the near
+rows in physical \(G\), including core rows, meet
+\eqref{anderson:heat-entry} for a fixed \(A_\circ\). Their diagonal
+contributions to the normalized fourth sum are \(O(t^2)\). The exterior
+starting coupled defects are bounded by \(t^{4800}\). The cut inverse is
+continuous throughout the cell by damped invertibility, so a finite omission
+of energy values in that comparison is immaterial to these non-strict
+estimates.
+
+For transfer at output use only active-active rows after applying each
+group's edits, including after the true core has become entirely terminal.
+Use \eqref{anderson:cutcompare} with the same errors since remaining active
+parameters are unchanged and the same terminals are installed. No
+terminal-terminal submatrix bound is needed at completion. The prestate
+global comparison can be done at the original reset for all groups. If
+previous groups have been installed, their edits are outside the box, so the
+same comparison applies directly. The outer active change for rows beyond
+\(3t^{-4}\) has a summable tail by the exterior cut of
+Section~\ref{anderson:geometry}. All relevant finite inside sums have
+polynomial size, with errors negligible compared to any tolerance used
+below.
+
+\subsection{Survivor rows}
+
+Write $h=\sqrt t\,G$ in physical units on active pairs and
+$\ell=t^{1+e}$. For the change $d h$ from one successful group,
+restricted to survivors, \eqref{anderson:heat-before} and
+\eqref{anderson:heat-complete} give
+\begin{equation}\label{anderson:survivors}
+ \begin{aligned}
+ \max_i\|(d h)_{i,*}\|_2&\lesssim t^{s/2}+(\ell/t)^{1/2},\\
+ \max_i\|(d h)_{i,*}\|_4&\lesssim t^{s/2}H^{1/4}+(\ell^3/t^2)^{1/4},\\
+                 \|d h\|_{\rm HS}^2&\lesssim t^{-1-.5\delta}.
+ \end{aligned}
+\end{equation}
+Here $\ell^3/t^2=t^{1+3e}=o(H)$, and $t^{-\nu}/t$ is absorbed
+in the last line. For each row at most one group can have a
+nonnegligible effect. The row estimates therefore hold for the total
+change as well. The Hilbert--Schmidt bound will only be used locally.
+For the spatial estimate, beyond distance $t^{-3}$ between endpoints
+the active inverse itself has negligible tails before and after. Through
+this distance the cost for $G$ with the spatial weight is
+$O(t^{s/2}+t^{e-3\beta})$. The new $U_i$ is $O(t^{s/2})$, since the
+surviving gauges have not changed. By row Cauchy--Schwarz on the
+difference of squares and symmetry, the new $K$ differs from the old
+principal survivor matrix by $O(t^{s/2})$ in operator norm. Restriction
+does not increase the shifted norm.
+
+For $S_i$, restrict the column sum to distances at most $t^{-3}$.
+At most one group affects the defects there up to negligible tails.
+By the two diagonal estimates in \eqref{anderson:heat-before} and
+\eqref{anderson:heat-complete} the defects have a decomposition $a+b$
+on these columns with
+\[
+ \sum_j|a_j|^2\lesssim t^{-1+.58\delta}+t^{-\nu}\ell/t^2,
+                  \qquad \max_j|b_j|\lesssim t^{.31\delta}.
+\]
+This absorbs the bounded multipliers in $U$. In particular $a$ is
+bounded because both the total defect and $b$ are bounded. The row sum
+of $F$ is bounded by \eqref{anderson:ward} and its squared entries
+sum to $O(H)$ by \eqref{anderson:survivors}, using the original
+normalized $W$ convention again. Consequently
+\begin{equation}\label{anderson:post-weight}
+ S_i\lesssim t^{.62\delta}+\sqrt H
+     \big(t^{-1+.58\delta}+t^{-\nu}\ell/t^2\big)^{1/2}
+                         \lesssim t^{.60\delta}.
+\end{equation}
+
+\subsection{Simultaneous comparison of the real forms}
+
+We can compare all committed deletions at once. Call their union \(V\), the
+surviving subset \(R\), the preliminary physical form \(D_0\), its trace to
+\(R\) denoted \(D_{\rm tr}\), and the output form \(D_1\). Use \(b=t_0t\)
+and the norm of \eqref{anderson:potential} on \(R\). Fix a minimizing split
+\(f_i=\alpha_i+v_i\) there. Tile the torus by cubes of side comparable to
+\(t^{-4}\), enlarging by a fixed factor for \eqref{anderson:local-sobolev}
+and for neighboring cube comparisons. Each enlarged cube meets at most one
+group's \(3t^{-4}\) neighborhood. The sum of the local decomposition costs
+is bounded by a fixed multiple of \(\mathcal E_b(f)\).
+
+The squared changes of \(h\) on surviving edges have row bound \(M\ll t^s\)
+from \eqref{anderson:survivors}. Their total weight on an enlarged cube is
+\(N\ll t^{-1-.5\delta}\) by the same equation and the one-group property,
+including negligible contributions from every other group. On short edges of
+length \(\le t^{-3}\) assign the first endpoint to a grid cube and estimate
+differences by subtracting the mean on an enlargement containing both
+endpoints. Apply \eqref{anderson:local-sobolev} separately at both ends.
+Long edges are negligible by Section~\ref{anderson:tails}. Thus
+\[
+           \sum_{i,j\in R}|d h_{ij}|^2|f_i-f_j|^2
+              \ll (M+b M^{1/3}N^{2/3})\mathcal E_b(f)
+              \ll t^s\mathcal E_b(f).
+\]
+Here \(d h\) denotes total change on survivors. The unchanged edge
+multipliers in \(D\) for distinct sites are \(\Im r_i\,\Im r_j\), since
+\(h\) in this estimate is physical. The old surviving edges have total
+energy \(\le D_{\rm tr}(f)\ll\mathcal E_b(f)\) by the variational definition
+of trace and the broad comparison. Cauchy--Schwarz in the difference of
+squares bounds their total energy change by \(C t^{s/2}\mathcal E_b(f)\).
+
+The difference between the old trace and the old surviving edges is
+nonnegative. For an upper bound set every deleted value to the mean of \(v\)
+on its grid cube in the trace minimum. On short edges with a deleted
+endpoint, compare to the mean on one enlarged cube containing the edge and
+both grid cubes. Squared differences between these means cost \(\ll
+t^4\|\nabla v\|^2\) on a further enlargement by Poincar\'e and division by
+cube volume. Old incident weights at deletions total \(N'\ll t^{-1-e_h}\)
+per cube by bounded row sums and the one-group size cap. For short edges
+from a survivor to deletions the individual row bound is
+\[
+                 M'\ll \sqrt{H\,t^{-1-e_h}}
+                      =t^{(\delta-e_h)/2}
+\]
+by Cauchy--Schwarz. Again use \eqref{anderson:local-sobolev} for the
+survivor terms. The bound for all the short incident edges is
+\[
+      C\big(b t^4 N'+M'+b(M')^{1/3}(N')^{2/3}\big)
+          \mathcal E_b(f)\ll t^{s}\mathcal E_b(f).
+\]
+Long incident edges are still negligible. Indeed the test extension differs
+from \(v\) on the deleted sites by an \(\ell^2\) vector of squared norm
+\(O(t^{-8}\|\nabla v\|_2^2)\) by cube Poincar\'e. The polynomial loss is
+absorbed by the long-edge tail estimate.
+
+Combining the last two estimates gives
+\[
+ |D_1(f)-D_{\rm tr}(f)|\ll t^{s/2}\mathcal E_b(f)
+                         \ll t^{s/2} D_{\rm tr}(f).
+\]
+This proof requires the broad comparison solely at the pre-clearing state.
+By trace duality and zero padding it yields the sharp and broad inverse
+comparisons on every committed subset with relative error \(O(t^{s/2})\),
+without invoking any pivot inverse for the entire sequence of deletions.
+
+\subsection{Second reset and uniform constants}
+
+At a scheduled clearing clock perform a second reset even if there
+were no successful groups. Apply Lemma~\ref{anderson:reset-result}
+with $\alpha=s/2$, $\gamma=.30\delta$ using \eqref{anderson:survivors}
+and \eqref{anderson:post-weight}. Damping and the coordinate bounds
+on survivors are unchanged by the installations. We recover $U=0$
+and stored accuracy $t^{5000}$. The resulting
+$O(t^{s/2}\log(2/t))$ comparison and matrix errors and the $o(1)$
+relative fourth-root error are absorbed by the slack after the first
+reset. In particular $s/2>a_*/2>k$ and the ratio $q$ was fixed before
+choosing the disorder threshold.
+
+We detail the choice of constants to close the induction. Fix compact
+sets with positive margins for the starting $r_i$ and $\kappa_i$
+and for one conversion with sufficiently small $\lambda$. On coupled
+sites $\kappa_i$ is invariant between resets, and a conversion changes
+$r_i$ by $O(\lambda)$ at most once. Thereafter the auxiliary $r_i$
+changes only on resets. All reset displacements, including their effects
+on $\kappa_i$, sum to $O_w(t_0^{s/3})$ since the coordinates stay away
+from zero until a possible first exit. Real reports are bounded by
+$\lambda$ until conversion and the total subsequent real increments
+cost at most $C\sum_j\sqrt{wt_j}=O_w(\lambda)$. This preserves the
+compact bounds and $|A_i-1|\le C\lambda$, even for sites that remain
+pending for many stages.
+
+Choose broad form constants enclosing the starting constants and the
+range of $M_i^{-1}$ in \eqref{anderson:reserves}, with fixed margins.
+The noncontracting multiplicative losses there and in $C'$ are bounded
+by $1+O_w(t^{a_*/2})$ per sweep including both resets. Their product
+can be made as close to one as desired by decreasing the disorder
+threshold. The spatial errors are likewise sums of fixed positive
+powers up to logarithms. In this choice the physical constants used
+in the coefficient of $w$ in the weighted row estimate are fixed before
+$w$, since only the fixed compact bounds and physical row estimates
+enter it. Thus all bounds \eqref{anderson:stage} propagate through any
+accepted history, independently of the number of failed trials elsewhere.

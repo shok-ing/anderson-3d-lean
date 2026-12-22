@@ -1,0 +1,253 @@
+\section{Continuation through the first possible failure}\label{anderson:sweep}
+
+For an entering global state satisfying \eqref{anderson:stage}, we
+prove the following deterministic implication. Through any prefix
+admitted by the local tests, the exact prestate bounds of
+Section~\ref{anderson:matrix} continue to hold with room, except that
+the passive probes are internal to the one trial. A complete sweep
+followed by the first reset gives the stage bounds with extra slack
+for a possible clearing. In the probability calculation the same
+implication with the inner tests excludes a first global failure
+before the numerical or count stops.
+
+\subsection{Comparison for a prescribed discrete history}
+
+On each common interval of the stored tile data, the entering active
+inverse on the padded cut is a matrix of rational functions of $E$.
+The degrees of numerators and denominators are at most the cut volume
+$n\le t^{-40}$, and the entries are bounded by $C/t$ by
+Lemma~\ref{anderson:ct}. Split the interval at the real and imaginary
+level equations with mesh $t^{6000}/(4n)$ for each such entry, ignoring
+identically satisfied equations. As in the stored reset this gives
+polynomially many subintervals. On each of them the entering matrix
+oscillates by at most $t^{6000}$ in norm. The cuts precede any new
+answers. Compare the stored calculation at an interior representative
+to the exact calculation at an arbitrary energy of the subinterval,
+with the same discrete prefix, replies and labels.
+
+By \eqref{anderson:cutcompare}, the two entering active inverses
+$G^0,\widehat G^0$ restricted to $Q_1$ with an additional $2t^{-4}$
+margin differ in norm by at most $t^{4900}$. Indeed each row at the
+actual energy costs $O(t^{4998})$, and there are at most $t^{-40}$
+rows. At a conversion the error in $r_i$ is unchanged. At an ordinary
+update the derivative of $r/(1-\Delta r)$ is bounded and auxiliary
+increments use the same scale. Each site surviving an accepted sweep
+is converted at most once and updated at most once. Its stored error
+through the sweep is $O(t^{5000})$. The total physical change $D_S$ on
+the set $S$ of edited sites in the prefix differs between the two
+calculations by $O(t^{5000})$, also for sites installed at their true
+values.
+
+Restricted to the initially active indices the current inverse, including
+now passive coordinates, is
+\begin{equation}\label{anderson:woodbury}
+       G^0-G^0_{*,S}D_S(I+G^0_{S,S}D_S)^{-1}G^0_{S,*}.
+\end{equation}
+This identity follows by multiplication in the full space since the
+edited sites were active on entry. If either inverse factor in
+\eqref{anderson:woodbury} has norm at most $t^{-100}$, the other has
+norm at most $2t^{-100}$ by the inverse difference identity and a
+geometric series. A bound $t^{-80}$ gives $2t^{-80}$ in the same way.
+The factors then differ by at most $Ct^{4690}$, and the current
+restrictions agree within $t^{4500}$ using $\|G^0\|\le C/t$. There
+is only one comparison per prefix, so the loss from this inverse
+estimate does not grow with the number of updates. In the direction
+from an exact trial the identity
+\[
+             (I+G^0_{S,S}D_S)^{-1}=I-G^{\rm now}_{S,S}D_S
+\]
+explains the passive bound in Proposition~\ref{anderson:matrix-result}.
+
+For active rows, contributions at distances \(>t^{-3}\) to the row sums are
+negligible in either inverse by Lemma~\ref{anderson:ct}. To compare a filled
+fourth-sum update, use the rank expansion in Section~\ref{anderson:matrix}
+at the preceding prestate, when both indices were active. The edited
+block of the step has diameter \(O_B(t^{-u})\). For a pair at distance
+\(D>t^{-3}\), at least one of the two exterior factors in each rank
+term spans distance at least \(D/3\). Its exponential decay gives a
+summable negligible tail even for a column lost at this step.
+The small physical Woodbury inverse has bounded absolute row sums
+since the number of large terms is bounded and all other entries have
+a power gain. For \(J,L_1\), only the step's deleted block at the
+preceding prestate is inverted. For $D$ its diagonal is bounded below by a
+positive constant
+depending on $w$ by \eqref{anderson:ward}, since the loop costs
+$O(t)$. For $I-K$ the diagonal is $1+O(t)$. In both cases the
+absolute off-diagonal row sum is $O_{B,w}(t^{1-3u})$. This follows from
+\(O_B(t^{-3u})\) removed ports and the entry cap. The isolated cut
+calculation has the same bounds by comparison. The incident weights in the
+relevant diagonals use the larger cube and negligible tails. A conservative
+comparison error for all cumulative scalar and operator tests is
+\(t^{1000}\). Forming weights from entries uses at most four factors bounded
+by
+$Ct^{-1}$. A diagonal sum costs at most $t^{-40}$. Schur differences
+use two outside blocks and at most two pivot inverses with bounded
+row sums. The filled increments use one small physical inverse and two
+outside columns, with the same bounds on summation indices. Even allowing
+\(t^{-40}\) at each matrix product and \(t^{-40}\) from entrywise to
+operator bounds, one step loses fewer than 1000 powers. The \(O(t^{-20})\)
+slots, normalizations \(\le t^{-10}\), spatial weights \(\le
+Ct^{-10\beta}\), and quotient-form norm conversion lose fewer than 200
+further powers. For the latter choose the representative of a unit local
+potential with zero mean of its lattice part and use cube Poincar\'e on side
+\(O(t^{-6})\), giving squared Euclidean norm at most \(Ct^{-12}\).
+
+In consequence the inner bounds from the exact representative trial
+imply the local tests in \eqref{anderson:tests}. Conversely an accepted
+local prefix implies the outer bounds on the shadow at every admissible
+energy of the subinterval. In the latter direction one has in fact
+$S_i\le .6t^{r-d}$ on tested rows. Count alarms use only discrete labels.
+These implications require the prestate bounds up to the slot preceding
+the comparison and no assumption of global admissibility after it.
+
+\subsection{Summing over a sweep}
+
+Order accepted tiles serially within a color, in any order, and include
+a prospective output of the current tile. Suppose all earlier slots had
+the required prestate. On the exact history use the outer bounds on
+the additive records and the divisor through this output and the
+transferred bound $S_i\le .6t^{r-d}$ for the tested rows. These
+bounds also cover an exact trial satisfying the inner tests.
+Discard reverted numerical changes.
+
+All ordinary edits are within \(C_Bt^{-u}\) of a tile and satisfy the bounds
+in Section~\ref{anderson:geometry}. For a surviving entry outside its
+\(t^{-5}\) enlargement the change is negligible by
+\eqref{anderson:cutcompare}, with exponential tail in the distance to that
+enlargement. For the off-diagonal spatial weight one can also use separate
+inverse decay at pair distances \(>t^{-3}\). A remote row has negligible
+changes to its discrepancy, fourth and weighted sums. Indeed split columns
+at distance \(t^{-3}\) from the row, use negligible changes to both
+endpoints and their defects on the near part, and exponential pair tails on
+the far part. Lost columns are far from such a row. At a prospective
+crossing only polynomial bounds at the new state are needed for these tails.
+These follow from active damping and the coordinate formulas. The same
+reasoning controls remote matrix records. For the Schur corrections use
+prestate tails from all distant endpoints to the removed block, with bounded
+block inverse and polynomially many entries in that block. Each correction
+between two endpoints decays in the sum of their distances to the edited
+block. Edge truncations of \(L_1\) always retain the diagonal terms of the
+retained edges. Thus Section~\ref{anderson:tails} bounds all cumulative
+discarded errors in the global norms, even over arbitrarily many tiles.
+Multiplication of each cumulative \(J\) by a pair of bounded diagonal
+operators does not affect the discarded Euclidean tails.
+
+A fixed row or pair meets only boundedly many tile enlargements.
+Sum the absolute values of the net changes within such tiles, measured
+in their individual choices of phases. Any later conversions multiply
+a surviving pair by factors of modulus $1+O(t^{5000})$, at most once
+per endpoint. For $U_i$ include also an additive $O(t)$ at its sole
+conversion. Since $U_i$ started at zero, this gives
+\begin{equation}\label{anderson:global-rows}
+ \begin{aligned}
+   \max_i |U_i|&\le C t^s,& H_i&\le .75H+C H t^{k/4},\\
+   (1+\operatorname{dist}(i,j))^\beta|W_{ij}|
+        &\le C_{\rm in}+Ct^s && (i\ne j)
+ \end{aligned}
+\end{equation}
+where $C_{\rm in}$ is the entering spatial constant. Lost columns only
+decrease the fourth sum relative to the filled upper estimate.
+
+Each row lies in the tested region of at most one tile of the
+current color. At entry to such a tile \(S_i\le t^r\) up to negligible tails
+since all previous same-color changes were remote. The same is true during
+that tile on the outer strip of thickness \(t^{-3}\) adjacent to the tested
+region. Preconversion contributes \(O(t)\), including the case of many
+columns converting at once by the bounded row sum and the uniform defect
+conversion error. On tested rows \(S_i\le .6t^{r-d}\) is strictly below the
+stop \(4t^{r-d}\). At color end every row satisfies \(S_i\le t^{r-d}\) with
+fixed slack. For an exact representative trial using the inner bound
+\(t^{r-d/2}\) the same proof applies. Initially \(S_i=0\). At sweep end
+\begin{equation}\label{anderson:weighted-end}
+                     \max_i S_i\le t^{\delta/2+\eta/8}.
+\end{equation}
+Indeed $N_c d<\eta/100$ by construction.
+
+For the complex record, multiply each tile sum on both sides by the
+inverse of the conversion factors through the start of its random
+updates. No further conversions occur within those steps. The bounded
+diagonal multipliers commute with compression to the fixed test cubes.
+For any two unit vectors, sum the localized bilinear estimates by
+Cauchy--Schwarz over the restrictions to the cubes $Q_0$. Their bounded
+overlap gives total norm $O(t^{a_*/2})$.
+
+For the real record, restrict a global test potential to each $Q_0$ and
+use the fixed extensions of Section~\ref{anderson:forms}. On edges
+internal to the cube this agrees with the original potential up to a
+single constant. On the remaining edges the change record is negligible
+since at least one endpoint is remote from the edits. For the original
+potential this follows from \eqref{anderson:translation} and
+Section~\ref{anderson:tails}, and for the extensions from their bounded
+norms and the same estimates in each cube. The sum of squared local
+norms is bounded by a constant times the global squared norm by bounded
+overlap of the $Q_1$. Thus the total form error is
+$O(t^{a_*/2})\mathcal E_b$. No volume factor enters either estimate.
+
+Apply \eqref{anderson:phase-schur} and \eqref{anderson:prefix-sharp}.
+They give the shifted bound with $\rho_1=.95$ at intermediate times
+and both inverse comparisons with room. By \eqref{anderson:global-rows}
+the fourth bound remains below $.80H$, and $|U_i|\le t^{a_*}$.
+The geometric estimate holds by Lemma~\ref{anderson:metric}. Hence the
+three-step estimate \eqref{anderson:cubic} is available at this new
+prestate. The exterior strip for $S_i$ at each new tile still satisfies
+the starting bound since earlier edits of this color are remote. The
+disjoint $O(t)$ conversion corrections in the real and complex forms
+are already included in Section~\ref{anderson:forms}.
+
+\subsection{Two implications at a possible crossing}
+
+For the exact trial stopped at the first violation, include that update
+in Proposition~\ref{anderson:matrix-result}. If its inner estimates hold
+through the crossing, the preceding deterministic argument precludes
+the violation of any global prestate bound. The passive entry estimates
+are needed only for the comparison within that trial.
+
+Suppose the first stored numerical rejection at the representative
+occurs in slot \(l\) before a count alarm. An earlier global crossing
+is excluded by the accepted prefix. Inner bounds through \(l\) would
+force acceptance in that slot. Thus
+\[
+ \tau_{\rm num}\le l\le\tau_{\rm glob},\qquad
+                         \tau_{\rm num}<\tau_{\rm count}.
+\]
+Proposition~\ref{anderson:matrix-result} covers the case of equality
+at the global stop. The conditional probability of a numerical
+rejection before a count alarm is therefore at most
+$\exp(-t^{-k/10})$ whenever the entering local data have a legal
+extension with the required unused replies. The comparison uses this
+extension at the representative only.
+
+Conversely, given an admitted local path, start at its actual global
+prestate at any admissible energy on its interval. The comparison through
+each slot yields the outer estimates, and the deterministic argument
+precludes a first violation. Thus the accepted local decisions can be
+used throughout the interval. This includes the auxiliary retry. For
+existence of a successful retry take the restored state at the
+representative with the new pending labels and conversions. A
+hypothetical trial with independent auxiliary signs and a fresh
+permutation has no count alarms and probability strictly less than one
+of numerical failure. The finite enumeration therefore succeeds.
+This argument uses no randomness from the failed physical queries.
+
+\subsection{Preliminary reset}
+
+At the endpoint set $t'=qt$. The physical $S_i$ rescale by $q$ and
+$H_i$ by $q^2$. Consequently
+\[
+ \begin{gathered}
+ H_i/(t')^{1+\delta}\le .75 q^{1-\delta}+o(1),\\
+ S_i\le C(t')^{\delta/2+\eta/8},\qquad |U_i|\le C(t')^s .
+ \end{gathered}
+\]
+The shifted norm has fixed slack by Section~\ref{anderson:phase} and
+the sharp diagonal coefficient is at most
+$1+qt^k+O_w(t^{a_*/2})$ by \eqref{anderson:reserves}. Apply
+Lemma~\ref{anderson:reset-result} at $t'$ with
+$\alpha=s/2$, $\gamma=\delta/4+\eta/16$. The maximum displacement is
+$O_w(t^{s/2}\log(2/t))$, the relative form changes and the norm change
+in $K$ are $o_w(t^{a_*/2})$, and the normalized fourth-root change is
+$o(1)$. The spatial losses are summable since $\gamma>3\beta$.
+There remains fixed slack below the fourth and shifted bounds and at
+least half the slack $(q^k-q)t^k$ in the sharp coefficient. The stored
+pre-reset error $O_w((t')^{5000})$ is reduced to $(t')^{5000}$.
+This restores \eqref{anderson:stage} before clearing.

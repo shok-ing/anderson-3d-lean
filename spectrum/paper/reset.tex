@@ -1,0 +1,189 @@
+\section{Restoring the diagonal equation}\label{anderson:reset}
+
+At a common clock $t$ keep all reports, auxiliary scales, site types
+and terminals fixed. A reset solves $U(r)=0$ and constructs an accurate
+stored solution by local operations. It will be used twice with
+$\alpha=s/2$ and with $\gamma=\delta/4+\eta/16$ or $\gamma=.30\delta$.
+
+\begin{lemma}\label{anderson:reset-result}
+Suppose the geometric and broad coordinate bounds hold and
+$\|(I+K)/2\|\le\rho<1$. Suppose for fixed
+$0<\alpha<1/4$ and $\delta/4<\gamma<1/4$ that
+\begin{equation}\label{anderson:reset-in}
+ \|U\|_\infty\lesssim t^\alpha,\qquad
+ \max_i S_i^{1/2}\lesssim t^\gamma,\qquad \max_i H_i\lesssim H .
+\end{equation}
+Let $l=\log(2/t)$ and define at the input
+\[
+ B_+(v)=\max_i\left(\sum_j F_{ij}|v_j|^2\right)^{1/2}
+                                  +\sqrt t\|v\|_\infty .
+\]
+For small $t$ there is a unique $z$ with
+$\|z\|_\infty\le t^{2\alpha/3}$ and $U(r+z)=0$, and
+\[
+                 \|z\|_\infty\lesssim l t^\alpha,\qquad
+                   B_+(z)\lesssim l t^\gamma .
+\]
+The change of $K$ in norm and of $D$ in relative form is
+$O(l t^\alpha)$. The changes in $H_i^{1/4}/H^{1/4}$ tend to zero with
+a power of $t$. For the spatial bound the new constant can be taken to
+be the old one times $1+O(l t^\alpha)$ plus $O(l t^{\gamma-3\beta})$.
+Given stored inputs accurate to $O(t^{5000})$, one can obtain accuracy
+$t^{5000}$ for $r+z$ by $O_\alpha(l)$ simultaneous layers of range
+$O(t^{-4})$, each subdividing any common input interval polynomially
+many times in $1/t$.
+\end{lemma}
+
+\begin{proof}
+We give the estimates in the order needed for both the exact and the
+stored solution.
+
+\paragraph{Two inverse norms.}
+The imaginary-part identity and the bounds on diagonal entries imply
+$\max_i\sqrt t\,\|G_{i,*}\|_2\le C$. By \eqref{anderson:ward},
+$Q=(I+F)/2$ satisfies $Qp\le(1+Ct^\alpha)p$. It majorizes
+$B=(I+K)/2$ in absolute entries. For any large fixed $C_0$ and
+$j\le m_0=\lceil C_0l\rceil$ the row sums of $Q^j$ are uniformly bounded
+since $p_i\asymp1$. By Cauchy--Schwarz
+$|B^j v|^2\le C Q^j |v|^2$ entrywise. Applying $F$ and commuting it with
+$Q$ gives $B_+(B^j v)\le C B_+(v)$.
+
+For the tail conjugate $B$ by
+$D_x=\operatorname{diag}(\exp(t^3\operatorname{dist}(x,\cdot)))$.
+At separations at most $t^{-2}$ the entries change relatively by $O(t)$.
+At larger separations Lemma~\ref{anderson:ct} gives negligible row
+and column tails even with this weight. Thus
+$\|D_xBD_x^{-1}-B\|\le Ct$ by the row and column sums. This gives
+\[
+              |(B^j)_{ix}|
+       \le ((1+\rho)/2)^j\exp(-t^3\operatorname{dist}(i,x)).
+\]
+Summation costs $O(t^{-9})$ by lattice point counting. Choose $C_0$
+so the sum of absolute row norms from $m_0$ onward is at most $t^{100}$.
+The floor $\sqrt t\|v\|_\infty$ in $B_+$ absorbs this tail. We obtain
+\begin{equation}\label{anderson:two-norms}
+ \begin{gathered}
+ P=(I-K)^{-1}=\tfrac12\sum_{j\ge0} B^j,\\
+ \|Pv\|_\infty\lesssim l\|v\|_\infty,\qquad
+             B_+(Pv)\lesssim l B_+(v).
+ \end{gathered}
+\end{equation}
+
+\paragraph{The displacement.}
+With $D_A=\operatorname{diag}(A_i)$ direct differentiation gives
+\begin{equation}\label{anderson:derivative}
+ dU=(-I+K)D_A^{-1}dr+
+        \operatorname{diag}\big(\mathbf1_{\{i\ {\rm coupled}\}}
+                                      2a_i U_i/A_i\big)dr .
+\end{equation}
+Indeed $dG=tG\operatorname{diag}(dr)G$ by the full inverse formula
+on active indices. The coupled diagonal derivative is
+$tA_i G_{ii}^2+(2a_i-2tr_i)G_{ii}-1=(K_{ii}-1+2a_iU_i)/A_i$,
+and the auxiliary one is $t\ell_i G_{ii}^2-1/\ell_i$.
+
+For $\|z\|_\infty$ small and $G'=G(r+z)$, the resolvent identity gives
+\begin{equation}\label{anderson:reset-difference}
+       \sqrt t\max_i\|(G'-G)_{i,*}\|_2+\|G'-G\|_{\max}
+                                             \lesssim B_+(z).
+\end{equation}
+In fact $\sqrt t\,\|G_{i,*}\operatorname{diag}z\|_2\lesssim B_+(z)$
+including the diagonal. Use
+$G'-G=tG\operatorname{diag}(z)G'$ and $\|G'\|\lesssim1/t$ for the
+row bound, then transpose symmetry to bound column norms and obtain
+the maximum bound. The second-order remainder of a diagonal is
+bounded by $C\|z\|_\infty B_+(z)$ by taking the diagonal of
+$tG\operatorname{diag}(z)(G'-G)$. Since the second derivatives of the
+$A_i$ are $O(t)$, for
+$T(z)=U(r+z)-U(r)+(I-K)D_A^{-1}z$ this yields
+\[
+ \begin{aligned}
+ \|T(z)\|_\infty&\lesssim(\|U\|_\infty+\|z\|_\infty)\|z\|_\infty,\\
+ B_+(T(z))&\lesssim(\|U\|_\infty+\|z\|_\infty)B_+(z).
+ \end{aligned}
+\]
+For the second line keep the linear term of \eqref{anderson:derivative}
+inside the weighted sum. Every remaining term is individually bounded
+by $C\|z\|_\infty B_+(z)$. The second derivative of each $G_{ii}$ is
+uniformly bounded on maximum-norm unit directions in this ball. The two
+outside row or column norms cost $O(t^{-1/2})$ each, the middle inverse
+costs $O(t^{-1})$ and there are two factors $t$. Thus $T$ has Lipschitz
+constant $O(\|U\|_\infty+b)$ on a ball of radius $b$ about zero.
+
+Now $z\mapsto D_A P(U+T(z))$, with $D_A,P,U$ at entry, is a strict
+contraction into the stated ball by \eqref{anderson:two-norms}. Its
+fixed point solves the equation uniquely there. Apply the same bounds
+at this point and absorb the terms involving the displacement norm.
+Here $B_+(U)\lesssim t^\gamma$ by \eqref{anderson:reset-in} and
+$F_{ii}=O(t)$. This proves both assertions on $z$.
+
+\paragraph{Other bounds.}
+Put $\theta=\|z\|_\infty$, $\psi=B_+(z)$. The outside factors of $W$
+change relatively by $O(\theta)$. Interpolating the two bounds in
+\eqref{anderson:reset-difference} gives
+$\|\sqrt t(G'-G)_{i,*}\|_4\lesssim t^{1/4}\psi$.
+The change in the normalized fourth norm off the diagonal is therefore
+$O(\theta+t^{-\delta/4}\psi)$. By row Cauchy--Schwarz on the difference
+of squares, symmetry and $\psi\lesssim\theta$,
+$\|K'-K\|\lesssim\theta$, including the changes in the diagonal.
+Through distance $t^{-3}$ the resolvent change costs
+$O(t^{-3\beta}\psi)$ in the weighted maximum. More distant pairs
+contribute negligibly by Lemma~\ref{anderson:ct}.
+
+For the energy, the gauges cancel and
+\[
+ D(f)=\tfrac t2\sum_{ij}\Im r_i\Im r_j|G_{ij}|^2|f_i-f_j|^2 .
+\]
+With $V=\operatorname{diag}f$ the commutator $[V,G]$ has entries
+$(f_i-f_j)G_{ij}$. Apply the commutator to
+$G'-G=tG\operatorname{diag}(z)G'$ to get
+\[
+ \|[V,G'-G]\|_{\rm HS}
+ \lesssim\theta\big(\|[V,G]\|_{\rm HS}+\|[V,G']\|_{\rm HS}\big).
+\]
+Absorbing the second term after the triangle inequality shows that
+the energy changes relatively by $O(\theta)$ since the positive
+weights are comparable to one and change relatively by $O(\theta)$.
+The same holds for the dual comparisons, including the factors $p_i$
+in the sharp term.
+
+\paragraph{Local realization.}
+Write $r_*=r+z$ and use the simultaneous map
+$\Phi(r)=r+\tfrac12 D_{A(r)}U(r)$. By \eqref{anderson:derivative},
+\[
+ L=\Phi'(r_*)=D_{A(r_*)}[(I+K(r_*))/2]D_{A(r_*)}^{-1}.
+\]
+The gap remains fixed at $r_*$. Thus with sufficiently large $C_0$,
+$\|L^j\|_{\infty\to\infty}\le C$ for $0\le j\le m_0$ and
+$\|L^{m_0}\|_{\infty\to\infty}\le t^{40}$. The Taylor error at $r_*$
+is quadratic in the maximum norm by the derivative bounds above.
+
+At each site use the previous stored iterate in the ball of radius
+$\lceil8t^{-4}\rceil$ enlarged by its incident zero classes. On each
+common input interval the cut diagonal entry of the inverse is a
+rational function of energy with numerator and denominator degrees at
+most the cut volume $n\lesssim t^{-12}$. It is bounded by $C/t$ as
+long as the iterates remain in a small fixed ball of $r_*$.
+Subdivide at level equations of its real and imaginary parts with mesh
+$t^{10000}$. Each equation after clearing denominators has degree at
+most $2n$ and is either identically zero or gives at most that many
+cuts. Thus only polynomially many subintervals are needed. Store the
+new value computed at an interior representative on each subinterval.
+The resulting map differs from the exact global map on the same stored
+iterate by at most $t^{9000}$ by \eqref{anderson:cutcompare} with
+$\epsilon=0$. Finite interval endpoints are omitted as specified in
+Section~\ref{anderson:replay}.
+
+For a block of $m_0$ layers starting at maximum error $b\le2t^{2\alpha/3}$,
+variation of constants keeps intermediate errors at most
+$2C(b+m_0t^{9000})$. Indeed, up to the first possible crossing the
+sum of quadratic terms after propagation is
+$O(m_0(b+m_0t^{9000})^2)$, smaller than the slack. The error at block
+end is bounded by
+\[
+ t^{40}b+C m_0(b+m_0t^{9000})^2+C m_0t^{9000}
+                    \le t^{2\alpha/5} b+t^{8000}.
+\]
+The initial error meets the required bound by the displacement estimate.
+Taking $\lceil15000/\alpha\rceil$ blocks suffices for $t^{5000}$ accuracy.
+All operations have the specified ranges by Lemma~\ref{anderson:metric}.
+\end{proof}
