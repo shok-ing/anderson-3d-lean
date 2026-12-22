@@ -91,8 +91,9 @@ The number $6\int_I D\,d\mu_\psi$ is finite, and almost surely it is positive wh
 The words ``almost surely'' in the last sentence refer to the event that $\psi$ lies in the range of
 $\mathbf 1_I(H_\sigma)$. For a packet of norm one, $X_T(\psi)$ is the mean square displacement from the origin. In
 general it is the second moment of the position about the origin, and it scales with $\|\psi\|^2$. In words, this
-second moment grows at least linearly, in probability, with slope $6\int_I D\,d\mu_\psi$. We prove no upper bound of order $T$. The
-quotient $X_T(\psi)/T$ may be larger than this slope, and it may be infinite.
+second moment grows at least linearly, in probability, with slope $6\int_I D\,d\mu_\psi$. For a general packet we prove no upper bound of order $T$. The
+quotient $X_T(\psi)/T$ may then be larger than this slope, and it may be infinite. For the smooth packets defined below, Theorem~\ref{qd:exact} says that it converges to
+this slope.
 
 \begin{remark}\label{qd:finite}
 The bound is one-sided. It holds in probability and in a single sample, that is,
@@ -115,7 +116,7 @@ e^{-\mathrm isH_\sigma}\,ds$ with $\widehat F(s)=\frac1{2\pi}\int F(E)e^{\mathrm
  X_T(\psi)^{1/2}=\sup_R\|N_Re^{-\mathrm iTH_\sigma}\psi\|
  \le\int|\widehat F(s)|\,\bigl(|y|+6|s|+6|T|\bigr)\,ds<\infty .
 \]
-This bound grows like $T^2$ after squaring. It is not a bound of order $T$. If the support of
+This bound grows like $T^2$ after squaring. It is not a bound of order $T$, which for functions $F$ supported in $I$ is part of Theorem~\ref{qd:exact}. If the support of
 $F$ lies in $I$, then $\psi$ is a packet with energies in $I$. For $y=0$ and $F\ne0$, still with support
 in $I$, it is nonzero with positive probability. Indeed $\mathbb E\|\psi\|^2=\int|F|^2d\nu_\sigma$, and this is positive because $\nu_\sigma$ charges every open subinterval of $I$, by
 Corollary~\ref{qd:cor}(ii), whose proof does not use this remark. To get norm one almost surely,
@@ -145,6 +146,65 @@ $D_1=D_2$ at $\nu_\sigma$-almost every energy of $I_1\cap I_2$.
 The bound on $D$ may depend on $\sigma$ and on $I$. It again refers to a suitable
 version of $D$.
 
+\subsubsection*{Exact growth and conductivity for smooth packets}
+
+A \emph{smooth packet} with energies in $I$ is a random vector of the form
+\begin{displaymath}
+ \psi=\sum_{j=1}^nF_j(H_\sigma)w_j ,
+\end{displaymath}
+where $n\ge1$, the functions $F_j:\mathbb R\to\mathbb C$ are smooth with compact support in $I$, and the vectors
+$w_j\in\ell^2(\mathbb Z^3)$ have finite support. The number $n$, the functions $F_j$ and the vectors $w_j$ do not depend on the sample. A smooth packet is
+a packet in the sense above. Its norm is bounded uniformly in the sample, and it is not normalized. The simplest example is $F(H_\sigma)\delta_0$.
+
+\begin{theorem}[Exact growth]\label{qd:exact}
+In Theorem~\ref{qd:lower} the interval $I$, the threshold $\sigma_0(J)$ and the function $D$ can be chosen such that, in addition, the following
+holds for each fixed $0<\sigma<\sigma_0(J)$ and every smooth packet $\psi$ with energies in $I$.
+\begin{enumerate}
+\item For every $1\le\mathsf q<2$ and all $i,j\in\{1,2,3\}$, as $T\to\infty$,
+\[
+ \mathbb E\,\Bigl|\frac1T\sum_{x\in\mathbb Z^3}x_ix_j\bigl|(e^{-\mathrm iTH_\sigma}\psi)(x)\bigr|^2
+   -2\,\delta_{ij}\int_ID\,d\mu_\psi\Bigr|^{\mathsf q}\longrightarrow0 .
+\]
+In particular $X_T(\psi)/T$ converges to $6\int_ID\,d\mu_\psi$, in $L^{\mathsf q}(\mathbb P)$ for each $1\le\mathsf q<2$ and so in mean and in probability.
+\item More generally let $\Phi:\mathbb R^3\to\mathbb R$ be continuous with $|\Phi(y)|\le K(1+|y|)^{\mathsf a}$ for some numbers $K$ and $\mathsf a\ge0$, and let
+$\mathsf q\ge1$ with $\mathsf a\mathsf q<4$. Then \eqref{qd:limit} holds in $L^{\mathsf q}(\mathbb P)$.
+\item If $F:\mathbb R\to\mathbb C$ is smooth with compact support in $I$ and $\ell\in\mathbb R^3$, then
+\[
+ \lim_{T\to\infty}\frac1T\,\mathbb E\sum_{x\in\mathbb Z^3}(\ell\cdot x)^2\bigl|(e^{-\mathrm iTH_\sigma}F(H_\sigma)\delta_0)(x)\bigr|^2
+   =2|\ell|^2\int_I|F|^2D\,d\nu_\sigma ,
+\]
+and the right side is positive if $F\ne0$ and $\ell\ne0$.
+\end{enumerate}
+\end{theorem}
+
+By Theorem~\ref{qd:lower} the limit $6\int_ID\,d\mu_\psi$ is finite, and almost surely it is positive on the event $\psi\ne0$. It depends on
+the sample through $\mu_\psi$. On the event $\psi\ne0$ one may divide by $\|\psi\|^2$. Then the convergence still holds in probability. The infinite sums in the theorem converge in every sample and for every $T$, since the entries of a smooth function of $H_\sigma$ decay faster than every
+power of the distance.
+
+For the second theorem let $\ell\in\mathbb R^3$ and let $v_\ell$ be the velocity in the direction $\ell$, that is, the bounded operator
+$\mathrm i[H_\sigma,\ell\cdot x]$,
+\[
+ (v_\ell f)(x)=\mathrm i\sum_{|h|_1=1}(\ell\cdot h)\,f(x-h) .
+\]
+It does not depend on the signs. For $\eta>0$ put $A_\eta(E)=\Im\,(H_\sigma-E-\mathrm i\eta)^{-1}$, a positive bounded operator, and
+\[
+ \mathfrak s_\ell(E,\eta)=\frac1\pi\,\mathbb E\,\bigl\langle\delta_0,\;v_\ell\,A_\eta(E)\,v_\ell\,A_\eta(E)\,\delta_0\bigr\rangle .
+\]
+This is the Kubo--Greenwood formula for the conductivity at zero temperature and Fermi energy $E$, up to physical constants and with both spectral projections replaced by Lorentzians of
+width $\eta$. The average over the disorder is the trace per unit volume. By \cite[Theorem 1.1]{qd:companion} the measure $\nu_\sigma$ has a density on $I$. We call it
+$\rho_\sigma$. It is the density of states.
+
+\begin{theorem}[Conductivity]\label{qd:conduct}
+In Theorem~\ref{qd:exact} the interval, the threshold and the function $D$ can be chosen such that, in addition, for each $0<\sigma<\sigma_0(J)$, every
+$\ell\in\mathbb R^3$ and every compact set $\mathsf K\subset I$
+\[
+ \lim_{\eta\downarrow0}\int_{\mathsf K}\bigl|\,\mathfrak s_\ell(E,\eta)-|\ell|^2\,\rho_\sigma(E)\,D(E)\,\bigr|\,dE=0 .
+\]
+\end{theorem}
+
+All statements of this section hold with one interval, one threshold and one function $D$. The limit $\rho_\sigma D$ is the Einstein
+relation between conductivity and diffusion constant. It is integrable on $I$, and it is positive where $\rho_\sigma$ is.
+
 \subsection{What is new}\label{qd:new}
 
 The rigorous results on diffusion for the Anderson model that we know fall in two
@@ -159,7 +219,9 @@ To our knowledge, this is the first theorem that identifies the limiting shape o
 the position distribution at fixed disorder as $T\to\infty$ on $\mathbb Z^3$, for
 any distribution of the single-site potential. To our knowledge, it
 is also the first theorem on diffusion at fixed disorder in the Anderson model on
-$\mathbb Z^3$ for a potential that takes only two values. The
+$\mathbb Z^3$ for a potential that takes only two values. To our knowledge, Theorem~\ref{qd:exact} is the first result that gives the exact
+linear growth of the mean square displacement, and Theorem~\ref{qd:conduct} the first that identifies the limit of the averaged Kubo--Greenwood conductivity as the broadening tends to
+zero, in the Anderson model on $\mathbb Z^3$ at fixed disorder. These statements rest on a search of public sources on 22 December 2026. The
 averaged diffusive limit at vanishing disorder was known for a class of laws that
 contains fair signs \cite{qd:esy}. We do not claim the first proof of diffusion in
 the Anderson model, nor the first one without an upper limit on the time.
@@ -167,22 +229,26 @@ Subsection~\ref{qd:related} describes the earlier work.
 
 \subsection{What is not proved}\label{qd:not}
 
-The theorem leaves the following open, and nothing in this paper should be read as
+The theorems leave the following open, and nothing in this paper should be read as
 an answer.
 \begin{itemize}
-\item \emph{Mean square displacement.} We do not prove that $X_T(\psi)/T$
+\item \emph{Mean square displacement of general packets.} Theorem~\ref{qd:exact} is about smooth packets. For other packets we do not prove that $X_T(\psi)/T$
 converges, nor any upper bound for it. Weak convergence of the law on the scale
-$\sqrt T$ does not control the second moment.
+$\sqrt T$ does not control the second moment. Not covered are, for example, packets with a sharp cutoff in the energy, and packets built from
+vectors $w_j$ or coefficients that depend on the sample.
+\item \emph{Conductivity at a given energy.} The limit in Theorem~\ref{qd:conduct} is a limit in $L^1$ on compact subsets of $I$. We prove nothing at a
+prescribed energy, and we do not prove that the limit is positive at every energy, or at Lebesgue-almost every energy. The conductivity is averaged
+over the disorder. Positive temperature and positive frequency are not considered.
 \item \emph{The diffusion constant.} We give no formula for $D(E)$, no
 continuity in $E$, no lower bound that is uniform in $E$, no two-sided bounds and
 no asymptotics as $\sigma\to0$. The proof gives a variational description over a
-random environment that we do not compute.
+random environment that we do not compute. Theorems~\ref{qd:exact} and~\ref{qd:conduct} express $D$ through limits and do not compute it.
 \item \emph{Density of states.} We do not prove that the density of states is
 positive at Lebesgue-almost every energy of $I$.
 \item \emph{Starting at a single site.} The initial state must have its energies
 in $I$. We say nothing about $\delta_0$ itself, which has energies near and
 beyond the band edges.
-\item \emph{Almost sure convergence.} The convergence is in probability, for one
+\item \emph{Almost sure convergence.} The convergence is in probability, or in $L^{\mathsf q}(\mathbb P)$ in Theorem~\ref{qd:exact}, for one
 packet and one test function at a time. We do not construct one event of
 probability one, neither for all times nor for all packets, and we give no rate.
 \item \emph{Paths.} We prove no convergence of processes to Brownian motion.
@@ -219,7 +285,8 @@ same uniform law and band and at fixed small $\lambda$, that the position is of 
 $\sqrt T$. The statement consists of tightness, a lower bound on the mass at distance
 of order $\sqrt T$, a linear lower bound on the averaged mean square displacement, and
 bounds on time-averaged quantiles and on the conductivity. No limiting law is
-identified, and Remark 1.3 there names the exact limits as open.
+identified, and Remark 1.3 there names the exact limits as open, for the uniform law. Theorems~\ref{qd:exact} and~\ref{qd:conduct} give exact limits for fair signs. They
+do not answer the question for the uniform law.
 
 The preprint of Henriksson \cite{qd:henriksson} is about potentials with a common bounded
 density of compact support, in dimensions at least three and at fixed weak disorder. It
@@ -232,6 +299,11 @@ two transport mobility edges (Theorem 7), and a positive lower bound for the reg
 of the electrical response at fixed positive temperature as the switching rate tends to
 zero (Theorem 8). According to the preprint these results are verified in Lean~4. It says that
 no finite dc limit and no diffusion constant is obtained. Laws with atoms, and so fair signs, are not covered.
+
+The preprint of Bassett \cite{qd:bassett} considers, among other questions, uniform disorder of fixed weak strength $\lambda$ in dimensions at least three and a
+particle that starts at one site, without a filter in the energy. Its Theorem III states that at all late times a positive fraction of the disorder-averaged probability lies at distances of order $\sqrt T/\lambda$. This gives a lower bound
+of order $T$ for the averaged mean square displacement. According to the preprint its proof is independent of \cite{qd:goel}, and \cite[Theorem 1.1]{qd:goel} would imply the statement. It names a linear upper bound and the convergence of the linear
+coefficient as open at fixed disorder, for this model.
 
 \emph{Spectrum.} The preprint \cite{qd:uniform} proves purely absolutely continuous
 spectrum at fixed weak disorder for uniform potentials near the lower band edge. For
@@ -256,7 +328,7 @@ modified rules, described in Section~\ref{qd:input}.
 From Goel \cite{qd:goel} we use methods and no theorem. The passage from time-averaged
 to deterministic times in Section~\ref{qd:time} follows his Section~4. We use his
 subadditive commutator function and Laplace inversion, adapted to an energy shift that
-is only measurable. The use of a telescoped inverse form tested on plane waves in
+is only measurable. The conductivity is normalized as in \cite[(1.7)]{qd:goel}. The use of a telescoped inverse form tested on plane waves in
 Section~\ref{qd:hom} is also motivated by his Section~3, and the recovery of deleted
 sites in Section~\ref{qd:damping} is close to his Lemma~5.1. What differs at fixed
 disorder is the starting point of the comparison. His errors are small with the
@@ -268,8 +340,12 @@ The sweep estimate of Section~\ref{qd:sweep} uses a matrix form of Freedman's
 inequality \cite{qd:tropp}. For the weaker version that suffices here the companion paper contains
 a proof, see \cite[Lemma 2.1]{qd:companion}.
 
+The bound for the fourth moment in Section~\ref{qd:moment} and Appendices~\ref{qd:slotapp} to~\ref{qd:timeapp} uses the construction and the estimates of the companion paper,
+and through it those of \cite{qd:uniform}. The other tools are standard: Gr\"onwall sums, Poincar\'e inequalities on cubes, exponential weights for Markov chains, determinants and
+Jensen's formula. To our knowledge this part of the argument is not taken from another work.
+
 \emph{Not used.} The works
-\cite{qd:esy,qd:bdh,qd:fuwang,qd:fu,qd:henriksson}
+\cite{qd:esy,qd:bdh,qd:fuwang,qd:fu,qd:henriksson,qd:bassett}
 are cited for context and comparison. None of their results is used in the proof.
 
 \subsection{Strategy of the proof}\label{qd:strategy}
@@ -319,6 +395,11 @@ the identity. A subadditivity argument then removes the average over time, and a
 approximation argument treats general packets (Sections~\ref{qd:abel}
 and~\ref{qd:time}).
 
+\emph{The fourth moment.} Theorems~\ref{qd:exact} and~\ref{qd:conduct} need more than weak convergence. They follow from it once the fourth moment of the
+position is known to be $O(T^2)$ in mean, because a bounded fourth moment on the scale $\sqrt T$ makes the second moments uniformly integrable. For Theorem~\ref{qd:conduct} a corresponding bound for the resolvent is used. Section~\ref{qd:moment} states this bound
+and explains its proof, and Section~\ref{qd:growth} derives the two theorems. The details of the bound are in Appendices~\ref{qd:slotapp} to~\ref{qd:timeapp}. The bound does not use
+the limit law or the homogenization.
+
 \subsection{Organization}
 
 Section~\ref{qd:input} lists what is taken from the companion paper and which of its rules
@@ -327,6 +408,7 @@ all choices. Section~\ref{qd:good} collects the properties of the construction t
 the analytic part uses, in the notion of a good run. Sections~\ref{qd:sweep}
 and~\ref{qd:law} prove that good runs exist. Sections~\ref{qd:hom} to~\ref{qd:time} derive
 Theorem~\ref{qd:main} from good runs. Section~\ref{qd:cors} proves Theorem~\ref{qd:lower}
-and Corollary~\ref{qd:cor}. Section~\ref{qd:lean} describes the formalization, and Section~\ref{qd:ai}
+and Corollary~\ref{qd:cor}. Section~\ref{qd:moment} states the bound for the fourth moment and outlines its proof, and
+Section~\ref{qd:growth} proves Theorems~\ref{qd:exact} and~\ref{qd:conduct}. Section~\ref{qd:lean} describes the formalization, and Section~\ref{qd:ai}
 states how AI systems were used. Appendix~\ref{qd:induction} contains the induction for the modified rules of
-Section~\ref{qd:input}.
+Section~\ref{qd:input}. Appendices~\ref{qd:slotapp} to~\ref{qd:timeapp} contain the proof of the bound for the fourth moment.

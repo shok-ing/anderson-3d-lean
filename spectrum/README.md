@@ -30,7 +30,7 @@ theorem anderson_main {a b : ℝ} (ha : -6 < a) (hab : a ≤ b) (hb : b < 6) :
 
 The definitions it uses are in `Anderson3D/Defs.lean`, `OperatorSpectral.lean`, `VectorMeasure.lean` and `SpectralProjection.lean`.
 
-The paper with the written proof is in [`paper/`](paper/): [PDF](paper/main.pdf).
+The paper with the written proof is in [`paper/`](paper/): [PDF](paper/main.pdf). It is also on [Hexagon, 2612.05938](https://hexagonmath.org/2612.05938v1).
 
 ## What is not claimed
 

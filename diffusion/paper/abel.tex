@@ -30,6 +30,11 @@ support in $I$,
     -\pi\int\frac{f(E)}{1+\frac12\xi\cdot\mathsf D(E)\xi}\,d\mu_v(E)\Bigr|\longrightarrow0
  \qquad\text{as }\eta\downarrow0 .
 \end{equation}
+Moreover, let $\mathsf f_v$ be the density of $\mu_v$ on $I$. Then for every compact set $I_0\subset I$
+\[
+ \mathfrak A_v(E,\eta,\xi)\longrightarrow\frac{\pi\,\mathsf f_v(E)}{1+\frac12\xi\cdot\mathsf D(E)\xi}
+ \quad\text{in }L^1(\mathbb P\otimes dE)\text{ on }I_0,\text{ as }\eta\downarrow0 .
+\]
 \end{proposition}
 
 \begin{proof}
@@ -47,8 +52,7 @@ the origin. Proposition~\ref{qd:profile} and \eqref{qd:imres} therefore give
    -\frac{\Im\langle v,R(E+tz)v\rangle}{1+\mu^{-1}k\cdot Ak}\Bigr|\,dE\longrightarrow0 .
 \end{equation}
 
-\emph{The density.} Let $\mathsf f_v$ be the density of $\mu_v$ on $I$, and let $I_0\subset I$ be
-compact. Then
+\emph{The density.} Let $I_0\subset I$ be compact. Then
 \[
  \Im\langle v,R(E+tz)v\rangle\to\pi\,\mathsf f_v(E)
  \quad\text{and}\quad\mathfrak A_v(E,\eta,0)\to\pi\,\mathsf f_v(E)
@@ -78,7 +82,7 @@ $C_\gamma\varepsilon$. For the fixed finite partition we may undo the translatio
 continuous in $L^1$, the measure of the symmetric difference of $\Sigma_i$ and $\Sigma_i+t_ia_i$ tends to zero, and the
 functions $\mathfrak A_v(\cdot,\eta,\xi)$ are uniformly integrable by the convergence for $\xi=0$. Let
 $\varepsilon\to0$. This gives $\mathfrak A_v(\cdot,\eta,\xi)\to\mathsf G$ in $L^1$ on $I_0\cap\{\Im z\ge\gamma\}$.
-The rest of $I_0$ has small measure for small $\gamma$, and uniform integrability applies again.
+The rest of $I_0$ has small measure for small $\gamma$, and uniform integrability applies again. This is the second statement, and it implies \eqref{qd:abeleq}.
 \end{proof}
 
 The limit $\eta\downarrow0$ is a full limit. This is where the variable step of Section~\ref{qd:horizons} is

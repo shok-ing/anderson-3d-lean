@@ -1,17 +1,22 @@
 /-
-A restatement of the main theorem with Mathlib definitions only.
+Restatements of the main theorems with Mathlib definitions only.
 
-This file is not part of the proof, and no module imports it. `Audit.restated` is proved from
-`DiffuSketch.diffusion_main`. Its statement uses the five short definitions at the top of this file
-(`L2`, `IsAnderson`, `IsSpectralMeasure`, `signs`, `IsPacket`) and Mathlib, and none of the project's
-own definitions. A reader can judge the statement from these definitions and the theorems `restated`
-and `restated_witness` near the end. The second one shows that the statement is not vacuous: every
-window contains packets of norm one. It is proved from `DiffuSketch.diffusion_finite`.
+This file is not part of the proof, and no module imports it. The statements use the short definitions
+at the top of this file and Mathlib, and none of the project's own definitions. A reader can judge them
+from these definitions and the four theorems near the end:
+
+* `Audit.restated`: the limit law, proved from `DiffuSketch.diffusion_main`;
+* `Audit.restated_witness`: every window contains packets of norm one, so the first statement is not
+  vacuous. It is proved from `DiffuSketch.diffusion_finite`;
+* `Audit.restated_exact`: the limit law, the exact growth of the second moment for smooth packets, and
+  the conductivity, with one `D`. It is proved from `Anderson3D.Exact.exact_diffusion`;
+* `Audit.restated_exact_witness`: the smooth packet `F(H) δ₀` is not almost surely zero if `F ≠ 0`.
 
 It was written by an AI system. Parts are taken from audits of earlier copies of this code.
 Check: `lake env lean Restate.lean`, after `lake build`.
 -/
 import Anderson3D.DiffuFinalFin
+import Anderson3D.ExactMeanSquare
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal InnerProductSpace
@@ -41,6 +46,38 @@ def IsPacket (σ u v : ℝ) (H : ((Fin 3 → ℤ) → ℝ) → L2 →L[ℂ] L2) 
     (μ : ((Fin 3 → ℤ) → ℝ) → Measure ℝ) : Prop :=
   AEStronglyMeasurable ψ signs ∧
     ∀ᵐ X ∂signs, IsAnderson σ X (H X) ∧ IsSpectralMeasure (H X) (ψ X) (μ X) ∧ μ X (Ioo u v)ᶜ = 0
+
+/-- A smooth function of the energy with compact support in `(u, v)`. -/
+def IsSmooth (u v : ℝ) (F : ℝ → ℂ) : Prop :=
+  ContDiff ℝ (⊤ : ℕ∞) F ∧ HasCompactSupport F ∧ tsupport F ⊆ Ioo u v
+
+/-- `F(a)` for a self-adjoint element `a` of a C*-algebra, here a bounded operator on ℓ²(ℤ³): Mathlib's continuous
+functional calculus for the real and the imaginary part of `F`. -/
+noncomputable def fn {A : Type*} [CStarAlgebra A] (F : ℝ → ℂ) (a : A) : A :=
+  cfc (fun t : ℝ => (F t).re) a + Complex.I • cfc (fun t : ℝ => (F t).im) a
+
+/-- The smooth packet `∑ j, F j (H) (w j)`. -/
+noncomputable def smoothPacket {n : ℕ} (F : Fin n → ℝ → ℂ) (w : Fin n → L2) (H : L2 →L[ℂ] L2) : L2 :=
+  ∑ j, fn (F j) H (w j)
+
+/-- The unit vector at the site `0`. -/
+noncomputable def origin : L2 := lp.single 2 0 (1 : ℂ)
+
+/-- `V` acts as the velocity `i [H, ℓ·x]` in the direction `ℓ`. The potential commutes with `ℓ·x`, so only the hopping enters. -/
+def IsVelocity (ℓ : Fin 3 → ℝ) (V : L2 →L[ℂ] L2) : Prop :=
+  ∀ (ψ : L2) (x : Fin 3 → ℤ),
+    (V ψ) x = Complex.I * ∑ i : Fin 3, (ℓ i : ℂ) * (ψ (x - Pi.single i 1) - ψ (x + Pi.single i 1))
+
+/-- The resolvent `(H - z)⁻¹`, and its imaginary part `(R - R*) / (2 i)`. -/
+noncomputable def green (H : L2 →L[ℂ] L2) (z : ℂ) : L2 →L[ℂ] L2 := Ring.inverse (H - z • 1)
+
+noncomputable def imGreen (H : L2 →L[ℂ] L2) (z : ℂ) : L2 →L[ℂ] L2 :=
+  (2 * Complex.I)⁻¹ • (green H z - star (green H z))
+
+/-- The averaged Kubo-Greenwood conductivity `π⁻¹ 𝔼 ⟪δ₀, V (Im R) V (Im R) δ₀⟫` at the energy `E` with broadening `η`. -/
+noncomputable def conductivity (H : ((Fin 3 → ℤ) → ℝ) → L2 →L[ℂ] L2) (V : L2 →L[ℂ] L2) (E η : ℝ) : ℂ :=
+  (Real.pi : ℂ)⁻¹ *
+    ∫ X, ⟪origin, V (imGreen (H X) (E + η * Complex.I) (V (imGreen (H X) (E + η * Complex.I) origin)))⟫_ℂ ∂signs
 
 /-- Compactly supported finite measures are fixed by their moments. -/
 theorem moment_unique {μ ν : Measure ℝ} [IsFiniteMeasure μ] [IsFiniteMeasure ν] {R S : ℝ}
@@ -237,23 +274,16 @@ lemma mem_range_of_compl {σ u v : ℝ} {ω : Config3D} {ψ : L2} (h : vectorMea
   rw [(vectorMeasure_eq_zero_iff σ ω measurableSet_Ioo.compl _).1 h, norm_zero, norm_eq_zero, sub_eq_zero] at h2
   exact ⟨_, h2⟩
 
-/-- **The main theorem in Mathlib vocabulary only.** The time evolution is the exponential series of
-`-i T H` in the operator norm. The limit is taken for each packet and each test function separately, in
-probability with respect to the signs. -/
-theorem restated {a b : ℝ} (ha : -6 < a) (hab : a ≤ b) (hb : b < 6) :
-    ∃ u v : ℝ, -6 < u ∧ u < a ∧ b < v ∧ v < 6 ∧ ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∀ σ : ℝ, 0 < σ → σ < σ₀ →
-      ∃ D : ℝ → ℝ, Measurable D ∧ (∀ E, 0 < D E) ∧
-        ∀ H ψ μ, IsPacket σ u v H ψ μ →
-          ∀ Φ : (Fin 3 → ℝ) → ℝ, Continuous Φ → (∃ B, ∀ y, |Φ y| ≤ B) → ∀ ε : ℝ, 0 < ε →
-            Tendsto (fun T : ℝ => signs {X | ε ≤
-              |(∑' x : Fin 3 → ℤ, ‖NormedSpace.exp ((-(Complex.I * (T : ℂ))) • H X) (ψ X) x‖ ^ 2 *
-                  Φ (fun i => (x i : ℝ) / √T)) -
-                ∫ E, (∫ y : Fin 3 → ℝ, Φ y * ((4 * Real.pi * D E) ^ (-(3 / 2) : ℝ) *
-                  Real.exp (-(∑ i, y i ^ 2) / (4 * D E)))) ∂(μ X)|}) atTop (𝓝 0) := by
-  obtain ⟨u, v, h1, h2, h3, h4, σ₀, h5, h⟩ := DiffuSketch.diffusion_main a b ha hab hb
-  refine ⟨u, v, h1, h2, h3, h4, σ₀, h5, fun σ g1 g2 => ?_⟩
-  obtain ⟨D, d1, d2, d3⟩ := h σ g1 g2
-  refine ⟨D, d1, d2, fun H ψ μ ⟨p1, p2⟩ Φ hΦ hB ε hε => ?_⟩
+/-- The limit law of the project in the vocabulary of this file. -/
+theorem law_of_diffuses {σ u v : ℝ} {D : ℝ → ℝ} (d3 : DiffuSketch.DiffusesOn σ u v D) :
+    ∀ H ψ μ, IsPacket σ u v H ψ μ →
+      ∀ Φ : (Fin 3 → ℝ) → ℝ, Continuous Φ → (∃ B, ∀ y, |Φ y| ≤ B) → ∀ ε : ℝ, 0 < ε →
+        Tendsto (fun T : ℝ => signs {X | ε ≤
+          |(∑' x : Fin 3 → ℤ, ‖NormedSpace.exp ((-(Complex.I * (T : ℂ))) • H X) (ψ X) x‖ ^ 2 *
+              Φ (fun i => (x i : ℝ) / √T)) -
+            ∫ E, (∫ y : Fin 3 → ℝ, Φ y * ((4 * Real.pi * D E) ^ (-(3 / 2) : ℝ) *
+              Real.exp (-(∑ i, y i ^ 2) / (4 * D E)))) ∂(μ X)|}) atTop (𝓝 0) := by
+  intro H ψ μ ⟨p1, p2⟩ Φ hΦ hB ε hε
   rw [← map_signs, embedding_signs.ae_map_iff] at p2
   rw [← map_signs] at p1
   have q1 : AEStronglyMeasurable (fun ω : Config3D => ψ fun x => signVal (ω x)) bernoulliMeasure3D :=
@@ -280,6 +310,24 @@ theorem restated {a b : ℝ} (ha : -6 < a) (hab : a ≤ b) (hb : b < 6) :
   simp only [e3]
   rfl
 
+/-- **The main theorem in Mathlib vocabulary only.** The time evolution is the exponential series of
+`-i T H` in the operator norm. The limit is taken for each packet and each test function separately, in
+probability with respect to the signs. -/
+theorem restated {a b : ℝ} (ha : -6 < a) (hab : a ≤ b) (hb : b < 6) :
+    ∃ u v : ℝ, -6 < u ∧ u < a ∧ b < v ∧ v < 6 ∧ ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∀ σ : ℝ, 0 < σ → σ < σ₀ →
+      ∃ D : ℝ → ℝ, Measurable D ∧ (∀ E, 0 < D E) ∧
+        ∀ H ψ μ, IsPacket σ u v H ψ μ →
+          ∀ Φ : (Fin 3 → ℝ) → ℝ, Continuous Φ → (∃ B, ∀ y, |Φ y| ≤ B) → ∀ ε : ℝ, 0 < ε →
+            Tendsto (fun T : ℝ => signs {X | ε ≤
+              |(∑' x : Fin 3 → ℤ, ‖NormedSpace.exp ((-(Complex.I * (T : ℂ))) • H X) (ψ X) x‖ ^ 2 *
+                  Φ (fun i => (x i : ℝ) / √T)) -
+                ∫ E, (∫ y : Fin 3 → ℝ, Φ y * ((4 * Real.pi * D E) ^ (-(3 / 2) : ℝ) *
+                  Real.exp (-(∑ i, y i ^ 2) / (4 * D E)))) ∂(μ X)|}) atTop (𝓝 0) := by
+  obtain ⟨u, v, h1, h2, h3, h4, σ₀, h5, h⟩ := DiffuSketch.diffusion_main a b ha hab hb
+  refine ⟨u, v, h1, h2, h3, h4, σ₀, h5, fun σ g1 g2 => ?_⟩
+  obtain ⟨D, d1, d2, d3⟩ := h σ g1 g2
+  exact ⟨D, d1, d2, law_of_diffuses d3⟩
+
 /-- Not vacuous: for small disorder every window in `(-6, 6)` contains a packet of norm one. -/
 theorem restated_witness {u v : ℝ} (hu : -6 < u) (huv : u < v) (hv : v < 6) :
     ∃ σ₁ : ℝ, 0 < σ₁ ∧ ∀ σ : ℝ, 0 < σ → σ < σ₁ →
@@ -299,16 +347,176 @@ theorem restated_witness {u v : ℝ} (hu : -6 < u) (huv : u < v) (hv : v < 6) :
     simp only [unsign_signVal]
     exact p4
 
+section Exact
+
+open Anderson3D.Exact Anderson3D.Corollary
+
+theorem fn_eq (F : ℝ → ℂ) (σ : ℝ) (ω : Config3D) : fn F (ham3D σ ω) = cfcC F (ham3D σ ω) := rfl
+
+lemma ae_ham {σ : ℝ} {H : ((Fin 3 → ℤ) → ℝ) → L2 →L[ℂ] L2} (hH : ∀ᵐ X ∂signs, IsAnderson σ X (H X)) :
+    ∀ᵐ ω ∂bernoulliMeasure3D, H (fun x => signVal (ω x)) = ham3D σ ω := by
+  rw [← map_signs, embedding_signs.ae_map_iff] at hH
+  exact hH.mono fun ω h => isAnderson_unique h (isAnderson_ham σ ω)
+
+lemma mem_finSupp {w : L2} (h : {x | w x ≠ 0}.Finite) : w ∈ FinSupp := by
+  have e : w = ∑ x ∈ h.toFinset, w x • siteBasis x := by
+    ext y
+    rw [lp.coeFn_sum, Finset.sum_apply]
+    simp only [lp.coeFn_smul, Pi.smul_apply, siteBasis_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    rw [Finset.sum_ite_eq]
+    by_cases hy : w y = 0
+    · simp [hy]
+    · simp [hy]
+  rw [e]
+  exact Submodule.sum_mem _ fun x _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, rfl⟩)
+
+lemma isVelocity_unique {ℓ : Fin 3 → ℝ} {V : L2 →L[ℂ] L2} (h : IsVelocity ℓ V) : V = vel ℓ := by
+  refine ContinuousLinearMap.ext fun ψ => ?_
+  ext x
+  have e1 : unitStep3D 0 = Pi.single 0 1 := by decide
+  have e2 : unitStep3D 1 = -Pi.single 0 1 := by decide
+  have e3 : unitStep3D 2 = Pi.single 1 1 := by decide
+  have e4 : unitStep3D 3 = -Pi.single 1 1 := by decide
+  have e5 : unitStep3D 4 = Pi.single 2 1 := by decide
+  have e6 : unitStep3D 5 = -Pi.single 2 1 := by decide
+  have l1 : ∀ i : Fin 3, lx ℓ (Pi.single i 1) = ℓ i := fun i => by
+    rw [lx, Finset.sum_eq_single i (fun k _ hk => by rw [Pi.single_eq_of_ne hk, Int.cast_zero, mul_zero])
+      (fun h => absurd (Finset.mem_univ i) h), Pi.single_eq_same, Int.cast_one, mul_one]
+  rw [h ψ x, vel_apply, Fin.sum_univ_six, Fin.sum_univ_three, e1, e2, e3, e4, e5, e6]
+  simp only [lx_neg, l1, sub_neg_eq_add]
+  push_cast
+  ring
+
+lemma green_eq (σ : ℝ) (ω : Config3D) {z : ℂ} (hz : 0 < z.im) : green (ham3D σ ω) z = resolvent3D σ ω z :=
+  Ring.inverse_unit (⟨ham3D σ ω - z • 1, resolvent3D σ ω z, ham3D_sub_smul_mul_resolvent3D σ ω hz,
+    resolvent3D_mul_ham3D_sub_smul σ ω hz⟩ : (L2 →L[ℂ] L2)ˣ)
+
+/-- **Diffusion, exact growth and conductivity in Mathlib vocabulary only**, on every window `(u, v)` with
+`-6 < u < v < 6`, for one deterministic `D` with `0 < D ≤ K` and one density `ρ`:
+
+1. `ρ` is the density of the averaged spectral measure of `δ₀` on the window;
+2. the limit law for every packet, in probability;
+3. for every smooth packet `ψ = ∑ j, F j (H) (w j)`, with fixed vectors `w j` of finite support, the second moment of
+   the position is finite for large times almost surely, and divided by `T` it converges to `6 ∫ D dμ` in the mean;
+4. the averaged conductivity converges to `|ℓ|² ρ D` in `L¹(K', dE)` for compact `K'` in the window. -/
+theorem restated_exact {u v : ℝ} (hu : -6 < u) (huv : u < v) (hv : v < 6) :
+    ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∀ σ : ℝ, 0 < σ → σ < σ₀ →
+      ∃ (D ρ : ℝ → ℝ) (K : ℝ), Measurable D ∧ (∀ E, 0 < D E ∧ D E ≤ K) ∧ Measurable ρ ∧ (∀ E, 0 ≤ ρ E) ∧
+        ∀ H : ((Fin 3 → ℤ) → ℝ) → L2 →L[ℂ] L2, (∀ᵐ X ∂signs, IsAnderson σ X (H X)) →
+          (∀ m : ((Fin 3 → ℤ) → ℝ) → Measure ℝ, (∀ᵐ X ∂signs, IsSpectralMeasure (H X) origin (m X)) →
+            ∀ B : Set ℝ, MeasurableSet B → B ⊆ Ioo u v →
+              ∫⁻ X, m X B ∂signs = ∫⁻ E in B, ENNReal.ofReal (ρ E)) ∧
+          (∀ ψ μ, IsPacket σ u v H ψ μ →
+            ∀ Φ : (Fin 3 → ℝ) → ℝ, Continuous Φ → (∃ B, ∀ y, |Φ y| ≤ B) → ∀ ε : ℝ, 0 < ε →
+              Tendsto (fun T : ℝ => signs {X | ε ≤
+                |(∑' x : Fin 3 → ℤ, ‖NormedSpace.exp ((-(Complex.I * (T : ℂ))) • H X) (ψ X) x‖ ^ 2 *
+                    Φ (fun i => (x i : ℝ) / √T)) -
+                  ∫ E, (∫ y : Fin 3 → ℝ, Φ y * ((4 * Real.pi * D E) ^ (-(3 / 2) : ℝ) *
+                    Real.exp (-(∑ i, y i ^ 2) / (4 * D E)))) ∂(μ X)|}) atTop (𝓝 0)) ∧
+          (∀ (n : ℕ) (F : Fin n → ℝ → ℂ) (w : Fin n → L2) (μ : ((Fin 3 → ℤ) → ℝ) → Measure ℝ),
+            (∀ j, IsSmooth u v (F j)) → (∀ j, {x | w j x ≠ 0}.Finite) →
+            (∀ᵐ X ∂signs, IsSpectralMeasure (H X) (smoothPacket F w (H X)) (μ X)) →
+              (∀ᶠ T : ℝ in atTop, ∀ᵐ X ∂signs, Summable fun x : Fin 3 → ℤ =>
+                ‖NormedSpace.exp ((-(Complex.I * (T : ℂ))) • H X) (smoothPacket F w (H X)) x‖ ^ 2 * ∑ i, (x i : ℝ) ^ 2) ∧
+              Tendsto (fun T : ℝ => ∫⁻ X, ‖T⁻¹ * (∑' x : Fin 3 → ℤ,
+                ‖NormedSpace.exp ((-(Complex.I * (T : ℂ))) • H X) (smoothPacket F w (H X)) x‖ ^ 2 * ∑ i, (x i : ℝ) ^ 2) -
+                  6 * ∫ E, D E ∂(μ X)‖ₑ ∂signs) atTop (𝓝 0)) ∧
+          ∀ (ℓ : Fin 3 → ℝ) (V : L2 →L[ℂ] L2), IsVelocity ℓ V → ∀ K' : Set ℝ, IsCompact K' → K' ⊆ Ioo u v →
+            Tendsto (fun η : ℝ => ∫⁻ E in K', ‖conductivity H V E η - (((∑ i, ℓ i ^ 2) * (ρ E * D E) : ℝ) : ℂ)‖ₑ)
+              (𝓝[>] 0) (𝓝 0) := by
+  obtain ⟨σ₀, h0, h⟩ := exact_diffusion u v hu huv hv
+  refine ⟨σ₀, h0, fun σ g1 g2 => ?_⟩
+  obtain ⟨hac, D, K, d1, d2, d3, ⟨d4, d5⟩, -, -⟩ := h σ g1 g2
+  refine ⟨D, rhoW σ u v, K, d1, d2, (Measure.measurable_rnDeriv _ _).ennreal_toReal, fun _ => ENNReal.toReal_nonneg,
+    fun H hH => ?_⟩
+  have q := ae_ham hH
+  refine ⟨fun m hm B hB hBs => ?_, fun ψ μ hp => law_of_diffuses d3 H ψ μ hp, fun n F w μ hF hw hμ => ?_,
+    fun ℓ V hV K' hK' hs => ?_⟩
+  · rw [← map_signs, embedding_signs.ae_map_iff] at hm
+    rw [← map_signs, embedding_signs.lintegral_map, ← withDensity_apply _ hB, rho_density hac, dosW,
+      Measure.restrict_apply hB, inter_eq_self_of_subset_left hBs, dosMeasure_apply σ 0 hB]
+    refine lintegral_congr_ae ?_
+    filter_upwards [q, hm] with ω e1 e2
+    rw [e1] at e2
+    rw [isSpectral_unique e2 (isSpectral_vectorMeasure σ ω _), ← vectorMeasure_siteBasis]
+    rfl
+  · have hF' : ∀ j, SmoothFilter u v (F j) := fun j => ⟨(hF j).1, (hF j).2.1, (hF j).2.2⟩
+    have hw' : ∀ j, w j ∈ FinSupp := fun j => mem_finSupp (hw j)
+    rw [← map_signs, embedding_signs.ae_map_iff] at hμ
+    have q2 : ∀ᵐ ω ∂bernoulliMeasure3D, H (fun x => signVal (ω x)) = ham3D σ ω ∧
+        smoothPacket F w (ham3D σ ω) = pkt σ F w ω ∧ μ (fun x => signVal (ω x)) = vectorMeasure σ ω (pkt σ F w ω) := by
+      filter_upwards [q, hμ] with ω e1 e2
+      rw [e1] at e2
+      have e3 : smoothPacket F w (ham3D σ ω) = pkt σ F w ω := rfl
+      rw [e3] at e2
+      exact ⟨e1, e3, isSpectral_unique e2 (isSpectral_vectorMeasure σ ω _)⟩
+    constructor
+    · filter_upwards [d4.summable n F w hF' hw'] with T hT
+      rw [← map_signs, embedding_signs.ae_map_iff]
+      filter_upwards [hT, q2] with ω k1 ⟨e1, e2, _⟩
+      rw [e1, e2, ← evol_eq_exp]
+      exact k1
+    · refine (mean_square_limit d4 d2 hF' hw').1.congr fun T => ?_
+      rw [← map_signs, embedding_signs.lintegral_map]
+      refine lintegral_congr_ae ?_
+      filter_upwards [q2] with ω ⟨e1, e2, e3⟩
+      simp only [e1, e2, e3, ← evol_eq_exp]
+      rfl
+  · have hV' := isVelocity_unique hV
+    refine (d5 ℓ K' hK' hs).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with η hη
+    refine lintegral_congr fun E => ?_
+    have hz : 0 < ((E : ℂ) + η * Complex.I).im := by simpa using hη
+    have : conductivity H V E η = kubo σ ℓ E η := by
+      rw [conductivity, kubo, ← map_signs, embedding_signs.integral_map, hV']
+      congr 1
+      refine integral_congr_ae ?_
+      filter_upwards [q] with ω e1
+      have e2 : imGreen (ham3D σ ω) ((E : ℂ) + η * Complex.I) = imRes σ ω (E + η * Complex.I) := by
+        rw [imGreen, green_eq σ ω hz, imRes]
+      simp only [e1, e2]
+      rfl
+    rw [this]
+
+/-- The smooth packet `F(H) δ₀` is not almost surely zero if `F ≠ 0`. So the third part of `restated_exact` is not empty,
+and its limit `6 ∫ D dμ` is positive wherever the packet is not zero. -/
+theorem restated_exact_witness {u v : ℝ} (hu : -6 < u) (huv : u < v) (hv : v < 6) :
+    ∃ σ₁ : ℝ, 0 < σ₁ ∧ ∀ σ : ℝ, 0 < σ → σ < σ₁ → ∀ F : ℝ → ℂ, IsSmooth u v F → F ≠ 0 →
+      ∀ H : ((Fin 3 → ℤ) → ℝ) → L2 →L[ℂ] L2, (∀ᵐ X ∂signs, IsAnderson σ X (H X)) →
+        ¬ ∀ᵐ X ∂signs, fn F (H X) origin = 0 := by
+  obtain ⟨σ₀, h0, h⟩ := exact_diffusion u v hu huv hv
+  refine ⟨σ₀, h0, fun σ g1 g2 F hF hne H hH hz => ?_⟩
+  obtain ⟨-, D, K, d1, d2, -, ⟨d4, -⟩, -, -⟩ := h σ g1 g2
+  have hF' : SmoothFilter u v F := ⟨hF.1, hF.2.1, hF.2.2⟩
+  have p := d4.mean_pos F hF' hne (fun _ => 1) (fun e => one_ne_zero (congrFun e 0))
+  rw [← mean_dos hF' (fun E => (d2 E).1) d1 d4.bdd] at p
+  rw [← map_signs, embedding_signs.ae_map_iff] at hz
+  have : ∫ ω, ∫ E, D E ∂(vectorMeasure σ ω (cfcC F (ham3D σ ω) (siteBasis 0))) ∂bernoulliMeasure3D = 0 := by
+    refine integral_eq_zero_of_ae ?_
+    filter_upwards [ae_ham hH, hz] with ω e1 e2
+    rw [e1] at e2
+    have e3 : cfcC F (ham3D σ ω) (siteBasis 0) = 0 := e2
+    have e4 : vectorMeasure σ ω (0 : Hilb3D) = 0 := by
+      rw [← Measure.measure_univ_eq_zero, vectorMeasure_univ, norm_zero, zero_pow two_ne_zero, ENNReal.ofReal_zero]
+    rw [e3, e4, integral_zero_measure]
+    rfl
+  rw [this, mul_zero] at p
+  exact lt_irrefl _ p
+
+end Exact
+
 end Audit
 
 #print axioms Audit.restated
 #print axioms Audit.restated_witness
+#print axioms Audit.restated_exact
+#print axioms Audit.restated_exact_witness
 
 -- Every constant in the statements, unfolding only `Audit.*` definitions, with its module of origin.
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let mut todo : List Name := [``Audit.restated, ``Audit.restated_witness]
+  let mut todo : List Name := [``Audit.restated, ``Audit.restated_witness, ``Audit.restated_exact, ``Audit.restated_exact_witness]
   let mut seen : NameSet := {}
   let mut mods : NameSet := {}
   let mut bad : Array Name := #[]

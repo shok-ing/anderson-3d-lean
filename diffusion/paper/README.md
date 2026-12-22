@@ -5,7 +5,7 @@
 - `main.pdf`: the paper
 - `*.tex`: its LaTeX source; build it with `pdflatex main.tex`, run three times
 
-Theorem 1.1 is the result that is proved in Lean in the folder above, as `diffusion_main`. Lean does not check the text of the paper. The companion paper on the spectrum is in [`../../spectrum/paper/`](../../spectrum/paper/).
+Theorems 1.1, 1.2, 1.5 and 1.6 are proved in Lean in the folder above, as `diffusion_main`, `diffusion_finite` and `exact_diffusion`. Lean does not check the text of the paper. The companion paper on the spectrum is in [`../../spectrum/paper/`](../../spectrum/paper/).
 
 ## License
 

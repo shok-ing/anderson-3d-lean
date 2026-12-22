@@ -1,0 +1,250 @@
+\section{Density, the chain and the recursion}\label{qd:chainapp}
+
+We bound the right side of \eqref{qd:groupineq} by moments of the present kernel and close the recursion. This proves Theorem~\ref{qd:momA}. A sample and an energy $E$ off the endpoints of cells are fixed until the last subsection. The constants $C$ do not depend on the order
+$p$, on the horizon, on $K_0$ or on $\delta_0$. They may depend on $\sigma$.
+
+\subsection{The chain at a boundary}\label{qd:chaindef}
+
+Let $n$ be a late boundary with clock $\tau=t_n$, and consider a sample in $\mathcal A_n$. Then all active sites are coupled at $n$. Let $D$ be the active set, $\mathsf a_x=|A_x|$, $d_x=\Im r_x$ and $p_x=d_x/\mathsf a_x$ as in Section~\ref{qd:good}. The letter $p$ with a site as index is this vector, and without
+index it is the order of the moment. All three are bounded above and below. The kernel
+\[
+ F_{xy}=\tau\,\mathsf a_x|g_{xy}|^2\mathsf a_y=\mathsf a_xM_n(x,y)\mathsf a_y\qquad(x,y\in D)
+\]
+contains its diagonal. By Ward's identity and $d_x\Im g_{xx}=(1+\tau|r_x|^2)p_x^2$, see the proof of (G2) in Section~\ref{qd:good},
+\begin{equation}\label{qd:chrow}
+ \sum_yF_{xy}p_y=\mathsf a_x\Im g_{xx}=(1+\tau|r_x|^2)\,p_x\le(1+\varepsilon)\,p_x,\qquad\varepsilon=C\tau .
+\end{equation}
+Let $\pi_x=p_x^2$. The \emph{chain} is the Markov matrix
+\begin{equation}\label{qd:chP}
+ P_{xy}=\frac{F_{xy}\,p_y}{(1+\varepsilon)\,p_x}\quad(x\ne y),\qquad P_{xx}=1-\sum_{y\ne x}P_{xy} .
+\end{equation}
+Then $P_{xx}\ge F_{xx}/(1+\varepsilon)$, and $\pi_xP_{xy}=p_xF_{xy}p_y/(1+\varepsilon)$ is symmetric for $x\neq y$. So $P$ is reversible with respect to $\pi$. In general it is not symmetric. By induction
+\begin{equation}\label{qd:chpow}
+ p_x(F^k)_{xy}\,p_y\le(1+\varepsilon)^k\,\pi_x(P^k)_{xy}\qquad(k\ge0).
+\end{equation}
+Write $\langle u,v\rangle_\pi=\sum\pi_xu_xv_x$, $|u|_\pi^2=\langle u,u\rangle_\pi$, $\Pi=\sum\pi_x\le CN$, and $\mathcal E_P(u)=\frac12\sum\pi_xP_{xy}(u_x-u_y)^2$. This is $(1+\varepsilon)^{-1}$ times the form \eqref{qd:dir}.
+
+For a function $v$ on the torus $\Lambda_L$ let $|\nabla v|^2=\sum_x\sum_{e}(v(x+e)-v(x))^2$ with the three unit vectors $e$. Put $b=\theta\tau$ with $\theta=t_0$. Then $c\sigma^2\le\theta\le1$. We use the two bounds \eqref{qd:broad} with this $\theta$. For the present construction, in which the ratio of the clocks is fixed, they are \cite[(5)]{qd:companion}, by Proposition~\ref{qd:construction}.
+
+\begin{lemma}\label{qd:chform}
+For every $v:\Lambda_L\to\mathbb R$ we have $\mathcal E_P(v|_D)\le Cb^{-1}|\nabla v|^2$. For every $u:D\to\mathbb R$ there is $v:\Lambda_L\to\mathbb R$ with $|u-v|_\pi^2+b^{-1}|\nabla v|^2\le C\,\mathcal E_P(u)$.
+\end{lemma}
+
+\begin{proof}
+All forms are finite-dimensional. We have $\mathcal E(u)=\sup_z\{2\langle z,u\rangle-X(z)\}$, where $z$ runs through the neutral charges on $D$ and $X$ is the inverse form. For the first claim use $X(z)\ge cb\Lambda^+(z)$ and
+$2\langle z,v\rangle\le cb\Lambda^+(z)+(cb)^{-1}|\nabla v|^2$. For the second one, by duality of quadratic forms,
+\begin{align*}
+ \inf_v\Bigl\{\sum_{x\in D}(u_x-v_x)^2+b^{-1}|\nabla v|^2\Bigr\}&=\sup_z\bigl\{2\langle z,u\rangle-\|z\|^2-b\Lambda^+(z)\bigr\}\\
+ &\le\sup_z\bigl\{2\langle z,u\rangle-C^{-1}X(z)\bigr\}=C\,\mathcal E(u) ,
+\end{align*}
+by the upper bound in \eqref{qd:broad}. The infimum is attained.
+\end{proof}
+
+\begin{lemma}\label{qd:chpoin}
+If $\tau^{-1/2}\le R\le L$ and $\tau$ is small, then for every $v:\Lambda_L\to\mathbb R$
+\[
+ \sum_xv(x)^2\le C\Bigl(\sum_{x\in D}v(x)^2+R^2|\nabla v|^2\Bigr) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $B$ be the cube of side $\lfloor R\rfloor$, as a set of translations. By Lemma~\ref{qd:late}(v) at least half of $x+B$ is active for each $x$, since $R^3$ is much larger than $\tau^{-1.03}$. If $x+c\in D$, then $v(x)^2\le2v(x+c)^2+2(v(x+c)-v(x))^2$. Sum over these $c\in B$ and over $x$:
+\[
+ \tfrac12|B|\sum_xv(x)^2\le2|B|\sum_{y\in D}v(y)^2+2\sum_{c\in B}\sum_x(v(x+c)-v(x))^2 .
+\]
+The translation by $c$ is a path of at most $3R$ unit steps. By the Cauchy--Schwarz inequality the last inner sum is at most $(3R)^2|\nabla v|^2$.
+\end{proof}
+
+\subsection{Truncated jumps}
+
+Let $f:\Lambda_L\to[0,\infty)$ satisfy $|f(x+e)-f(x)|\le1$ for all unit vectors $e$. Let $0<\alpha\le\frac12$ and
+\begin{equation}\label{qd:chscale}
+ R_*=(\alpha b)^{-1/2}\le L,\qquad a_{xy}=\min\Bigl(1,\frac{|f(x)-f(y)|^2}{R_*^2}\Bigr) .
+\end{equation}
+Then $R_*\ge\tau^{-1/2}$.
+
+\begin{lemma}\label{qd:chjump}
+There is a constant $K_1\ge1$ with $\sum_{x,y}\pi_xP_{xy}\,a_{xy}\,u_x^2\le K_1\bigl(\mathcal E_P(u)+\alpha|u|_\pi^2\bigr)$ for all $u:D\to\mathbb R$.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be the function that Lemma~\ref{qd:chform} gives for $u$. Since $u_x^2\le2(u_x-v_x)^2+2v_x^2$ and $a\le1$, the left side is at most $2|u-v|_\pi^2+2\sum\pi_xP_{xy}a_{xy}v_x^2$, and the first term is at most $C\mathcal E_P(u)$. For $z\in\mathbb N_0$ let
+$\eta_z(s)=\max(0,1-|s-z|)$. For $s,s'\ge0$
+\[
+ \min(1,(s-s')^2)\le2\sum_z(\eta_z(s)-\eta_z(s'))^2,\qquad\sum_z\eta_z(s)^2\le1 .
+\]
+Write $\eta_z$ also for the function $\eta_z(f/R_*)$, and $v_z=v\eta_z$. From $v_x(\eta_z(x)-\eta_z(y))=(v_z(x)-v_z(y))-\eta_z(y)(v_x-v_y)$ we get
+\[
+ \sum_{x,y}\pi_xP_{xy}a_{xy}v_x^2\le C\sum_z\mathcal E_P(v_z)+C\,\mathcal E_P(v)\le\frac Cb\Bigl(\sum_z|\nabla v_z|^2+|\nabla v|^2\Bigr) .
+\]
+At each edge at most four functions $\eta_z$ do not vanish, and they change by at most $1/R_*$. So $\sum_z|\nabla v_z|^2\le C(|\nabla v|^2+R_*^{-2}\sum_xv(x)^2)$. Now $b^{-1}|\nabla v|^2\le C\mathcal E_P(u)$ and $b^{-1}R_*^{-2}=\alpha$. By Lemma~\ref{qd:chpoin} with $R=R_*$
+\[
+ \alpha\sum_xv(x)^2\le C\alpha|v|_\pi^2+Cb^{-1}|\nabla v|^2\le C\alpha|u|_\pi^2+C|u-v|_\pi^2+Cb^{-1}|\nabla v|^2\le C(\alpha|u|_\pi^2+\mathcal E_P(u)) .\qedhere
+\]
+\end{proof}
+
+Both sides of \eqref{qd:broad} are needed. With the upper bound for $\mathcal E$ alone, one step of the chain has the right second moment, but nothing prevents many long steps from the same places.
+
+\subsection{Moments at a geometric time}
+
+Fix $\kappa\in(0,1]$ with $\kappa K_1\le\frac14$. This $\kappa$ has nothing to do with the factor in the rules. A matrix $w\ge0$ on $D\times D$ is called \emph{admissible} if
+\[
+ \bigl|\tfrac12(w_{xy}+w_{yx})-1\bigr|\le\kappa\,a_{xy}\qquad\text{for all }x,y .
+\]
+Let $P^w_{xy}=P_{xy}w_{xy}$.
+
+\begin{lemma}\label{qd:chform2}
+For admissible $w$ and all $u$ we have $|u|_\pi^2-(1-\alpha)\langle u,P^wu\rangle_\pi\ge\frac14\bigl(\mathcal E_P(u)+\alpha|u|_\pi^2\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Since $|u|^2_\pi-\langle u,Pu\rangle_\pi=\mathcal E_P(u)$, the left side equals
+\[
+ \alpha|u|_\pi^2+(1-\alpha)\mathcal E_P(u)-(1-\alpha)\sum_{x,y}\pi_xP_{xy}\bigl(\tfrac12(w_{xy}+w_{yx})-1\bigr)u_xu_y .
+\]
+By $|u_xu_y|\le\frac12(u_x^2+u_y^2)$ and Lemma~\ref{qd:chjump} the last sum is at most $\kappa K_1(\mathcal E_P(u)+\alpha|u|_\pi^2)$ in absolute value. Use $1-\alpha\ge\frac12$.
+\end{proof}
+
+For $g:D\to[0,\infty)$ let $s^w_g=\sum_{n\ge0}(1-\alpha)^n(P^w)^ng$. We first take a partial sum $s$. All terms are nonnegative, so $s\le g+(1-\alpha)P^ws$, and Lemma~\ref{qd:chform2} gives
+\begin{equation}\label{qd:chen}
+ \tfrac14\bigl(\mathcal E_P(s)+\alpha|s|_\pi^2\bigr)\le\langle s,g\rangle_\pi .
+\end{equation}
+
+\begin{lemma}\label{qd:chsum}
+Let $w$ be admissible. The series $s^w_g$ converges, and:
+\begin{enumerate}
+\item $\alpha\,\langle1,s_1^w\rangle_\pi\le4\Pi$;
+\item if $0\le\chi_{xy}=\chi_{yx}\le a_{xy}$ and $v_x=\sum_yP_{xy}\chi_{xy}$, then $\langle v,s_v^w\rangle_\pi\le4K_1\langle1,v\rangle_\pi$;
+\item with $\chi$, $v$ as in \textup{(ii)} and $w=1+\kappa\chi$ one has $\ \alpha^2\sum_{n\ge0}(1-\alpha)^n\bigl(\langle1,(P^w)^n1\rangle_\pi-\Pi\bigr)\le2\kappa\,\langle1,v\rangle_\pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove the bounds for partial sums. This also gives the convergence.
+
+(i) By \eqref{qd:chen} with $g=1$ we have $\frac\alpha4|s|_\pi^2\le|s|_\pi\Pi^{1/2}$, so $|s|_\pi\le4\Pi^{1/2}/\alpha$ and $\langle1,s\rangle_\pi\le4\Pi/\alpha$.
+
+(ii) By the Cauchy--Schwarz inequality, Lemma~\ref{qd:chjump} and \eqref{qd:chen}
+\[
+ \langle s,v\rangle_\pi=\sum\pi_xP_{xy}\chi_{xy}s_x\le\langle1,v\rangle_\pi^{1/2}\Bigl(\sum\pi_xP_{xy}a_{xy}s_x^2\Bigr)^{1/2}\le\langle1,v\rangle_\pi^{1/2}\bigl(4K_1\langle s,v\rangle_\pi\bigr)^{1/2} .
+\]
+
+(iii) The matrix $w=1+\kappa\chi$ is symmetric and admissible, and $P^w1=1+\kappa v$. Hence $(P^w)^n1=1+\kappa\sum_{i<n}(P^w)^iv$. Multiply by $(1-\alpha)^n$ and sum. This gives
+\[
+ \alpha\sum_n(1-\alpha)^n\bigl((P^w)^n1-1\bigr)\le\kappa\,s^w_v,\qquad\text{so}\quad\alpha\,s_1^w\le1+\kappa\,s_v^w .
+\]
+Since $P^w$ is symmetric for $\langle\cdot,\cdot\rangle_\pi$, we have $\langle1,s_v^w\rangle_\pi=\langle s_1^w,v\rangle_\pi$. Therefore the left side in (iii) is at most
+\[
+ \alpha\kappa\langle1,s_v^w\rangle_\pi=\kappa\,\langle\alpha s_1^w,v\rangle_\pi\le\kappa\bigl(\langle1,v\rangle_\pi+\kappa\langle s_v^w,v\rangle_\pi\bigr)\le\kappa(1+4\kappa K_1)\langle1,v\rangle_\pi .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{qd:chmom}
+Let $\mu\ge1$ be an integer with $|f(x)-f(y)|\le2^\mu R_*$ for all $x,y$. For every integer $p\ge2$
+\begin{multline*}
+ \alpha\sum_{n\ge0}(1-\alpha)^n\sum_{x,y}\pi_x(P^n)_{xy}|f(x)-f(y)|^p\\
+ \le(Cp)^p\Bigl(R_*^p\,\Pi+\mu^{p}\alpha^{-1}\sum_{x,y}\pi_xP_{xy}|f(x)-f(y)|^p\Bigr) .
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+Let $Y_0,Y_1,\dots$ be the chain started with the finite measure $\pi$, and $\nu$ an independent time with $\mathbb P(\nu=n)=\alpha(1-\alpha)^n$. Write $\mathbf E$ for the integral with respect to this measure of total mass $\Pi$. The left side is
+$\mathbf E|f(Y_\nu)-f(Y_0)|^p$. We call a step \emph{short} if $|f(x)-f(y)|\le R_*$. Let $U$ be the sum of the increments of $f$ over the short steps up to time $\nu$, and $V$ the sum over the others. Then
+$|f(Y_\nu)-f(Y_0)|^p\le2^{p-1}(|U|^p+|V|^p)$.
+
+\emph{Short steps.} For each sign the matrix $w_{xy}=\exp\bigl(\pm\kappa(f(y)-f(x))R_*^{-1}\mathbf 1\{\text{short}\}\bigr)$ is admissible, since $\cosh s-1\le s^2$ for $|s|\le1$. Lemma~\ref{qd:chsum}(i) says that $\mathbf E\,e^{\pm\kappa U/R_*}\le4\Pi$. So
+$\mathbf E|U|^p\le p!\,(R_*/\kappa)^p\,8\Pi$.
+
+\emph{Long steps.} For $0\le k<\mu$ let $\chi_k$ be the indicator of $2^kR_*<|f(x)-f(y)|\le2^{k+1}R_*$, and $n_k$ the number of steps of this class up to time $\nu$. Then $\chi_k\le a$. Let $\lambda=\log(1+\kappa)\ge\kappa/2$. For integers $n\ge0$ we have $(\lambda n)^p\le p!\,(e^{\lambda n}-1)$, so by
+Lemma~\ref{qd:chsum}(iii)
+\[
+ \mathbf E\,n_k^p\le p!\Bigl(\frac2\kappa\Bigr)^p\,\mathbf E\bigl[(1+\kappa)^{n_k}-1\bigr]\le p!\Bigl(\frac2\kappa\Bigr)^p\frac{2\kappa}\alpha\sum_{x,y}\pi_xP_{xy}\chi_k(x,y) .
+\]
+Since $|V|\le\sum_k2^{k+1}R_*n_k$,
+\[
+ \mathbf E|V|^p\le\mu^{p-1}\sum_k(2^{k+1}R_*)^p\,\mathbf E\,n_k^p\le\mu^{p-1}\,p!\Bigl(\frac4\kappa\Bigr)^p\frac{2\kappa}\alpha\sum_{x,y}\pi_xP_{xy}|f(x)-f(y)|^p .\qedhere
+\]
+\end{proof}
+
+The number $\mu$ is of the order of the logarithm of the volume. It is essential that it occurs only in the second term. A factor $\mu^p$ at $R_*^p$ would give Theorem~\ref{qd:momA} with a constant that depends on $S$, and this would not be sufficient in
+Appendix~\ref{qd:transapp}.
+
+\subsection{The forward bound}
+
+\begin{proposition}\label{qd:fwd}
+There is a constant $C_f$ with the following property. Let $n<n'$ be late boundaries, consider a sample in $\mathcal A_n$, put $\tau=t_n$ and $\alpha=t_{n'}/\tau$, and suppose that $C_f\tau\le\alpha\le\frac12$ and $R_n:=(2/\theta t_{n'})^{1/2}\le L$. Then for every even $p\ge4$
+\begin{equation}\label{qd:fwdeq}
+ R^p\,\mathbf F_{n,\alpha}\le C_f^p\Bigl(R^pN+p^pR_n^pN+(pS)^p\alpha^{-1}R^p\,\mathbf M_n\Bigr) .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expand the potential. Since $F_{xy}=\mathsf a_xM_n(x,y)\mathsf a_y$,
+\[
+ \mathsf a_x\bigl[\Psi_{(1-\alpha)\mathsf a^2}(M_n)\bigr]_{xy}\mathsf a_y=\sum_{k\ge0}(1-\alpha)^k(F^{k+1})_{xy} .
+\]
+Let $\alpha'=\alpha/2$. If $C_f$ is large then $\varepsilon\le\alpha/2$ and $(1-\alpha)(1+\varepsilon)\le1-\alpha'$. By \eqref{qd:chpow}, for every weight $\phi\ge0$
+\[
+ \alpha\sum_{k\ge0}(1-\alpha)^k\sum_{x,y}\phi(x,y)(F^{k+1})_{xy}\le C\,\alpha'\sum_{k\ge0}(1-\alpha')^k\sum_{x,y}\phi(x,y)\,\pi_x(P^k)_{xy} .
+\]
+With $\phi=1$ the right side is $C\Pi$. This is the first term.
+
+For the weight $d(x,y)^p$ let $f$ be one of the six functions
+\[
+ \frac L{2\pi}\Bigl(1+\cos\frac{2\pi x_j}L\Bigr),\qquad\frac L{2\pi}\Bigl(1+\sin\frac{2\pi x_j}L\Bigr)\qquad(j=1,2,3).
+\]
+They are nonnegative and change by at most $1$ along an edge. The distance of two points on a circle is at most $\frac\pi2$ times the length of the chord. Hence $d(x,y)^p\le C^p\sum_f|f(x)-f(y)|^p$, and conversely $|f(x)-f(y)|\le d(x,y)$. Apply Proposition~\ref{qd:chmom} with $\alpha'$ in place
+of $\alpha$. Then $R_*=(\alpha'\theta\tau)^{-1/2}=R_n$. We may take $\mu\le CS$, because the functions are bounded by $L\le4e^{20S}$. In the last term $\pi_xP_{xy}\le CM_n(x,y)$ for $x\ne y$, and $\sum d^pM_n\le R^p\mathbf M_n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{qd:momA}}\label{qd:recproof}
+
+\emph{The good event.} The event $\mathcal G$ will be constructed in Appendix~\ref{qd:maskapp}, see Lemma~\ref{qd:goodev}. Here we use only the following. It does not depend on the energy, $\mathbb P(\mathcal G^c)\le Ct^{9000}$, and on $\mathcal G$ the sample is not discarded, no first trial of a late stage has a count
+alarm, and no site is pending at a late boundary, for all admissible energies. An energy is \emph{admissible} if it is not in a certain finite set. This set does not depend on the sample. It contains the endpoints of the cells of all samples, which are finitely many. From now on
+$E$ is admissible. Let $\mathcal N(E)$ be the event that in some late stage a slot of some first trial violates a prestate bound or an inner test at $E$ before a count alarm. On $\mathcal G\setminus\mathcal N(E)$ no slot of a first
+trial of a late stage is bad, so the sample is alive at $m$. By Lemma~\ref{qd:late}(ii) and a union bound over the stages and tiles,
+\begin{equation}\label{qd:numprob}
+ \mathbb P(\mathcal G\cap\mathcal N(E))\le CS\,N\,\exp\bigl(-c\,t_{j_0}^{-c'}\bigr)\le e^{CS}\exp\bigl(-c\,e^{c'S/100}\bigr) .
+\end{equation}
+
+\emph{A crude bound.} For every sample in $\mathcal A_n$ at a late boundary $n$ with clock $\tau$, for every sample that is not discarded, and for $p\ge4$,
+\begin{equation}\label{qd:momcrude}
+ \sum_{i,l}M(i,l)\,d(i,l)^p\le(Cp)^p\,\tau^{-2p}\,N .
+\end{equation}
+Indeed $M_{il}\le C\tau^{-1}\exp(C\tau^{-.03}-c\tau d(i,l))$, as in the proof of Lemma~\ref{qd:local}, so $M_{il}\le C\tau^{-1}e^{-c\tau d(i,l)/2}$ for $d(i,l)\ge C'\tau^{-1.03}$. The other pairs contribute at most $(C'\tau^{-1.03})^p\,CN$, by the row sums of $M$. The pairs with larger
+distance contribute at most $(p+3)!\,(C/\tau)^{p+4}N$. As $p\ge4$, this is \eqref{qd:momcrude}.
+
+\emph{One group.} Let $4\le p\le K_0S^{1-\delta_0}$ be even. Let $K$ be the least integer with $q^{-(K+1)}>(pS)^{40}$, and $\alpha=q^K$. Then
+\[
+ (pS)^{-40}\le\alpha\le C(pS)^{-40} .
+\]
+Consider the boundaries $m,m-K,m-2K,\dots$ that are not smaller than $j_0$, and let $j$ be the smallest one. For these $n$ let
+\[
+ \mathbf Y_n=t_n^{p/2}R^p\,\mathbb E\bigl[\mathbf 1_{\mathcal A_n}\mathbf M_n\bigr] .
+\]
+Let $n'=n+K$. Proposition~\ref{qd:groupprop} applies, and so does Proposition~\ref{qd:fwd} on the event $\mathcal A_n$, since $\tau\le e^{-S/100}$ is much smaller than $\alpha$, and $R_n\le Ct^{-1/2}\le L$. We have
+\[
+ t_{n'}^{p/2}R_n^p=(2/\theta)^{p/2},\qquad t_{n'}^{p/2}R^p\le1,\qquad t_{n'}^{p/2}=\alpha^{p/2}t_n^{p/2} .
+\]
+The second relation holds because $R=t^{-2u}$ and $t_{n'}\le t^{1/100}$. Multiply \eqref{qd:groupineq} by $t_{n'}^{p/2}R^p$ and insert \eqref{qd:fwdeq}. With a constant $C_1$ that depends on $A_0$, $C_f$ and $\theta$,
+\[
+ \mathbf Y_{n'}\le(C_1p)^pN+\Bigl[(C_1pS)^p\alpha^{p/2-1}+e^{-c_0S}\alpha^{p/2}\Bigr]\mathbf Y_n .
+\]
+For $p\ge4$ we have $\alpha^{p/2-1}\le\alpha^{p/4}$. Moreover $C_1pS\,\alpha^{1/8}\le C(pS)^{-4}\le\frac14$ for large $S$. So the bracket is at most $\frac12\alpha^{p/8}$, and
+\begin{equation}\label{qd:recstep}
+ \mathbf Y_{n'}\le(C_1p)^pN+\tfrac12\,\alpha^{p/8}\,\mathbf Y_n .
+\end{equation}
+This is where $A_0$ has to be fixed before $K_0$ and $\delta_0$: the constant $C_1$ in the first term must not depend on them.
+
+\emph{Iteration.} We get $\mathbf Y_m\le2(C_1p)^pN+(t_m/t_j)^{p/8}\,\mathbf Y_j$. Since $j<j_0+K$ and $t_{j_0}\ge c\,t^{1/100}$, we have $t_j\ge c\,(pS)^{-40}t^{1/100}\ge t^{1/50}$ for large $S$. By \eqref{qd:momcrude} and the bounded rows of $M$, $\mathbf Y_j\le(Cp)^pt_j^{-2p}N$. Finally
+\[
+ (t_m/t_j)^{p/8}\,t_j^{-2p}=\bigl(t\,t_j^{-17}\bigr)^{p/8}\le t^{(1-17/50)p/8}\le1 .
+\]
+So $\mathbf Y_m\le(Cp)^pN$.
+
+\emph{Conclusion.} On $\mathcal A_m$ the sum in \eqref{qd:momAeq} is $t^{p/2}\sum M_m(i,l)d(i,l)^p\le t^{p/2}R^p\mathbf M_m$. So the samples in $\mathcal G\setminus\mathcal N(E)\subset\mathcal A_m$ contribute at most $\mathbf Y_m\le(Cp)^pN$. On $\mathcal G\cap\mathcal N(E)$ we use \eqref{qd:momcrude} at $\tau=t$. By
+\eqref{qd:numprob} the contribution is at most
+\[
+ (Cp)^p\,e^{2pS}\,N\,e^{CS}\exp\bigl(-c\,e^{c'S/100}\bigr)\le(Cp)^pN,
+\]
+if $S$ is large, since $pS\le K_0S^2$. This proves \eqref{qd:momAeq}, for all admissible energies. \qed

@@ -1,0 +1,331 @@
+\section{One slot of a sweep, with weights}\label{qd:slotapp}
+
+This appendix and the next two prove Theorem~\ref{qd:momA}. We use the notation of Subsection~\ref{qd:momstate}. Two late boundaries $n<n'$ are fixed, where
+\begin{equation}\label{qd:slotrange}
+ t_n\le(pS)^{40}\,t_{n'},\qquad\alpha=t_{n'}/t_n .
+\end{equation}
+The stages between them form a group. We consider one of these stages, from a boundary $k$ to $k+1$ with $n\le k<n'$, and write $\tau=t_k$ for its clock.
+The energy $E$ is fixed off the endpoints of cells. The letter $u$ is the exponent $10^{-20}$ of the companion paper, and $a_*$, $\delta$, $\beta_0=10^{-5}$ are its other exponents, where $\beta_0$ is called $\beta$ there. Constants $C$ do not depend on the
+horizon, the stage, $p$ and $S$.
+
+\subsection{The potential}\label{qd:slotpot}
+
+Consider the sweep of the stage, and in it a slot of a first trial. We assume that no site was pending at the beginning of the stage, that no earlier slot of a first trial is bad, that no count alarm has occurred so far, and that the prestate of the present slot satisfies the global prestate bounds. Nothing is assumed about the
+outcome of the present slot. Means over its outcomes are always means over all outcomes at a fixed prestate. So
+all active sites are coupled, and the global prestate bounds and Lemma~\ref{qd:late}(iii) hold.
+
+Put $h=\sqrt\tau\,g$ on the active sites and $M_{il}=|h_{il}|^2$, zero if $i$ or $l$ is not active. In Appendix~\ref{qd:grpapp} the kernel is cut to a box $Q$ around the tile. Therefore we allow that $h$ and $M$ are replaced by $\mathbf 1_Qh\mathbf 1_Q$ and
+$\mathbf 1_QM\mathbf 1_Q$, where $Q$ contains all sites that can be changed in the tile. Without a cut, $Q$ is the whole torus. The bounds
+\begin{equation}\label{qd:slotk}
+ \begin{gathered}
+ |h_{il}|\le C\sqrt\tau,\qquad\sum_lM_{il}\le C,\qquad\sum_lM_{il}^2\le C\tau^{1+\delta},\\
+ \|h\|\le C\tau^{-1/2},\qquad\|\operatorname{diag}(h_{i:})h\|\le\beta_1\le C\tau^{\delta/4}
+ \end{gathered}
+\end{equation}
+hold with and without the cut. The last one is Lemma~\ref{qd:mult}, and it also holds with $\bar h$ in place of $h$ and for the columns, since $h$ is symmetric.
+
+The \emph{mass} $m_i$ is $1$ before the visit of $i$ and $q$ after it. Let $\bar{\mathsf a}_i=|A_i^0|+C\sqrt\tau$ with $A_i^0$ the value at the beginning of the stage, so that $|A_i|\le\bar{\mathsf a}_i\le(1+C\sqrt\tau)|A_i|$ during the sweep. Put
+\begin{equation}\label{qd:slotb}
+ \begin{gathered}
+ \beta=t_{n'}/\tau\in[\alpha,q],\qquad b_i=\bar{\mathsf a}_i^2(m_i-\beta)\ge0,\\
+ \Lambda=(1-Mb)^{-1},\qquad\Psi_b(M)=\Lambda M=M+MbM+\cdots ,
+ \end{gathered}
+\end{equation}
+where $b$ also denotes the diagonal matrix, and $b_i=0$ at sites that are not active. The number $\beta$ is fixed during the sweep. It is at most $q$ since $n'\ge k+1$. We call $\Psi_b(M)$ the \emph{potential}. It is what \eqref{qd:grouprec} would give at the end of the group. The visit of a site $x$ lowers $b_x$ by
+\[
+ \theta_x=(1-q)\,\bar{\mathsf a}_x^2 .
+\]
+
+\begin{lemma}\label{qd:slotcon}
+Let $v_i=\Im r_i/|A_i|^2$ at active sites and $v_i=1$ elsewhere. Then $C^{-1}\le v_i\le C$, and if $C\tau^{a_*}\le\beta$ then $Mbv\le(1-\beta/2)v$. The matrices $\Lambda$, $\Psi_b(M)$ and $P=b\Lambda$ are nonnegative, $P$ and $\Psi_b(M)$ are symmetric, and all
+their row and column sums are at most $C/\beta$.
+\end{lemma}
+
+\begin{proof}
+By Ward's identity and the bound for $U$, as in the proof of Lemma~\ref{qd:extbound}, $\sum_lM_{il}m_l\Im r_l\le(1+C\tau^{a_*})v_i$. Since $m-\beta\le(1-\beta)m$ for $m\le1$,
+\[
+ \sum_lM_{il}b_lv_l=\sum_lM_{il}\frac{\bar{\mathsf a}_l^2}{|A_l|^2}(m_l-\beta)\Im r_l\le(1+C\sqrt\tau)(1-\beta)(1+C\tau^{a_*})v_i\le(1-\beta/2)v_i .
+\]
+So $(Mb)^nv\le(1-\beta/2)^nv$, and the Neumann series of $\Lambda$ converges, with row sums at most $C/\beta$. The matrices $\Psi_b(M)=\sum_n(Mb)^nM$ and $P=\sum_nb(Mb)^n$ are symmetric. Their row sums are at most $C/\beta$, hence also the column sums. Finally
+$\Lambda=1+MP$, so the column sums of $\Lambda$ are at most $1+C\cdot C/\beta$.
+\end{proof}
+
+\subsection{Weights}\label{qd:slotw}
+
+Let $R=t^{-2u}$, one number for the whole horizon, let $d$ be the $\ell^1$ distance on the torus, and
+\[
+ \varrho(i,l)=1+\bigl(d(i,l)/R\bigr)^p .
+\]
+Then $\varrho\ge1$ is symmetric and $\varrho(i,l)\le2^p(\varrho(i,k)+\varrho(k,l))$. If $i,l$ have distance at most $CR$ then $\varrho(i,l)\le C^p$. Put
+\begin{equation}\label{qd:slotD}
+ \mathcal D=|Q|+\sum_{i,l}\varrho(i,l)M_{il},\qquad\Xi=A\,(4p/\beta)^{4p} ,
+\end{equation}
+with a constant $A$ that is chosen large in terms of the constants $C$. A power $\Xi^c$ with an absolute exponent $c$ is called \emph{mild}, and so is every quantity that is bounded by it. Factors $C^p$ are mild, with an exponent that does not depend on $C$: if $4p\ge C$ then $C^p\le(4p)^{4p}$, and otherwise $C^p$ is bounded and is absorbed by $A$. In the
+applications $p\le K_0S^{1-\delta_0}$, $\beta\ge(pS)^{-40}$ and $\tau\le e^{-S/100}$. Then
+\begin{equation}\label{qd:mildsmall}
+ \log\Xi\le C(K_0,\delta_0)\,S^{1-\delta_0/2} ,
+\end{equation}
+so every mild factor is smaller than every fixed negative power of $\tau$, if $S$ is large.
+
+We say that a nonnegative matrix $X$ is \emph{of class $K$} if its row and column sums are at most $K$ and $\sum\varrho X\le K\mathcal D$. If $X,Y$ are of classes $K$ and $K'$, then $XY$ is of class $2^{p+1}KK'$, by the inequality for
+$\varrho$ above. The kernel $M$ is of class $C$, so $M+M^2$ is of mild class.
+
+\begin{lemma}\label{qd:slotres}
+The matrix $\Lambda_Q=\mathbf 1_Q\Lambda\mathbf 1_Q$ is of mild class.
+\end{lemma}
+
+\begin{proof}
+Only the weighted sum is in question. We have $\sum\varrho\Lambda_Q\le\sum\Lambda_Q+\sum(d/R)^p\Lambda$, and the first sum is at most $|Q|\,C/\beta$. For the second expand $\Lambda=\sum_n(Mb)^n$. The term $n=0$ vanishes. On a path of $n$ edges with lengths $\ell_1,\dots,\ell_n$ we use
+$(\ell_1+\dots+\ell_n)^p\le n^{p-1}\sum\ell_j^p$. By the proof of Lemma~\ref{qd:slotcon} the row sums of $(Mb)^j$ are at most $C(1-\beta/2)^j$, and so are the column sums, since $(Mb)^j$ is the transpose of $b(Mb)^{j-1}M$ for $j\ge1$. Hence
+\[
+ \sum\Bigl(\frac dR\Bigr)^p\Lambda\le\sum_{n\ge1}n^{p-1}\cdot n\,C\Bigl(1-\frac\beta2\Bigr)^{n-1}\sum_{i,l}\Bigl(\frac{d(i,l)}R\Bigr)^pM_{il}b_l\le C\,p!\,\Bigl(\frac2\beta\Bigr)^{p+1}\mathcal D ,
+\]
+because $\sum_{n\ge0}(n+1)^pr^n\le p!\,(1-r)^{-p-1}$. The factor is at most $\Xi$.
+\end{proof}
+
+The convexity factor $n^{p-1}$ is important. An estimate with $C^n$ in its place would not converge.
+
+A weight that couples the two ends of a product cannot be carried through a signed sum. We therefore replace $\varrho$ by a sum of products.
+
+\begin{lemma}[Cuts]\label{qd:cuts}
+There are finitely many \emph{cuts} $e$, each with a number $w_e\ge0$, indicator functions $\varphi_e,\psi_e$ of sets of sites, and a set $S_e$ of sites, such that with $\varrho_*(a,b)=\sum_ew_e\varphi_e(a)\psi_e(b)$ and $C_p=C\cdot10^p$
+\begin{equation}\label{qd:cutcomp}
+ C_p^{-1}\varrho\le\varrho_*\le C_p\varrho ,
+\end{equation}
+\begin{equation}\label{qd:cutdec}
+ \sum_{e:\,x\notin S_e}w_e\varphi_e(a)\le C_p\,\varrho(a,x),\qquad\sum_{e:\,x\in S_e}w_e\psi_e(b)\le C_p\,\varrho(x,b)
+\end{equation}
+for all sites $a,b,x$.
+\end{lemma}
+
+\begin{proof}
+One cut is trivial: $w=1$, $\varphi=\psi=1$, and $S$ is the whole torus. The others are indexed by a scale $s_k=2^kR$, $0\le k<n_0$, and a site $z$. Let $V_k$ be the number of sites in a ball of radius $s_k$, and put
+\[
+ w=2^{kp}/V_k,\quad\varphi(a)=\mathbf 1\{d(z,a)\le s_k\},\quad\psi(b)=\mathbf 1\{d(z,b)\ge4s_k\},\quad S=\{x:d(z,x)\le2s_k\} .
+\]
+Here $n_0$ is chosen such that all distances on the torus are less than $5\cdot2^{n_0}R$. A ball of radius $2s_k$ has at most $CV_k$ sites.
+
+If the cut $(k,z)$ contributes to $\varrho_*(a,b)$, then $d(a,b)\ge3s_k$. For fixed $k$ the weights of the possible $z$ add up to at most $2^{kp}$. The sum over the $k$ with $2^k\le d(a,b)/3R$ is at most $2(d(a,b)/R)^p$. This is the upper bound in \eqref{qd:cutcomp}. For the
+lower bound the trivial cut suffices if $d(a,b)<5R$. Otherwise let $k<n_0$ be maximal with $5s_k\le d(a,b)$. Then $d(a,b)<10s_k$, and all $z$ with $d(z,a)\le s_k$ contribute. Their total is $2^{kp}\ge(d(a,b)/10R)^p$.
+
+If $x\notin S_e$ and $\varphi_e(a)=1$, then $d(a,x)>s_k$ and $z$ is in the ball of radius $s_k$ about $a$. If $x\in S_e$ and $\psi_e(b)=1$ for a nontrivial cut, then $d(x,b)\ge2s_k$ and $z$ is in the ball of radius $2s_k$ about $x$. Sum as before. The trivial cut adds $1$ to the second
+sum.
+\end{proof}
+
+The upper bounds remain true if $\varphi_e$ and $\psi_e$ are multiplied by functions $\omega,\omega'$ of the site with values in $[0,1]$. We allow this in the following, so $\varrho_*$ may be $\omega(a)\omega'(b)\sum_ew_e\varphi_e(a)\psi_e(b)$. Only the operator bound in the proof of
+Lemma~\ref{qd:first} uses the lower bound in \eqref{qd:cutcomp}, and there the original cuts are taken.
+
+For a function $f\ge0$ and a matrix $X\ge0$ write $(fX)(x)=\sum_af(a)X_{ax}$.
+
+\begin{lemma}\label{qd:decouple}
+Let $X,Y$ be of classes $K$ and $K'$, and let $\nu,\nu'$ be shifts of the torus by at most $R$. Then
+\begin{gather*}
+ \sum_x\sum_ew_e\,(\varphi_eX)(x+\nu)\,(\psi_eY)(x+\nu')\le C^pKK'\mathcal D ,\\
+ \sum_x\sum_{e:\,x\notin S_e}w_e(\varphi_eX)(x)\le C_pK\mathcal D,\qquad\sum_x\sum_{e:\,x\in S_e}w_e(\psi_eY)(x)\le C_pK'\mathcal D .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+In the first sum $\sum_ew_e\varphi_e(a)\psi_e(b)\le C_p\varrho(a,b)\le C^p(\varrho(a,x+\nu)+\varrho(x+\nu',b))$, because $\varrho\ge1$ and $\varrho(x+\nu,x+\nu')\le C^p$. Sum the factor without weight first, by its column sums, and then the factor with weight. The other two bounds follow
+from \eqref{qd:cutdec}.
+\end{proof}
+
+\subsection{The exact change of the potential in one slot}\label{qd:slotexact}
+
+Let $x$ be the site of the slot. The slot has random outcomes. For a given outcome let $W$ be the set of sites that are lost, let $h'$ be the new matrix on the survivors, and $M'$ the new kernel, $M'_{il}=|h'_{il}|^2$ for survivors and zero otherwise. Either $W$ is empty, or
+$x\in W$. All lost sites have the form $x+\nu$ with $\nu$ in a set $G$ of at most $N_0\le C\tau^{-3u}$ shifts of length at most $R$. On survivors, by \eqref{qd:slot},
+\begin{equation}\label{qd:slotupd}
+ h'_{il}=h_{il}-\sum_{\nu,\nu'\in G}c_{\nu\nu'}\,h_{i,x+\nu}\,h_{x+\nu',l} .
+\end{equation}
+There are two kinds of count alarm. If a single exploration would have more than $B$ centers, there is no numerical action, and we put $c=0$ and $W=\{x\}$, as in Section~\ref{qd:sweep}. If more than $B$ centers of the trial lie in one ball of radius $10\tau^{-\chi}$, the outcome keeps its
+coefficients and its lost sites, as in \cite[Section 7]{qd:companion}. The run stops after both. In all cases an exploration with a numerical action has at most $B$ centers.
+
+Let $\theta=\theta_x$, $\hat\theta=\theta/(1-\theta M_{xx})$ and
+\[
+ M^\circ=M+\hat\theta\,M_{:x}M_{x:},\qquad N=\begin{cases}M'&\text{on pairs of survivors,}\\M^\circ&\text{on pairs with a lost site,}\end{cases}
+\]
+\begin{equation}\label{qd:jump}
+ J=N-\frac{\theta\,N_{:x}N_{x:}}{1+\theta N_{xx}}-M .
+\end{equation}
+The matrix $J$ is called the \emph{jump}. It is symmetric and vanishes off $Q\times Q$.
+
+\begin{lemma}\label{qd:jumprow}
+Let $\epsilon_0=C\tau^{\beta_0u}$. For each survivor $i$ and each outcome
+\begin{equation}\label{qd:gain}
+ \sum_{\nu,\nu'}|c_{\nu\nu'}|\bigl(|h_{i,x+\nu}|+|h_{i,x+\nu'}|\bigr)\le\epsilon_0 .
+\end{equation}
+The absolute row and column sums of $J$ are at most $C\epsilon_0$.
+\end{lemma}
+
+\begin{proof}
+If $W=\emptyset$ then only $c_{00}$ is present, and $|c_{00}|\le C$ on a step without reversal at a late stage \cite[Section 7]{qd:companion}. Suppose there is a reversal. For two centers $|c_{\nu\nu'}|\le C\tau^{-1/2}$, there are boundedly many such pairs, and
+the complete ball of radius $\tau^{-u}$ about each center has been removed. So by the entry bound \cite[(26)]{qd:companion} a survivor $i$ has $|h_{i,x+\nu}|\le C\tau^{1/2+\beta_0u}$. All other coefficients are at most $CN_0^2$ \cite[Section 7, after (29)]{qd:companion}, and there are at most $N_0^2$ of them, which costs $CN_0^4\sqrt\tau$. This proves \eqref{qd:gain}.
+
+For a survivor $i$ the row of $h'-h$ has $\ell^2$ norm at most $C\epsilon_0$, by \eqref{qd:gain} and the bound for the rows of $h$. By the Cauchy--Schwarz inequality the row of $|h'|^2-|h|^2$ on survivors has $\ell^1$ norm at most $C\epsilon_0$. The terms with $\theta$ and $\hat\theta$ have rows
+at most $C\tau$, since $M_{ix}\le C\tau$.
+\end{proof}
+
+\begin{proposition}\label{qd:slotchange}
+Suppose that $\Xi\,\epsilon_0\le1$. Let $0\le b'\le b-\theta\mathbf 1_{\{x\}}$. For each outcome there is a matrix $Z$ whose absolute row and column sums are at most $C/\beta$, such that entrywise
+\begin{equation}\label{qd:slotineq}
+ \Psi_{b'}(M')-\Psi_b(M)\le\Lambda\,(J+JZJ)\,\Lambda^{\mathsf T}=\Lambda_Q\,(J+JZJ)\,\Lambda_Q^{\mathsf T} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $b^-=b-\theta\mathbf 1_{\{x\}}$. This is nonnegative, since $x$ has mass $1$ and $\beta\le q$. The matrix $N$ is nonnegative and differs from $M$ by a matrix with rows at most $C\epsilon_0$. By Lemma~\ref{qd:slotcon} and the size of $\epsilon_0$ we have $Nb^-v\le(1-\beta/4)v$. All terms of the
+Neumann series are nonnegative and $M'\le N$, $b'\le b^-$. So $\Psi_{b'}(M')\le\Psi_{b^-}(N)$.
+
+\emph{The pivot.} We claim that $\Psi_{b^-}(N)=\Psi_b(M+J)$. If $N$ is invertible, then by the formula for a perturbation of rank one $M+J=(N^{-1}+\theta\,e_xe_x^{\mathsf T})^{-1}$, and with $\Psi_b(K)=(K^{-1}-b)^{-1}$ both sides are equal to $(N^{-1}+\theta e_xe_x^{\mathsf T}-b)^{-1}$. Both sides are rational functions of the entries of $N$ that are
+regular at the matrices in question. So the identity holds in general.
+
+\emph{Two terms.} With $K=M+J$ we have $1-Kb=(1-Mb)(1-\Lambda Jb)$. From this and $\Lambda^{\mathsf T}=1+b\Lambda M$ one checks that
+\[
+ \Psi_b(M+J)=\Psi_b(M)+(1-\Lambda Jb)^{-1}\Lambda J\,\Lambda^{\mathsf T} ,
+\]
+by multiplication with $1-\Lambda Jb$ from the left. Moreover $(1-\Lambda Jb)^{-1}\Lambda J=\Lambda(J+JPJ+JPJPJ+\cdots)=\Lambda(J+JZJ)$ with $Z=P+PJP+\cdots$. By Lemmas~\ref{qd:slotcon} and~\ref{qd:jumprow} the series converges, and $Z$ has absolute row and column sums at most $2C/\beta$. Since
+$J$ vanishes off $Q\times Q$, and $\Lambda_{ai}=0$ for $a\notin Q$, $i\in Q$, we may replace $\Lambda$ by $\Lambda_Q$.
+\end{proof}
+
+The expansion stops after two terms at the price of a factor $Z$ that depends on the outcome and has no useful structure. The bounds below use only its row and column sums.
+
+\subsection{The form of the jump}\label{qd:slotform}
+
+Let $\mathcal J_{il}=M'_{il}-M^\circ_{il}$ for survivors $i,l$, and $\mathcal J_{il}=0$ otherwise. This is the record \eqref{qd:record}, up to the replacement of $|A_x|$ by $\bar{\mathsf a}_x$.
+
+\begin{lemma}\label{qd:jumpform}
+We have $|J_{il}-\mathcal J_{il}|\le C\sqrt\tau\,M_{ix}M_{xl}$ for all $i,l$. For survivors
+\begin{equation}\label{qd:recform}
+ \mathcal J_{il}=-2\Re\sum c_{\nu\nu'}h_{i,x+\nu}h_{x+\nu',l}\overline{h_{il}}+\sum c_{\nu\nu'}\overline{c_{\mu\mu'}}\,h_{i,x+\nu}\overline{h_{i,x+\mu}}\,h_{x+\nu',l}\overline{h_{x+\mu',l}}-\hat\theta M_{ix}M_{xl} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The second statement is \eqref{qd:recexp}. The operation $N\mapsto N-\theta N_{:x}N_{x:}/(1+\theta N_{xx})$ maps $M^\circ$ to $M$. If $x\in W$, then $N$ and $M^\circ$ have the same column at $x$, so $J=N-M^\circ=\mathcal J$. If $x\notin W$, then nothing is lost, $h'_{ix}=h_{ix}(1-c_{00}h_{xx})$, and
+$|\mathcal J_{ix}|\le C\sqrt\tau\,M_{ix}$ because $|c_{00}|\le C$ and $|h_{xx}|\le C\sqrt\tau$. The column of $N$ at $x$ is that of $M^\circ$ times $1+O(\sqrt\tau)$. This gives the bound.
+\end{proof}
+
+A mean over all outcomes at $x$ is written $\mathbb E_x$. For the coefficients we use \eqref{qd:coef}, which is about the single update, together with the bounds after it for the difference between the outcome and the single update. The bound for $\mathbb P_x(W\ne\emptyset)$ is in
+\cite[Section 7, after (30)]{qd:companion}. Since $\hat\theta-(1-q)|A_x|^2=O(\sqrt\tau)$ we have
+\begin{equation}\label{qd:slotmom}
+ \begin{gathered}
+ |\mathbb E_xc_{00}|\le C\tau^{1/2+a_*},\qquad|\mathbb E_x|c_{00}|^2-\hat\theta|\le C\tau^{a_*},\qquad\mathbb E_x|c_{00}|^2\le C ,\\
+ |\mathbb E_xc_{\nu\nu'}|\le CN_0^6\tau^{1-4a},\qquad\mathbb E_x|c_{\nu\nu'}|^2\le CN_0^6\tau^{1-4a}\qquad((\nu,\nu')\ne(0,0)),\\
+ |\mathbb E_xc_{\nu\nu'}\overline{c_{\mu\mu'}}|\le CN_0^6\tau^{1/2-4a}\quad\text{if one of the pairs is not }(0,0),\qquad\mathbb P_x(W\ne\emptyset)\le C\tau^{1-2a} .
+ \end{gathered}
+\end{equation}
+
+\subsection{The first order}
+
+For a cut $e$ let $f_e=\varphi_e\Lambda_Q$ and $g_e=\psi_e\Lambda_Q$, functions of a site. For a matrix $T$ on the sites
+\begin{equation}\label{qd:cutsum}
+ \mathcal L(T):=\sum_{a,b}\varrho_*(a,b)\bigl(\Lambda_QT\Lambda_Q^{\mathsf T}\bigr)_{ab}=\sum_ew_e\sum_{i,l}f_e(i)\,T_{il}\,g_e(l) .
+\end{equation}
+
+\begin{lemma}\label{qd:first}
+Let $\mathsf X$ be any set of sites that may be next in the order. Then
+\[
+ \mathcal L\Bigl(\sum_{x\in\mathsf X}\mathbb E_xJ\Bigr)\le\Xi^c\,\tau^{a_*}\,\mathcal D .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal J$ as the right side of \eqref{qd:recform} on all pairs minus the same expression on pairs with a lost site. We bound four contributions. The number of shifts is at most $N_0^4$ in each sum, and $N_0^{20}\tau^{1/2-4a}\le\tau^{1/4}$.
+
+\emph{(a) Means of the linear terms.} Fix $\nu,\nu'$, let $\omega(x)=\mathbb E_xc_{\nu\nu'}$ for $x\in\mathsf X$ and zero otherwise, and $U_{il}=\sum_x\omega(x)h_{i,x+\nu}h_{x+\nu',l}$. Let $\mu=\|h\|\sup|\omega|$. So $\mu\le C\tau^{a_*}$ for $\nu=\nu'=0$, and $\mu\le CN_0^6\tau^{1/2-4a}$ otherwise. We may take
+$\mu>0$. We claim
+\begin{equation}\label{qd:opclaim}
+ \mathcal L\bigl(|U|\circ|h|\bigr)\le\Xi^c\mu\,\mathcal D ,
+\end{equation}
+with the entrywise product. As $U=h\omega h^{\mathsf T}$ up to shifts, the rows of $U$ have $\ell^2$ norm at most $C\mu$, and so do the columns. Hence the rows and columns of $T=|U|\circ|h|$ have sums at most $C\mu$. By $\varrho_*\le C_p\varrho$ and two applications of the inequality for
+$\varrho$ we have $\varrho_*(a,b)\le C^p(\varrho(a,i)+\varrho(i,l)+\varrho(l,b))$. In the first and the third term the weight is on a factor $\Lambda_Q$, and the other sums are bounded by row sums. They cost a mild factor times $\mu\mathcal D$. The middle term is at most a mild factor
+times $\sum_{i,l}\varrho(i,l)T_{il}$. For this sum we use the lower bound in \eqref{qd:cutcomp} with the original cuts,
+\[
+ \sum_{i,l}\varrho(i,l)T_{il}\le C_p\sum_ew_e\sum_{i,l}\varphi_e(i)\psi_e(l)|U_{il}||h_{il}| .
+\]
+In the sum over $x$ that defines $U$ separate the $x$ with $x+\nu\notin S_e$ from those with $x+\nu\in S_e$, $U=U^{(1)}+U^{(2)}$, where the parts depend on $e$. Then
+$|U||h|\le\mu M+\frac1{2\mu}|U^{(1)}|^2+\frac1{2\mu}|U^{(2)}|^2$. The first term contributes $\mu\sum\varrho_*M\le C_pC\mu\mathcal D$. In the second we drop $\psi_e$ and sum over $l$,
+\[
+ \sum_l|U^{(1)}_{il}|^2\le\|h\|^2\sum_{x+\nu\notin S_e}|\omega(x)|^2M_{i,x+\nu}\le\mu^2\sum_{y\notin S_e}M_{iy} .
+\]
+So the second term contributes at most $\frac\mu2\sum_y\sum_{e:y\notin S_e}w_e(\varphi_eM)(y)\le C^p\mu\mathcal D$, by Lemma~\ref{qd:decouple}. In the third term we drop $\varphi_e$, sum over $i$, and use the other half of the lemma, together with $\varrho(x+\nu,x+\nu')\le C^p$. This proves
+\eqref{qd:opclaim}.
+
+\emph{(b) Means of the quadratic terms.} By \eqref{qd:slotmom} the coefficients have means at most $C\tau^{a_*}$ for the term with four times the site $x$, including $-\hat\theta$, and at most $CN_0^6\tau^{1/2-4a}$ for all others. For the kernels we use
+$|h_{i,x+\nu}h_{i,x+\mu}|\le\frac12(M_{i,x+\nu}+M_{i,x+\mu})$ and the same at $l$. So $\mathcal L$ of the sum over $x$ is at most a sum of terms $\sum_x\sum_ew_e(\varphi_e\Lambda_QM)(x+\cdot)(\psi_e\Lambda_QM)(x+\cdot)$, which are mild multiples of $\mathcal D$ by Lemma~\ref{qd:decouple}.
+
+\emph{(c) The difference $J-\mathcal J$.} By Lemma~\ref{qd:jumpform} this is the same kernel with the coefficient $C\sqrt\tau$.
+
+\emph{(d) Lost sites.} Let $i=x+\mu$ be lost, with $\mu\in G$. By \eqref{qd:slotmom} and $|c|\le C\tau^{-1/2}$ the mean of $\mathbf 1_{W\ne\emptyset}|c_{\nu\nu'}|$ is at most $C\tau^{1/2-2a}$, and with two coefficients or $\hat\theta$ it is at most $C\tau^{-2a}$. In a linear term we use $|h_{i,x+\nu}|\le C\sqrt\tau$ and
+$|h_{x+\nu',l}h_{il}|\le\frac12(M_{x+\nu',l}+M_{il})$. In a quadratic term we use $|h_{i,x+\nu}h_{i,x+\mu'}|\le C\tau$. With $X=\Lambda_Q$ and $Y=\Lambda_QM$ in Lemma~\ref{qd:decouple} the cost is a mild multiple of $N_0^5\tau^{1-2a}\mathcal D$. The case that $l$ is lost is the same.
+\end{proof}
+
+In (a) it is essential that the sum over $x$ is taken before absolute values. We have no useful bound for the norm of the matrix with the entries $|h_{il}|$.
+
+\subsection{The second order}
+
+\begin{lemma}\label{qd:second}
+With $Z$ as in Proposition~\ref{qd:slotchange},
+\[
+ \sum_{x\in\mathsf X}\mathbb E_x\,\bigl|\mathcal L\bigr|(JZJ)\le\Xi^c\bigl(\tau^{\beta_0u}+\tau^{\delta/4}\bigr)\mathcal D ,\qquad
+ |\mathcal L|(T):=\sum_ew_e\Bigl|\sum_{i,l}f_e(i)T_{il}g_e(l)\Bigr| .
+\]
+\end{lemma}
+
+\begin{proof}
+For fixed $e$, $x$ and outcome let $\mathsf p_l=\sum_if_e(i)J_{il}$ and $\mathsf q_k=\sum_mJ_{km}g_e(m)$. The quantity in question is $\sum_{l,k}\mathsf p_lZ_{lk}\mathsf q_k$, and by Schur's test it is at most $\frac C\beta\|\mathsf p\|\,\|\mathsf q\|$. Thus no property of $Z$ other than its row and
+column sums is used. By symmetry $\mathsf q$ has the same form as $\mathsf p$, with $g_e$ in place of $f_e$.
+
+\emph{Pieces.} Let $\hat f=f_e(M+M^2)$. We have
+\begin{equation}\label{qd:linsq}
+ \sum_l\Bigl(\sum_if_e(i)|h_{iy}||h_{lz}||h_{il}|\Bigr)^2\le\hat f(y)\,\hat f(z) ,
+\end{equation}
+because the square is at most $\bigl(\sum_if_e(i)M_{iy}\bigr)\bigl(\sum_if_e(i)M_{il}\bigr)M_{lz}$. Similarly
+\begin{equation}\label{qd:threesq}
+ \sum_l\Bigl(\sum_if_e(i)|h_{iy}||h_{iy'}||h_{lz}|\Bigr)^2\le C\,\hat f(y)\,\hat f(y') .
+\end{equation}
+Decompose $J=\mathcal A+\mathcal R$, where $\mathcal A_{il}=-2\Re\,c_{00}h_{ix}h_{xl}\overline{h_{il}}$ on survivors and zero otherwise. The rest $\mathcal R$ consists of linear terms with $(\nu,\nu')\ne(0,0)$, of quadratic terms, of the pivot term, and of $J-\mathcal J$. In a quadratic term with coefficients
+$c_{\nu\nu'}$ and $\overline{c_{\mu\mu'}}$ we use \eqref{qd:gain} for the survivor $l$ to remove one coefficient together with its entry at $l$. We keep the other coefficient, and we choose it with a pair of shifts different from $(0,0)$ if there is one. What remains has three entries, two at the outer
+index $i$, as in \eqref{qd:threesq}. In the pivot term and in $J-\mathcal J$ we use $|h_{xl}|\le C\sqrt\tau$ once. Therefore
+\[
+ \|\mathsf p\|\le2|c_{00}|\,\hat f(x)+\sum_\kappa\gamma_\kappa\bigl(\hat f(x+\nu_\kappa)\,\hat f(x+\nu'_\kappa)\bigr)^{1/2} ,
+\]
+where the random coefficients $\gamma_\kappa$ of the rest satisfy, by \eqref{qd:slotmom},
+\[
+ \sum_\kappa\bigl(\mathbb E_x\gamma_\kappa^2\bigr)^{1/2}\le C\bigl(\epsilon_0+\sqrt\tau+N_0^{10}\tau^{1/2-2a}\bigr)\le C\tau^{\beta_0u} .
+\]
+The same holds for $\mathsf q$ with $\hat g=g_e(M+M^2)$.
+
+\emph{Pairs with a piece of the rest.} In $\|\mathsf p\|\|\mathsf q\|$ consider a product of two pieces, not both main terms. By the Cauchy--Schwarz inequality the mean of the product of the two coefficients is at most the product of the square roots of their second moments. After summation over the pieces this is at most $C\tau^{\beta_0u}$. The remaining sums
+\[
+ \sum_x\sum_ew_e\bigl(\hat f(x+\cdot)\hat f(x+\cdot)\hat g(x+\cdot)\hat g(x+\cdot)\bigr)^{1/2}
+\]
+are mild multiples of $\mathcal D$ by the inequality between geometric and arithmetic means and Lemma~\ref{qd:decouple}, with $X=Y=\Lambda_Q(M+M^2)$.
+
+\emph{The main pair.} Here $\mathbb E_x|c_{00}|^2$ is of order one, and absolute values are not enough. Suppose first that $x\notin S_e$. We estimate the end with $g_e$ by a signed sum. For a survivor $k$
+\[
+ |(\mathcal Ag_e)_k|\le2|c_{00}||h_{kx}|\,|z_k|,\qquad z_k=\sum_{m\notin W}\overline{h_{km}}\,h_{xm}\,g_e(m) .
+\]
+The vector $(h_{kx}z_k)_k$ is $\operatorname{diag}(h_{:x})\bar h$ applied to $(h_{xm}g_e(m)\mathbf 1_{m\notin W})_m$. By \eqref{qd:slotk} and $0\le g_e\le C/\beta$ its norm is at most $C\beta_1/\beta$. The other end is at most $2|c_{00}|\hat f(x)$ by \eqref{qd:linsq}. So the cuts with $x\notin S_e$ contribute at most
+\[
+ \frac C{\beta^2}\,\beta_1\sum_x\mathbb E_x|c_{00}|^2\sum_{e:\,x\notin S_e}w_e\hat f(x)\le\Xi^c\beta_1\mathcal D
+\]
+by the second bound in Lemma~\ref{qd:decouple}. If $x\in S_e$, the signed sum is taken at the end with $f_e$, and the third bound is used.
+\end{proof}
+
+The cut decides on which side the signed sum is taken. The side with the signed sum loses its profile, and this is allowed exactly because the other profile alone is summable, by \eqref{qd:cutdec}. The mean of $c_{00}^2$ or of $|c_{00}|^2$ is used only through its size.
+
+\subsection{The result for one slot}
+
+\begin{proposition}\label{qd:slotprop}
+There are an absolute exponent $c$ and a constant $A$ in \eqref{qd:slotD} with the following property. Let the slot, the kernel $M$ and the set $\mathsf X$ be as above, and let $\Xi^c\tau^{a_*}\le1$. For $x\in\mathsf X$ let $M^{(x)}$ and $b^{(x)}$ be the kernel and the diagonal after a slot at $x$, with
+$0\le b^{(x)}\le b-\theta_x\mathbf 1_{\{x\}}$. Then
+\begin{equation}\label{qd:slotres1}
+ \sum_{x\in\mathsf X}\mathbb E_x\sum_{a,b}\varrho_*(a,b)\bigl[\Psi_{b^{(x)}}(M^{(x)})-\Psi_b(M)\bigr]_{ab}\le\Xi^c\,\tau^{a_*}\,\mathcal D .
+\end{equation}
+The bound remains true if some of the outcomes are omitted in the first term of the bracket.
+\end{proposition}
+
+\begin{proof}
+Combine Proposition~\ref{qd:slotchange} with Lemmas~\ref{qd:first} and~\ref{qd:second}. The exponent $a_*$ is smaller than $\beta_0u$ and $\delta/4$. Therefore the hypothesis with $c\ge2$ and a large $A$ contains $\Xi\,\epsilon_0\le1$ and $C\tau^{a_*}\le\beta$, which are used there. For the last statement note that $\Psi_{b^{(x)}}(M^{(x)})\ge0$, so to omit outcomes makes the left side smaller.
+\end{proof}

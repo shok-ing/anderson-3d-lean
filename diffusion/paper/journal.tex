@@ -57,6 +57,15 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{assumption}[theorem]{Assumption}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\definecolor{Flag}{HTML}{A03A12}
+\newcommand{\Mark}[1]{{\color{Flag}\sffamily\footnotesize[#1]}}
+\newcommand{\Pending}[1]{\par\smallskip\noindent{\color{Flag}\setlength{\fboxsep}{6pt}\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\sffamily\footnotesize #1}}}\par\smallskip}
+% Equations of the new sections are numbered by section, so that the older numbers stay as they are.
+\newcounter{oldequation}
+\newcommand{\SectionEquations}{\setcounter{oldequation}{\value{equation}}%
+ \renewcommand{\theequation}{\thesection.\arabic{equation}}\renewcommand{\theHequation}{\thesection.\arabic{equation}}\setcounter{equation}{0}}
+\newcommand{\RunningEquations}{\setcounter{equation}{\value{oldequation}}%
+ \renewcommand{\theequation}{\arabic{equation}}\renewcommand{\theHequation}{\arabic{equation}}}
 \providecommand{\TypesetTitle}{\PaperTitle}
 \newcommand{\PaperFront}{%
  \thispagestyle{empty}

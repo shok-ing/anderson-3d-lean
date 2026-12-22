@@ -1,0 +1,162 @@
+\section{The fourth moment}\label{qd:moment}
+
+Theorems~\ref{qd:exact} and~\ref{qd:conduct} follow from what has been proved so far together with a uniform bound for the fourth moment of the position. This section
+states the bound, lists what its proof uses from the construction, and explains the steps. The proofs of Theorems~\ref{qd:momA} to~\ref{qd:momL} are in
+Appendices~\ref{qd:slotapp} to~\ref{qd:timeapp}. The deduction of the two main results is in Section~\ref{qd:growth}, and a reader may go there first.
+
+\subsection{Statements}\label{qd:momstate}
+
+Let $J\subset(-6,6)$ be compact and let $I$ and $w_0$ be as in Proposition~\ref{qd:construction}. In this section and in the
+appendices about the moment we use \emph{one fixed step} $q\in[1-w_0,1)$ and one fixed value of the factor $\kappa$, say $\kappa=1$. No limit of the environment is taken here, so
+the varying step of Section~\ref{qd:horizons} is not needed. The construction with this step is another construction than the good run of Section~\ref{qd:good}. The two need not be compared, because the moment
+bound is finally a statement about the operator $H_\sigma$ on tori and on the lattice, in which the construction does not occur.
+
+For a horizon $m$ write $t=t_m$ for the final clock, $L=L_m$ for the side of the torus, $N=L^3$ and
+\[
+ S=\log(1/t) .
+\]
+By the choice of $L$ in the companion paper $t^{-20}\le L\le2t^{-20}$. We only use $L\le4t^{-20}$. Let $D$ be the final active set, $g$ the final Green matrix on $D$, both at an energy
+$E\in I$, and let $d(\cdot,\cdot)$ be the $\ell^1$ distance on the torus. Let $j_0=j_0(m)$ be the first stage with
+\[
+ \log(1/t_{j_0})\ge S/100 .
+\]
+Then $t_{j_0}\approx t^{1/100}$, and clearings still take place at much later stages. A stage is called \emph{late} if it is at least $j_0$. When $S$ is large, all late clocks are small.
+
+\begin{theorem}[Moments between active sites]\label{qd:momA}
+There is $\sigma_1\in(0,1]$ such that for each fixed $0<\sigma<\sigma_1$ there is a constant $C_A\ge1$ with the following property. For all $K_0>0$ and $\delta_0\in(0,1)$ there is a
+number $S_0$ such that for every horizon with $S\ge S_0$ there are
+\begin{enumerate}
+\item an event $\mathcal G$, which does not depend on the energy, with $\mathbb P(\mathcal G^c)\le Ct^{9000}$, where $C$ does not depend on $m$, $K_0$ and $\delta_0$, namely the event of Lemma~\ref{qd:goodev}, which itself does not depend on $K_0$ and $\delta_0$, and
+\item a finite set of energies, off which
+\begin{equation}\label{qd:momAeq}
+ \mathbb E\Bigl[\mathbf 1_{\mathcal G}\sum_{i,l\in D}t\,|g_{il}|^2\bigl(\sqrt t\,d(i,l)\bigr)^p\Bigr]\le(C_Ap)^{C_Ap}\,N
+\end{equation}
+for every $E\in I$ and every even integer $p$ with $4\le p\le K_0S^{1-\delta_0}$.
+\end{enumerate}
+\end{theorem}
+
+The order of the quantifiers matters. The constant $C_A$ is chosen before $K_0$ and $\delta_0$, and $p$ may grow with the horizon, but more slowly than $S$. There is no factor that depends on $S$ on
+the right side.
+
+\begin{theorem}[All sites of the torus]\label{qd:momB}
+Let $\sigma<\sigma_1$, with $\sigma_1$ decreased if necessary, and let $[c_1,c_2]\subset I$. There is a constant $C$ such that for every horizon with sufficiently small $t$
+\begin{equation}\label{qd:momBeq}
+ \frac1N\,\mathbb E\int_{c_1}^{c_2}\sum_{x,l}t\,\bigl|(H_m-E-\mathrm it)^{-1}_{xl}\bigr|^2\bigl(1+\sqrt t\,d(x,l)\bigr)^4dE\le C ,
+\end{equation}
+where $H_m=-\operatorname{Adj}+\sigma X$ is the operator on the torus with its true independent fair signs, and $x,l$ run through all sites.
+\end{theorem}
+
+The number of stages runs through all large integers. So the final clocks $t_m$ in Theorem~\ref{qd:momB} tend to zero, and $t_m\le Q\,t_{m+1}$ with a constant $Q$.
+
+\begin{theorem}[Lattice, deterministic times]\label{qd:momC}
+Let $\sigma$ be as in Theorem~\ref{qd:momB}, and let $F:\mathbb R\to\mathbb C$ be smooth with compact support in $I$. There are constants $C_F$ and $T_F$ with
+\begin{equation}\label{qd:momCeq}
+ \mathbb E\sum_{x\in\mathbb Z^3}|x|^4\,\bigl|(e^{-\mathrm iTH_\sigma}F(H_\sigma)\delta_0)(x)\bigr|^2\le C_F\,T^2\qquad(T\ge T_F).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Lattice, all small dampings]\label{qd:momL}
+Let $\sigma$ be as in Theorem~\ref{qd:momB}, and let $\mathsf K\subset I$ be compact. There are constants $C$ and $\eta_0>0$ such that for all $0<\eta\le\eta_0$
+\begin{equation}\label{qd:momLeq}
+ \mathbb E\int_{\mathsf K}\sum_{x\in\mathbb Z^3}\eta\,\bigl|\bigl((H_\sigma-E-\mathrm i\eta)^{-1}\delta_0\bigr)(x)\bigr|^2\bigl(\eta|x|^2\bigr)^2dE\le C .
+\end{equation}
+\end{theorem}
+
+The constants depend on $\sigma$. We do not follow this dependence. The filter $F$ in Theorem~\ref{qd:momC} is essential: nothing is said about energies near the band edges.
+
+\subsection{What is used from the construction}\label{qd:momuse}
+
+Fix an energy $E\in I$ off the finite set of energies that are endpoints of cells of any sample. The following lemma collects the facts about late stages. The word \emph{bad} is used as follows. A slot of the first trial of a tile is bad at $E$
+if its prestate violates the global prestate bounds \cite[(26)]{qd:companion} at $E$, if an inner test of the trial fails at $E$ at this slot or before, or if a count alarm occurs at this slot or before.
+By the \emph{history at $E$} before a tile we mean what has been read before it along the branch of the energy $E$. Answers that were read at other energies are not part of it. They may contain the future of a site of the tile.
+
+\begin{lemma}\label{qd:late}
+Let $\sigma$ be small and fixed. There are constants $C,c,c'>0$, independent of the horizon, such that for all horizons with small $t$ and all late stages with clock $\tau$ the following holds.
+\begin{enumerate}
+\item \emph{Quiet stages.} Suppose that at the energy $E$ no site is pending at the beginning of a stage, and that no slot of a first trial of the stage is bad. Then every first trial is
+committed, no site is pending at the end of the stage, all active sites are coupled, and the clearing is void. The stage consists of a sweep of first trials and of at most two exact resets.
+\item \emph{Violations are rare.} Conditionally on a history at $E$ before the tile that occurs on some sample without a prior discard, the probability that some slot of its first trial violates a prestate bound or an inner test at $E$ before a count alarm is at most
+$\exp(-c\tau^{-c'})$.
+\item \emph{Moduli.} During the sweep, before every slot of a first trial that is not bad, and at the end of the sweep if no slot was bad, $\bigl||A_i|-|A_i^0|\bigr|\le C\sqrt\tau$ for every active site $i$, where $A^0_i$ is the value at the beginning of the stage. The bound holds
+for processed and for unprocessed sites.
+\item \emph{Resets.} With $h=\sqrt\tau\,g$, a reset replaces $h$ by a matrix $h'$ on the same sites with $h'-h=h\zeta h'$, where $\zeta$ is diagonal and $\|\zeta\|\le C\tau^{1/2+a_1}$. It changes the numbers $|A_i|$ by at most $C\tau^{a_1}$. Here
+$a_1>0$ depends only on the exponents of the companion paper.
+\item \emph{Density.} In every cube of side $l\le L$ with $l^3\ge16\tau^{-1.03}$ at least half of the sites are active.
+\end{enumerate}
+Items \textup{(iii)} to \textup{(v)} hold for every sample whose history at $E$ before the slot or boundary in question occurs on some sample that has not been discarded before it, if $E$ is off the endpoints of cells.
+\end{lemma}
+
+\begin{proof}
+(i) A site becomes pending by a failed trial, by a provisional conversion near a pending site, or in a clearing. The clearing acts only near pending sites. So none of this occurs. An auxiliary active site is pending at every stage boundary, since it stays pending until it is installed. So without pending sites all active sites are coupled. On a coupled site the first reset changes only $r_i$. By
+the comparison in \cite[Section 8]{qd:companion}, which is used in Section~\ref{qd:sweep} in the same way, a rejection of the first trial at the representative energy implies a bad slot at $E$.
+
+(ii) This is \cite[Proposition 7.1]{qd:companion} together with \cite[Section 8, ``Two implications at a possible crossing'']{qd:companion}, by which a violation of a prestate bound is preceded or accompanied by the failure of an inner test. For the modified rules see
+Proposition~\ref{qd:construction}. The count alarm is the only event in the trial whose probability is a mere power of the clock.
+
+(iii) A site whose sign changes is installed. For a coupled site that survives its update, $A_i'=A_i/(1-\Delta r_i)^2$ with an increment $\Delta$ without change of sign, so $|\Delta|\le C\tau/\sigma$. At an auxiliary site $A_i=\ell_i$ does not change in an update. An unprocessed site has not changed since the
+beginning of the stage, apart from a conversion, which does not occur in a quiet stage and changes $|A_i|$ by $O(\tau^{5000})$ in general. The bound $C\sqrt\tau$ is not the best one, but suffices.
+
+(iv) A reset changes the diagonal of the matrix that is inverted, on active sites, by a real or complex diagonal matrix of norm at most $C\tau\cdot\tau^{s/2}\log(2/\tau)$, by \cite[Lemma 6.1]{qd:companion}. The resolvent identity gives the formula with $\|\zeta\|\le
+C\tau^{1/2+s/2}\log(2/\tau)$. At a coupled site $A_i$ is a smooth function of $a_i$ and $\tau r_i$, and at an auxiliary site $A_i=\ell_i$. A reset
+keeps $a_i$ and $\ell_i$ and changes $r_i$ by at most $C\tau^{s/2}\log(2/\tau)$. Take for $a_1$ any positive number below $s/2$.
+
+(v) As in the proof of \cite[Lemma 3.1]{qd:companion} the terminal sites are contained in the union of families of groups, one family for the sweep and one for the clearing of each stage up to the present one. A group of the family of clock $\tau'$ has at most $M'$ sites, and different groups of one family
+have distance at least $R'$, with $(M',R')=(C\tau'^{-3u},c\tau'^{-\chi})$ or $(C\tau'^{-1-e_h},c\tau'^{-8})$. In a cube of side $l$ there are at most $C(1+l^3/R'^3)$ groups of the family. So the number of terminal sites in the cube is at most
+\[
+ C\sum_{\tau'\ge\tau}\bigl(\tau'^{-3u}+\tau'^{-1-e_h}\bigr)+C\,l^3\sum_{\tau'}\bigl(\tau'^{3\chi-3u}+\tau'^{23-e_h}\bigr) .
+\]
+The second sum is small for small $\sigma$, and the first is at most $C\tau^{-1-e_h}$, which is smaller than $\tau^{-1.03}$ by a power of $\tau$. Since $C\tau^{0.02}$ is small, both terms together are at most $l^3/2$.
+\end{proof}
+
+We also use the decay of $g$ from \cite[Lemma 3.2]{qd:companion}, the broad comparison \eqref{qd:broad} of Dirichlet forms, the bounds \eqref{qd:coef} for the coefficients of one slot, and Lemma~\ref{qd:mult}. The common mask of Appendix~\ref{qd:maskapp} rests on
+the choice of the random signs and on the locality of the rules.
+
+\subsection{Why the order of the moment has to grow}\label{qd:whygrow}
+
+It would be simpler to work with one fixed order, for instance $p=4$ in \eqref{qd:momAeq}. We did not find such an argument, and the following explains the length of the proof.
+
+The passage from Theorem~\ref{qd:momA} to Theorem~\ref{qd:momB} has to add the sites that are terminal at the end. They form clusters. The values of the resolvent at a cluster of diameter $r$ are determined by the values at its active neighbors, through a recursion along one
+coordinate, and this may cost a factor $e^{Cr}$. Clusters have two origins. A cluster that comes from changes of sign alone depends only on the times and places of these changes, which are independent of the true signs. It costs a bounded factor. A cluster that comes from a
+numerical failure depends on the signs in a complicated way, and all that is known is that its probability is at most $\exp(-cr^{\eta})$ with a small exponent $\eta$. This is not enough to pay for $e^{Cr}$.
+
+At the distance $e^\ell/\sqrt t$ clusters of diameter above $r=\ell^{2/\eta}$ are so rare that they may be neglected. For the others the cost $e^{Cr}$ has to be compensated by the decay of the kernel, and a moment of order $p$ yields a decay $e^{-cp\ell}$. So $p$ has to be of the order $r/\ell$. If $r$ is larger than $S$ it may be replaced by $S$: by Lemma~\ref{qd:goodev} and the bound $1/t$ for the entries of the resolvent, the cost
+is never more than a power of $1/t$. The quotient is then at most $S^{1-\eta/2}$. So $p$ has to grow with $S$, but it may grow more slowly than $S$. This is the reason for the range $4\le p\le K_0S^{1-\delta_0}$ and for the insistence on a constant
+$(C_Ap)^{C_Ap}$ in which no other quantity of the horizon occurs.
+
+\subsection{Outline of the proof of Theorem~\ref{qd:momA}}
+
+\emph{A group of stages.} Consider late stages $n<n'$, and let $\alpha=t_{n'}/t_n$. If the comparison \eqref{qd:rec} held without error, its iteration would give
+\begin{equation}\label{qd:grouprec}
+ F_{n'}=\alpha\,\bigl(1-(1-\alpha)F_n\bigr)^{-1}F_n .
+\end{equation}
+The sweep estimate of Section~\ref{qd:sweep} controls the error in a norm on bounded functions, and with a power of the clock. This says nothing about high moments of the distance. We need an inequality for the
+sum of the entries with the weight $\varrho(i,l)=1+(d(i,l)/R)^p$, where $R=t^{-2\cdot10^{-20}}$. Appendix~\ref{qd:slotapp} studies one slot. Its idea is to follow not the kernel but the value that
+\eqref{qd:grouprec} assigns to the present kernel, that is, the final kernel under the idealized dynamics. We call it the \emph{potential}. At a slot of the site $x$ the idealized dynamics are changed only by the actual random displacement minus its idealized version. The change of the potential is an
+explicit matrix whose conditional mean is small. The first order part of the mean is small because the mean displacement of the coefficient is small. The second order part contains the square of the displacement. For most pairs of sites it is small by a cutoff argument, and for the
+remaining ones by the multiplier bound of Lemma~\ref{qd:mult}, applied to a signed sum. Appendix~\ref{qd:grpapp} adds the slots of a tile, the tiles of a sweep, the resets and the stages of a group. The result is Proposition~\ref{qd:groupprop}: the mean of the weighted sum
+of $F_{n'}$ is at most $A_0^p$ times that of the right side of \eqref{qd:grouprec}, up to an error that is exponentially small in $S$, provided that $t_n\le(pS)^{40}t_{n'}$.
+
+\emph{The chain.} The matrix $F_n$ is, up to a small error and after conjugation by the vector $p=(p_x)$, which is bounded above and below, a Markov matrix that is reversible with respect to the weights $p_x^2$. The kernel \eqref{qd:grouprec} is the law of the position of the chain after a random number of steps with a geometric law of mean
+about $1/\alpha$. By the upper bound for the Dirichlet form, a jump of the chain has a second moment of order $1/t_n$. If all jumps were of this size, the position after $1/\alpha$ steps would be at distance $(\alpha t_n)^{-1/2}=t_{n'}^{-1/2}$, with moments of order $p$
+bounded by $(Cp)^{Cp}$. Longer jumps are controlled by the moment of $F_n$ itself. They are rare, and on the new scale $t_{n'}^{-1/2}$ their contribution has the small factor $\alpha^{p/2-1}$. This is carried out in Appendix~\ref{qd:chainapp}. It gives, for the normalized moment
+$Y_n=t_n^{p/2}\,\mathbb E\sum d(i,l)^pF_{n,il}$, taken over the samples without a violation so far, an inequality of the form
+\[
+ Y_{n'}\le(Cp)^{Cp}N+\tfrac12\beta^p\,Y_n ,\qquad\beta^8=\alpha ,
+\]
+if $\alpha^{-1}$ is a suitable power of $pS$. Iteration over the groups from $j_0$ to $m$ forgets the initial value, and Theorem~\ref{qd:momA} follows. The factor $A_0^p$ of each group does no harm, because it is absorbed by the factor $\alpha^{p/8}$, if $S$ is large depending on $A_0$.
+
+\subsection{Outline of the proofs of Theorems~\ref{qd:momB} to~\ref{qd:momL}}
+
+\emph{The mask.} The final active set depends on the energy. Appendix~\ref{qd:maskapp} constructs a random set of sites, the \emph{mask}, that does not depend on the energy and contains all terminal sites, at all energies and all late stages. Its connected components are small: the
+probability that the component of a given site reaches a distance $r$ is at most $r^{-2000003}$, and apart from an event that depends only on the changes of sign it is at most $C\exp(-cr^\eta)$.
+
+\emph{Cross blocks.} Let $P$ be the set of sites off the mask. All these sites are active at all energies. Appendix~\ref{qd:transapp} compares $g$ with the resolvent that has the constant damping $t$ on $P$ and none elsewhere. The two are related by a formula with bounded factors, and
+the difficulty is to control the part of the kernel between two sets at a distance $e^\ell/\sqrt t$. The quantity used is $\log\det(1+Z^*Z)$ for a block $Z$. It is bounded by the square sum of $Z$, it is almost insensitive to perturbations of small rank and to
+multiplication by large factors, and its behavior under analytic continuation in the energy is governed by Jensen's formula. In this way one passes from the energies of the construction to the true resolvent at height $t$. The commutators needed here have an order that grows with $\ell$. Their size is
+controlled by Theorem~\ref{qd:momA} with $p$ of this order.
+
+\emph{All end points.} In the last step the sites of the mask are added. For components that come from changes of sign, one uses that these changes are independent of the signs, so that conditioning on their absence at both end points costs a factor at most $2$. The
+remaining components are so rare that the loss $e^{Cr}$, applied inside the logarithm, is harmless.
+
+\emph{Time and lattice.} Theorem~\ref{qd:momC} follows from Theorem~\ref{qd:momB} by Plancherel's formula in the time variable, commutators with the coordinate functions, and a comparison of the torus with the lattice by polynomial approximation. Here one uses that the side of the torus is at least $t^{-20}$. Theorem~\ref{qd:momL} is the
+same comparison for the resolvent, together with a bound that connects different dampings. See Appendix~\ref{qd:timeapp}.

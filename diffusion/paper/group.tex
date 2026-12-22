@@ -1,0 +1,174 @@
+\section{From one slot to a group of stages}\label{qd:grpapp}
+
+We keep the notation of Appendix~\ref{qd:slotapp}. The slots of a tile, the tiles of a sweep, the resets and the stages of a group are added.
+
+\subsection{Statement}\label{qd:grpstate}
+
+Fix an energy $E\in I$ off the endpoints of cells. For a late stage boundary $n$ let $M_n(i,l)=t_n|g_{il}|^2$ on pairs of active sites and zero otherwise, with $g$ the Green matrix at this boundary, and let $A$ be the moduli with phase at this boundary. For
+$\alpha\in(0,1)$ put
+\[
+ \mathbf M_n=\sum_{i,l}\varrho(i,l)M_n(i,l),\qquad
+ \mathbf F_{n,\alpha}=\alpha\sum_{i,l}\varrho(i,l)\bigl[\Psi_{(1-\alpha)|A|^2}(M_n)\bigr]_{il} .
+\]
+If $n$ and $n+1$ are boundaries, all slots of first trials between them belong to the stage $n$. Let $j_0$ be the first stage with $\log(1/t_{j_0})\ge S/100$. Let $\mathcal A_n$ be the event that
+\begin{itemize}
+\item the history at $E$ before the boundary $n$ also occurs on some sample that is not discarded before $n$,
+\item no site is pending at $E$ at the boundaries $j_0,\dots,n$, and
+\item no slot of a first trial in the stages $j_0,\dots,n-1$ is bad at $E$.
+\end{itemize}
+We say that the sample is \emph{alive} at $n$. This event decreases in $n$. It is determined by the history at $E$, and it contains all samples that are not discarded before $n$ and have the other two properties. A condition on the discard of the sample itself would not be allowed here, since a sample may be discarded because of a
+failure at another energy, and this could change the law of the variables that are unread at $E$. The state at $E$ is a function of the history at $E$. So the bounds of Lemma~\ref{qd:late} hold on $\mathcal A_n$. During a sweep we call a sample alive before (or after) a tile if its history at $E$ up to this moment
+occurs on some sample that is not discarded until then, if $\mathcal A_s$ holds for the stage $s$, and if no slot of a first trial of this stage was bad so far.
+
+\begin{proposition}\label{qd:groupprop}
+There is a constant $A_0\ge1$, which depends only on $\sigma$ and the constants of the construction, with the following property. For all $K_0>0$ and $\delta_0\in(0,1)$ there is $c_0>0$ such that the following holds if $S$ is large. Let $4\le p\le K_0S^{1-\delta_0}$ be even, let
+$j_0\le n<n'\le m$, and suppose that $t_n\le(pS)^{40}t_{n'}$. Then with $\alpha=t_{n'}/t_n$
+\begin{equation}\label{qd:groupineq}
+ \mathbb E\bigl[\mathbf 1_{\mathcal A_{n'}}\mathbf M_{n'}\bigr]\le A_0^p\;\mathbb E\bigl[\mathbf 1_{\mathcal A_n}\mathbf F_{n,\alpha}\bigr]+e^{-c_0S}\Bigl(\mathbb E\bigl[\mathbf 1_{\mathcal A_n}\mathbf M_n\bigr]+N\Bigr) .
+\end{equation}
+\end{proposition}
+
+With $F_n=|A|M_n|A|$ we have $|A|\,\Psi_{(1-\alpha)|A|^2}(M_n)\,|A|=(1-(1-\alpha)F_n)^{-1}F_n$. So, up to bounded factors, $\mathbf F_{n,\alpha}$ is the weighted sum of \eqref{qd:grouprec}.
+The constant $A_0$ is fixed before $K_0$, $\delta_0$ and $S$. This will be used in Appendix~\ref{qd:chainapp}. The factor $A_0^p$ comes from the passage between $\varrho$ and the cuts, which is made only twice for a whole group.
+
+Throughout, $\beta=t_{n'}/\tau$ for the stage with clock $\tau$. We have $\beta\ge\alpha\ge(pS)^{-40}$, so $\Xi$ satisfies \eqref{qd:mildsmall}, and every mild factor times a fixed positive power of $\tau\le e^{-S/100}$ is at most $e^{-cS}$. The number $A$ in \eqref{qd:slotD}
+is fixed. The largest value of $\varrho$ on the torus is at most $e^{CS^2}$, where this one constant $C$ depends on $K_0$, and $N\le e^{CS}$.
+
+\subsection{Locality}
+
+Let $\nu=c_1\beta\tau^3$ with a small constant $c_1$.
+
+\begin{lemma}\label{qd:local}
+Let $M$ and $b$ be the kernel and the diagonal \eqref{qd:slotb} at some state as in Subsection~\ref{qd:slotpot}. Then
+\[
+ \sum_l\Lambda_{al}\,e^{\nu d(a,l)}\le C/\beta,\qquad\sum_l\Psi_b(M)_{al}\,e^{\nu d(a,l)}\le C/\beta .
+\]
+Let $M_1,b_1$ and $M_2,b_2$ be two such pairs, possibly with a cut to a box, and $U$ a set of sites such that $b_1=b_2$ on $U$ and $\sum_{l\in U}|M_1-M_2|(i,l)\le e^{-\tau^{-2}}$ for $i\in U$. If $a$ has distance at least $\tau^{-5}/8$ from all sites that are not in $U$, then
+\begin{equation}\label{qd:localeq}
+ \sum_l\bigl|\Psi_{b_1}(M_1)-\Psi_{b_2}(M_2)\bigr|(a,l)\le\exp(-\tau^{-3/2}) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \cite[Lemmas 3.1 and 3.2]{qd:companion}
+\[
+ M_{il}\le C\tau^{-1}\exp\bigl(C\tau^{-.03}-c\tau d(i,l)\bigr) .
+\]
+Let $M^\nu_{il}=M_{il}e^{\nu d(i,l)}$. For $d(i,l)\le\tau^{-3}$ the additional factor is at most $1+2c_1\beta$. The part of $M^\nu$ with $d(i,l)>\tau^{-3}$ has row sums at most $\exp(-c\tau^{-2})$. With Lemma~\ref{qd:slotcon} we get $M^\nu bv\le(1-\beta/4)v$. Every
+path from $a$ to $l$ has length at least $d(a,l)$. So the two sums of the lemma are at most the row sums of $(1-M^\nu b)^{-1}$ and of $(1-M^\nu b)^{-1}M^\nu$.
+
+For the second part we use, with $\Lambda_1$ the resolvent for $M_1,b_1$,
+\[
+ \Psi_{b_1}(M_1)-\Psi_{b_2}(M_2)=\Lambda_1\bigl[(M_1-M_2)+(M_1b_1-M_2b_2)\Psi_{b_2}(M_2)\bigr] .
+\]
+In row $a$, a pair $(i,l)\in U\times U$ of $M_1-M_2$ contributes the small number. If $i\notin U$ or $l\notin U$, then $d(a,i)+d(i,l)\ge\tau^{-5}/8$, so we gain $\exp(-\nu\tau^{-5}/8)=\exp(-c\beta\tau^{-2})$ from the exponential weights. The powers of $1/\beta$ are mild.
+\end{proof}
+
+For a tile $\mathsf t$ of the stage let $\mathsf C_{\mathsf t}\subset Q_{\mathsf t}$ be the sets of sites at distance at most $\tau^{-5}/4$ and $\tau^{-5}/2$ from the tile. The boxes $Q_{\mathsf t}$ of the tiles of one color are disjoint, by the choice of the colors in the companion paper.
+In the first trial of the tile all changed sites have distance at most $\tau^{-5}/16$ from it. If $i$ and $l$ have distance at least $\tau^{-5}/8$ from the tile, then $M_{il}$ changes by at most $\exp(-c\tau^{-4})e^{-c\tau d(i,l)}$ in the whole trial, because every term in \eqref{qd:slotupd} contains
+two long factors, and $b$ does not change there.
+
+Let $\mathbf Y=\sum\varrho_*\Psi_b(M)$ be the observable on the torus and $\mathbf Y_{\mathsf t}=\sum\varrho_*\Psi_b(\mathbf 1_{Q_{\mathsf t}}M\mathbf 1_{Q_{\mathsf t}})$ the one in the box. Since all terms are nonnegative, $\mathbf Y_{\mathsf t}\le\mathbf Y$. A prime denotes the state at the end of the trial.
+
+\begin{lemma}\label{qd:torusbox}
+If no slot of the first trial is bad, then $\mathbf Y'\le\mathbf Y+(\mathbf Y'_{\mathsf t}-\mathbf Y_{\mathsf t})+e^{-1/\tau}$. If $\mathsf t_1\ne\mathsf t$ is a tile of the same color, then $|\mathbf Y'_{\mathsf t_1}-\mathbf Y_{\mathsf t_1}|\le e^{-1/\tau}$ in the trial of $\mathsf t$.
+\end{lemma}
+
+\begin{proof}
+Compare rows $a$ of the potentials. If $a\in\mathsf C_{\mathsf t}$, then Lemma~\ref{qd:local} with $U=Q_{\mathsf t}$ shows that the rows on the torus and in the box agree up to $\exp(-\tau^{-3/2})$, before and after the trial. If $a\notin\mathsf C_{\mathsf t}$, take for $U$ the sites at distance at least $\tau^{-5}/8$ from the
+tile. Then neither the row on the torus nor that in the box changes by more than this amount. Multiply by the largest weight $e^{CS^2}$ and by $N$. For the second claim the box of $\mathsf t_1$ is contained in this set $U$.
+\end{proof}
+
+\subsection{One tile}
+
+\begin{lemma}\label{qd:tilemean}
+There is an absolute exponent $c$ such that with $\kappa_1=\Xi^c\tau^{a_*}\log(2/\tau)$ the following holds for each tile, conditionally on the history at $E$ before the tile and if the sample is alive before it:
+\[
+ \mathbb E\bigl[\mathbf 1\{\text{no slot of the first trial is bad}\}\,\mathbf Y'\bigm|\text{history}\bigr]\le\mathbf Y+\kappa_1\bigl(\mathbf Y_{\mathsf t}+|Q_{\mathsf t}|\bigr)+e^{-1/\tau} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $n_{\mathsf t}\le C\tau^{-20}$ be the number of slots. Let $z_k$ be the observable $\mathbf Y_{\mathsf t}$ after $k$ slots of the first trial, and zero from the first slot on that is bad. Whether the prestate of a slot violates a bound is known before the slot is drawn. Given the history at $E$ and the first $k$ slots without
+alarm, the next slot is uniform among the $n_{\mathsf t}-k$ remaining ones, and the replies have their product law, as in Section~\ref{qd:sweep}. A slot whose site is no longer active changes nothing. If $z_k$ has been set to zero, or if the prestate of the next slot violates a global bound, then $z_{k+1}=0$ and there is nothing to prove. Otherwise
+Proposition~\ref{qd:slotprop} applies to the box and the set $\mathsf X$ of the active sites of remaining slots. The mean in it is over all outcomes. The outcomes at which the slot is bad, that is, an inner test fails or a count alarm of either kind occurs, are omitted in the first term. This gives
+\[
+ \mathbb E[z_{k+1}\mid\text{past}]\le z_k+\frac{\Xi^c\tau^{a_*}}{n_{\mathsf t}-k}\,\bigl(|Q_{\mathsf t}|+\sum\varrho\,\mathbf 1_{Q_{\mathsf t}}M\mathbf 1_{Q_{\mathsf t}}\bigr)
+ \le z_k+\frac{\Xi^{c'}\tau^{a_*}}{n_{\mathsf t}-k}\,\bigl(z_k+|Q_{\mathsf t}|\bigr),
+\]
+since $\varrho\le C_p\varrho_*$ and a kernel is at most its potential. We iterate this for $\mathbb E z_k+|Q_{\mathsf t}|$. The sum of $1/(n_{\mathsf t}-k)$ is at most $C\log(2/\tau)$, and the exponent in the product
+is less than one. So
+$\mathbb E[z_{n_{\mathsf t}}|\text{history}]\le z_0+\kappa_1(z_0+|Q_{\mathsf t}|)$. Now use the first part of Lemma~\ref{qd:torusbox} on the samples without bad slot, and $\mathbf Y\ge\mathbf Y_{\mathsf t}$ on the others.
+\end{proof}
+
+The law of the first trial is the unconditioned one. Nothing is assumed about its success. A failure only makes the left side smaller. On a sample that is alive after the tile the first trial is the committed one, by the proof of Lemma~\ref{qd:late}(i).
+
+\subsection{One sweep}
+
+\begin{lemma}\label{qd:sweepmean}
+Let $y_0$ and $y_1$ be the means of $\mathbf Y$ at the beginning and at the end of the sweep, over the samples that are alive at that moment. Then $y_1\le y_0+C\,\Xi^c\kappa_1(y_0+N)$.
+\end{lemma}
+
+\begin{proof}
+Take the tiles of one color one after another. By the second part of Lemma~\ref{qd:torusbox}, $\mathbf Y_{\mathsf t}$ just before the tile $\mathsf t$ is at most its value at the beginning of the color plus $Ne^{-1/\tau}$. The potentials of the disjoint boxes live on disjoint blocks and are bounded by the potential of the
+torus. Therefore the sum of $\mathbf Y_{\mathsf t}$ over the color, at the beginning of the color, is at most $\mathbf Y$. The sum of $|Q_{\mathsf t}|$ is at most $N$. Take means in Lemma~\ref{qd:tilemean} and add. The mean over the samples alive changes in one color from $y$ to at most
+$y+\kappa_1(y+N)+CN^2e^{-1/\tau}$, and the last term is smaller than $\kappa_1N$. The number of colors is fixed.
+\end{proof}
+
+\subsection{The end of a stage}
+
+At the end of the sweep all active sites have been visited, so all masses are $q$. Let $M$ be the kernel at the clock $\tau$ at this moment. Pass to the clock $q\tau$. The kernel becomes $qM$, the masses become $1$, the number $\beta$ becomes $\beta/q$, and $b_i=\bar{\mathsf a}_i^2(q-\beta)$ becomes
+$\bar{\mathsf a}_i^2(1-\beta/q)=b_i/q$. The bounds \eqref{qd:slotk} hold at the end of the sweep, between the resets and at the next boundary by (A4) in Appendix~\ref{qd:induction}. Clearly $\Psi_{b/q}(qM)=q\,\Psi_b(M)$. Hence
+\begin{equation}\label{qd:clockinv}
+ \beta\,\Psi_b(M)\quad\text{does not change.}
+\end{equation}
+It remains to insert the resets and the moduli of the next boundary. We work on the whole torus, with $Q$ equal to the torus in \eqref{qd:slotD}.
+
+\begin{lemma}\label{qd:smallchange}
+Let $h$ and $h'$ be symmetric matrices with $h'-h=h\zeta h'$, $\zeta$ diagonal, that satisfy the first four bounds in \eqref{qd:slotk}, and let $\|\zeta\|\le\varepsilon\sqrt\tau$ with $\Xi\varepsilon\le1$. Then the matrix $\bigl||h'_{il}|^2-|h_{il}|^2\bigr|$ is of class $\Xi^c\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Let $T=h\zeta h'$. The rows of $T$ have $\ell^2$ norm at most $\|h'\|\|\zeta\|C\le C\varepsilon$. This gives the row sums. For the weighted sum consider one cut of Lemma~\ref{qd:cuts} and write $T=T^{(1)}+T^{(2)}$, where the middle site is outside $S_e$ in the first part and inside in the second part. Then
+\[
+ \sum_l|T^{(1)}_{il}|^2\le C\varepsilon^2\sum_{x\notin S_e}|h_{ix}|^2,\qquad\sum_i|T^{(2)}_{il}|^2\le C\varepsilon^2\sum_{x\in S_e}|h'_{xl}|^2 .
+\]
+With \eqref{qd:cutdec} we get $\sum\varrho|T|^2\le C^p\varepsilon^2\bigl(\sum\varrho|h|^2+\sum\varrho|h'|^2\bigr)$. Finally
+$\bigl||h'|^2-|h|^2\bigr|\le\varepsilon|h|^2+\frac2\varepsilon|T|^2$. If $A$ is large, this first gives $\sum\varrho|h'|^2\le3\sum\varrho|h|^2$ and then the claim.
+\end{proof}
+
+By Lemma~\ref{qd:late}(iv) each of the at most two resets satisfies the hypothesis with $\varepsilon=C\tau^{a_1}$. For the change of the potential we use
+\begin{equation}\label{qd:potdiff}
+ \Psi_b(M')-\Psi_b(M)=\Lambda'(M'-M)\Lambda^{\mathsf T},\qquad\Psi_{b'}(M)-\Psi_b(M)=\Psi_{b'}(M)\,(b'-b)\,\Psi_b(M),
+\end{equation}
+where $\Lambda'$ is the resolvent for $M'$ and $b$. For the intermediate pairs of a kernel and a diagonal the numbers $|A_i|$ and $\bar{\mathsf a}_i$ agree up to a factor $1+O(\tau^{a_1})$. Since $\tau^{a_1}$ is much smaller than
+$\beta$, the proofs of Lemmas~\ref{qd:slotcon} and~\ref{qd:slotres} apply, and all factors are of mild class. The moduli in $b$ change by at most $C\tau^{a_1}$, by parts (iii) and (iv) of Lemma~\ref{qd:late}. So the total change of $\sum\varrho_*\Psi$ is at most
+$\Xi^c\tau^{a_1}(\sum\varrho M+N)\le\Xi^{c'}\tau^{a_1}(\sum\varrho_*\Psi_b(M)+N)$.
+
+\begin{lemma}\label{qd:stagestep}
+For $n\le s\le n'$ let $\beta_s=t_{n'}/t_s$, let $\bar{\mathsf a}$ be the numbers $|A|+C\sqrt{t_s}$ at the boundary $s$, and
+\[
+ \mathbf y_s=\beta_s\,\mathbb E\Bigl[\mathbf 1_{\mathcal A_s}\sum_{i,l}\varrho_*(i,l)\bigl[\Psi_{(1-\beta_s)\bar{\mathsf a}^2}(M_s)\bigr]_{il}\Bigr] .
+\]
+There is $c>0$ with $\mathbf y_{s+1}\le\mathbf y_s+e^{-cS}(\mathbf y_s+N)$ for $n\le s<n'$, if $S$ is large.
+\end{lemma}
+
+\begin{proof}
+Combine Lemma~\ref{qd:sweepmean}, \eqref{qd:clockinv} and the last estimate. The factors $\beta_s$ and $1/\beta_s$ are mild, and $\mathcal A_{s+1}$ is contained in the event that the sample is alive at the end of the sweep.
+\end{proof}
+
+\subsection{The group}
+
+\begin{proof}[Proof of Proposition~\ref{qd:groupprop}]
+There are at most $CS$ stages between $n$ and $n'$. By Lemma~\ref{qd:stagestep}, with a smaller $c$,
+\[
+ \mathbf y_{n'}\le2\mathbf y_n+e^{-cS}N .
+\]
+At the boundary $n'$ we have $\beta=1$, the diagonal is zero, and the potential is the kernel itself. Therefore $\mathbf y_{n'}=\mathbb E[\mathbf 1_{\mathcal A_{n'}}\sum\varrho_*M_{n'}]\ge C_p^{-1}\,\mathbb E[\mathbf 1_{\mathcal A_{n'}}\mathbf M_{n'}]$.
+
+At the boundary $n$ we have $\beta=\alpha$, and the diagonal is $(1-\alpha)\bar{\mathsf a}^2$. It differs from $(1-\alpha)|A|^2$ by at most $C\sqrt{t_n}$. The second formula in \eqref{qd:potdiff} gives
+\[
+ \mathbf y_n\le C_p\,\mathbb E\bigl[\mathbf 1_{\mathcal A_n}\mathbf F_{n,\alpha}\bigr]+\Xi^c\sqrt{t_n}\;\mathbb E\bigl[\mathbf 1_{\mathcal A_n}(\mathbf M_n+N)\bigr] .
+\]
+Since $C_p=C\cdot10^p$, the claim follows with $A_0^p\ge2C_p^2$.
+\end{proof}

@@ -1,0 +1,158 @@
+\section{Times and the lattice}\label{qd:timeapp}
+
+This appendix deduces Theorems~\ref{qd:momC} and~\ref{qd:momL} from Theorem~\ref{qd:momB}. The disorder $\sigma\le1$ is fixed, and constants may depend on it. All lemmas of this appendix hold for all signs.
+
+\subsection{Second commutators}\label{qd:commapp}
+
+Let $X$ be a real function on a finite set $\Lambda$. For a matrix $Z$ on $\Lambda$ let $(\partial Z)_{ab}=(X_a-X_b)Z_{ab}$, the commutator with $X$. It is a derivation, $\partial(Z^\dagger)=-(\partial Z)^\dagger$, and $\langle\partial Z,Z'\rangle=\langle Z,\partial Z'\rangle$ for the scalar product $\langle Z,Z'\rangle=\operatorname{tr}Z^\dagger Z'$. Let
+$\|\cdot\|$ be the operator norm, $\|\cdot\|_2$ the Hilbert--Schmidt norm and $\|Z\|_4^4=\operatorname{tr}(Z^\dagger Z)^2$.
+
+\begin{lemma}\label{qd:product}
+For all matrices $Z,Z'$ on $\Lambda$
+\begin{gather}
+ \|\partial Z\|_4^2\le3\,\|Z\|\,\|\partial^2Z\|_2,\qquad\|\partial Z\|_2^2\le\|Z\|_2\,\|\partial^2Z\|_2,\label{qd:interp}\\
+ \|\partial^2(ZZ')\|_2\le4\bigl(\|Z'\|\,\|\partial^2Z\|_2+\|Z\|\,\|\partial^2Z'\|_2\bigr).\label{qd:second2}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Let $B=\partial Z$. Then $\|B\|_4^4=\langle\partial Z,BB^\dagger B\rangle=\langle Z,\partial(BB^\dagger B)\rangle$. By the product rule this is a sum of three terms. Up to a sign they are
+\[
+ \operatorname{tr}\bigl(Z^\dagger\,\partial^2Z\,B^\dagger B\bigr),\qquad\operatorname{tr}\bigl(BZ^\dagger B\,(\partial^2Z)^\dagger\bigr),\qquad\operatorname{tr}\bigl(BB^\dagger\,\partial^2Z\,Z^\dagger\bigr).
+\]
+Each of them is at most $\|Z\|\|\partial^2Z\|_2\|B\|_4^2$ by H\"older's inequality. Divide by $\|B\|_4^2$. The second bound is $\langle\partial Z,\partial Z\rangle=\langle Z,\partial^2Z\rangle$. Next, $\partial^2(ZZ')=(\partial^2Z)Z'+2\,\partial Z\,\partial Z'+Z\,\partial^2Z'$, and by the first bound
+\[
+ 2\|\partial Z\,\partial Z'\|_2\le2\|\partial Z\|_4\|\partial Z'\|_4\le6\bigl(\|Z'\|\|\partial^2Z\|_2\cdot\|Z\|\|\partial^2Z'\|_2\bigr)^{1/2} .
+\]
+Now use $6\sqrt{uv}\le3u+3v$.
+\end{proof}
+
+From now on let $\Lambda$ be the torus with side $L$ and $N=L^3$ sites, and let $X$ be one of the six functions
+\[
+ \frac L{2\pi}\cos\frac{2\pi x_j}L,\qquad\frac L{2\pi}\sin\frac{2\pi x_j}L\qquad(j=1,2,3).
+\]
+As in the proof of Proposition~\ref{qd:fwd},
+\begin{equation}\label{qd:sixX}
+ c\,d(a,b)^4\le\sum_X|X_a-X_b|^4\le C\,d(a,b)^4 .
+\end{equation}
+Let $H$ be the operator on the torus, for any signs. Its spectrum is contained in $[-7,7]$. The matrices $\partial H$ and $\partial^2H$ connect a site only with its two neighbors in one direction, with entries at most $1$. So their norms are at most $2$. By Duhamel's formula $\|\partial e^{\mathrm i\xi H}\|\le2|\xi|$ and
+$\|\partial^2e^{\mathrm i\xi H}\|\le2|\xi|+4\xi^2$. For a function $f$ with support in $[-8,8]$ and four continuous derivatives we write $f(H)=\int\hat f(\xi)e^{\mathrm i\xi H}d\xi$, and $|\hat f(\xi)|\le C(1+|\xi|)^{-4}\|f\|_{C^4}$. Hence
+\begin{equation}\label{qd:fcalc}
+ \|f(H)\|+\|\partial f(H)\|+\|\partial^2f(H)\|\le C\,\|f\|_{C^4} .
+\end{equation}
+
+\subsection{The filter}
+
+\begin{lemma}\label{qd:filter}
+Let $c_1<c_2$, and let $F$ be smooth with compact support in $(c_1,c_2)\subset[-7,7]$. There is $C$, which depends on $F$, $c_1$, $c_2$ only, such that for $0<t\le1$, all $L$ and all signs, with $R(E)=(H-E-\mathrm it)^{-1}$,
+\[
+ \int_{\mathbb R}\|\partial^2(F(H)R(E))\|_2^2\,dE\le C\int_{c_1}^{c_2}\|\partial^2R(E)\|_2^2\,dE+CN .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E\notin(c_1,c_2)$. Then $F(H)R(E)=f(H)$ with $f(x)=F(x)/(x-E-\mathrm it)$, and $\|f\|_{C^4}\le C/(1+|E|)$, since $E$ has a positive distance from the support of $F$. By \eqref{qd:fcalc} $\|\partial^2f(H)\|_2^2\le N\|\partial^2f(H)\|^2\le CN/(1+|E|)^2$. This is integrable.
+
+Let $E\in(c_1,c_2)$. The function $q(x)=(F(x)-F(E))/(x-E)=\int_0^1F'(E+u(x-E))\,du$ is smooth. Multiply it by a fixed smooth function that is $1$ on $[-7,7]$ and has its support in $[-8,8]$, and let $W$ be the value of the product at $H$. By \eqref{qd:fcalc} the norms of $W,\partial W,\partial^2W$ are at most $C$, uniformly in $E$. From
+$(x-E)/(x-E-\mathrm it)=1+\mathrm it/(x-E-\mathrm it)$ we get
+\[
+ F(H)R=F(E)R+W+\mathrm it\,WR .
+\]
+We have $t\|R\|\le1$, so $t\|R\|_2\le\sqrt N$. By \eqref{qd:interp} $t\|\partial R\|_2\le\frac12(t\|R\|_2+t\|\partial^2R\|_2)$. The product rule gives
+\[
+ t\|\partial^2(WR)\|_2\le Ct\bigl(\|R\|_2+\|\partial R\|_2+\|\partial^2R\|_2\bigr)\le C\sqrt N+C\|\partial^2R\|_2 .
+\]
+So $\|\partial^2(F(H)R)\|_2^2\le C\|\partial^2R\|_2^2+CN$.
+\end{proof}
+
+\subsection{Deterministic times on the torus}
+
+\begin{proposition}\label{qd:torustime}
+Let $F$ be smooth with compact support in $I$. There is $C$ such that for every horizon with sufficiently small final clock $t$ and every $T$ with $t\le1/T\le Qt$
+\[
+ \mathbb E\sum_xd(x,0)^4\,\bigl|(e^{-\mathrm iTH_m}F(H_m))_{x0}\bigr|^2\le C\,T^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $H=H_m$. Choose $[c_1,c_2]\subset I$ and a smooth function $G$ such that $F$ and $G$ have compact support in $(c_1,c_2)$ and $GF=F$. For $0\le v\le T$
+\[
+ e^{-\mathrm iTH}F(H)=\bigl(e^{-\mathrm ivH}F(H)\bigr)\bigl(e^{-\mathrm i(T-v)H}G(H)\bigr) .
+\]
+The norms of the two factors are bounded. Apply \eqref{qd:second2} and integrate over $v$:
+\[
+ T\,\|\partial^2(e^{-\mathrm iTH}F(H))\|_2^2\le C\int_0^T\Bigl(\|\partial^2(e^{-\mathrm ivH}F(H))\|_2^2+\|\partial^2(e^{-\mathrm ivH}G(H))\|_2^2\Bigr)dv .
+\]
+For $v\le T$ we have $1\le e^2e^{-2tv}$, since $tT\le1$. The Fourier transform of the matrix function $\mathbf 1\{v>0\}e^{-tv}e^{-\mathrm ivH}F(H)$ is $\int_0^\infty e^{\mathrm ivE}e^{-tv}e^{-\mathrm ivH}F(H)\,dv=-\mathrm i\,R(E)F(H)$. By Plancherel's formula for each entry
+\[
+ \int_0^\infty e^{-2tv}\|\partial^2(e^{-\mathrm ivH}F(H))\|_2^2\,dv=\frac1{2\pi}\int_{\mathbb R}\|\partial^2(F(H)R(E))\|_2^2\,dE ,
+\]
+and the same holds for $G$. Lemma~\ref{qd:filter} bounds the right side. Add over the six functions $X$, use \eqref{qd:sixX}, take the mean and divide by $N$. By Theorem~\ref{qd:momB}
+\[
+ \frac1N\,\mathbb E\int_{c_1}^{c_2}\sum_{x,l}|R_{xl}(E)|^2d(x,l)^4\,dE\le C\,t^{-3} .
+\]
+So $\frac TN\,\mathbb E\sum_{x,l}d(x,l)^4|(e^{-\mathrm iTH}F(H))_{xl}|^2\le C(t^{-3}+1)\le C'T^3$, since $t^{-1}\le QT$. The law of the true signs is invariant under the translations of the torus. So the sum over $x$ has the same mean for each $l$, and we may take $l=0$.
+\end{proof}
+
+\subsection{Comparison of dampings on the torus}
+
+\begin{lemma}\label{qd:widths}
+Let $0<t\le s\le Qt$. There is a constant $C$, which depends on $Q$ only, such that for all $L$, all signs and all real $E$
+\[
+ \sum_{x,l}s^3\bigl|(H-E-\mathrm is)^{-1}_{xl}\bigr|^2d(x,l)^4\le C\sum_{x,l}t^3\bigl|(H-E-\mathrm it)^{-1}_{xl}\bigr|^2d(x,l)^4 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Z_t=t(H-E-\mathrm it)^{-1}$. Then $\|Z_t\|\le1$. Suppose first that $s=(1+\theta)t$ with $0\le\theta\le\frac14$. The resolvent identity is $Z_s=(1+\theta)Z_t+\mathrm i\theta\,Z_tZ_s$. By the proof of \eqref{qd:second2}, with $u=\|\partial^2Z_t\|_2$ and $v=\|\partial^2Z_s\|_2$,
+\[
+ v\le(1+\theta)u+\theta\bigl(u+v+6\sqrt{uv}\bigr)\le\tfrac32u+\tfrac14v+\tfrac32\sqrt{uv} .
+\]
+Since $\frac32\sqrt{uv}\le\frac94u+\frac14v$, this gives $v\le\frac{15}2u$. In general we use at most $k$ such steps, where $(5/4)^k\ge Q$. Square, add over the functions $X$, use \eqref{qd:sixX} and $s\le Qt$.
+\end{proof}
+
+\subsection{From the torus to the lattice}
+
+For given signs on $\mathbb Z^3$ let $H_\sigma$ be the operator on the lattice, and let $H$ be the operator on the torus $\mathbb Z^3/L\mathbb Z^3$ with the signs at the representatives in $(-L/2,L/2]^3$.
+
+\begin{lemma}\label{qd:compare}
+There is an absolute constant $C$ such that for all even $L\ge40$, all signs and every function $f:[-7,7]\to\mathbb C$ with five continuous derivatives
+\[
+ \sum_{x\in\mathbb Z^3}|x|^4\,\bigl|(f(H_\sigma)\delta_0)(x)\bigr|^2\le2\sum_xd(x,0)^4\,\bigl|f(H)_{x0}\bigr|^2+\frac CL\,\|f^{(5)}\|_\infty^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $k\ge5$ let $\varepsilon_k$ be the distance, in the supremum norm on $[-7,7]$, of $f$ from the polynomials of degree less than $k$. We claim that $\varepsilon_k\le Ck^{-9/2}\|f^{(5)}\|_\infty$. We may subtract from $f$ its Taylor polynomial of degree $4$ at $0$. Then $\|f^{(j)}\|_\infty\le C\|f^{(5)}\|_\infty$ for $j\le5$. The function $\theta\mapsto f(7\cos\theta)$ is even and
+periodic, and its fifth derivative is at most $C\|f^{(5)}\|_\infty$. So it is the sum of a series $\sum_jc_j\cos j\theta$ with $\sum_jj^{10}|c_j|^2\le C\|f^{(5)}\|_\infty^2$. Since $\cos j\theta$ is a polynomial of degree $j$ in $\cos\theta$, we have $\varepsilon_k\le\sum_{j\ge k}|c_j|$, and the claim follows from the Cauchy--Schwarz inequality.
+
+Let $|x|_1$ be the $\ell^1$ norm, so that $|x|\le|x|_1$. The spectra of both operators are in $[-7,7]$.
+
+If $k=|x|_1\ge5$ and $p$ is a polynomial of degree less than $k$, then $(p(H_\sigma)\delta_0)(x)=0$. Hence $|(f(H_\sigma)\delta_0)(x)|\le\varepsilon_k$. Let $n=\lfloor L/4\rfloor$. The sites with $|x|_1\ge n$ contribute at most
+\[
+ C\|f^{(5)}\|_\infty^2\sum_{|x|_1\ge n}|x|_1^4\,|x|_1^{-9}\le\frac C{n^2}\,\|f^{(5)}\|_\infty^2 .
+\]
+
+For $|x|_1<n$ the distance of $x$ and $0$ on the torus is $|x|_1$, and these sites are different points of the torus. Let $p$ be a polynomial of degree less than $n$ with $|f-p|\le2\varepsilon_n$ on $[-7,7]$. The numbers $(p(H_\sigma)\delta_0)(x)$ and $p(H)_{x0}$ are sums over paths with fewer than $n$ steps that start at $0$. No such path leaves the cube of the
+representatives. So the two numbers are equal. The $\ell^2$ norm of the difference of the two columns on these sites is therefore at most $4\varepsilon_n$, and
+\[
+ \sum_{|x|_1<n}|x|^4\,\bigl|(f(H_\sigma)\delta_0)(x)\bigr|^2\le2\sum_xd(x,0)^4\,|f(H)_{x0}|^2+32\,n^4\varepsilon_n^2 .
+\]
+The last term is at most $Cn^{-5}\|f^{(5)}\|_\infty^2$.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{qd:momC} and~\ref{qd:momL}}
+
+The side $L$ of the torus of a horizon with final clock $t$ is a power of two and at least $t^{-20}$. So it is even, and at least $40$ for small $t$.
+
+\emph{Theorem~\ref{qd:momC}.} Let $T$ be large. There is a horizon whose final clock $t=t_m$ satisfies $t\le1/T\le Qt$. It is small if $T$ is large. If the signs on the lattice are fair and independent, then so are the signs that $H$ in Lemma~\ref{qd:compare} takes from them. So $H$ has the law of $H_m$. We apply the
+lemma to $f(x)=e^{-\mathrm iTx}F(x)$. Here $\|f^{(5)}\|_\infty\le CT^5$, and $L\ge t^{-20}\ge T^{20}$. The last term of the lemma is at most $CT^{10-20}$. Take the mean and use Proposition~\ref{qd:torustime}. \qed
+
+\emph{Theorem~\ref{qd:momL}.} Let $\mathsf K\subset[c_1,c_2]\subset I$ and let $\eta>0$ be small. There is a horizon whose final clock $t$ satisfies $t\le\eta\le Qt$. For $E\in\mathsf K$ we apply Lemma~\ref{qd:compare} to $f(x)=(x-E-\mathrm i\eta)^{-1}$. Here $\|f^{(5)}\|_\infty\le120\,\eta^{-6}$ and $L\ge t^{-20}\ge\eta^{-20}$, so the last
+term of the lemma, times $\eta^3$, is at most $C\eta^{3+20-12}\le C$. The mean of the first term, times $\eta^3$ and integrated over $\mathsf K$, is by the invariance under translations and Lemma~\ref{qd:widths} at most
+\[
+ \frac CN\,\mathbb E\int_{c_1}^{c_2}\sum_{x,l}t^3\bigl|(H_m-E-\mathrm it)^{-1}_{xl}\bigr|^2d(x,l)^4\,dE ,
+\]
+and this is bounded by Theorem~\ref{qd:momB}. \qed
+
+With this the proofs of the four theorems of Section~\ref{qd:moment} are complete.

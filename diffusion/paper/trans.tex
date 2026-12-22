@@ -1,0 +1,389 @@
+\section{From active sites to all sites}\label{qd:transapp}
+
+This appendix proves Theorem~\ref{qd:momB}. The disorder $\sigma$ is fixed and small, and constants may depend on it. The number $\eta$ is that of Proposition~\ref{qd:components}. We may assume $\eta\le1$ and put $\mathsf a=2/\eta\ge2$.
+
+\subsection{Notation}\label{qd:transnot}
+
+Fix a horizon with final clock $t=e^{-S}$. We write $H=H_m$ for the operator on the torus with its true signs. It is a real symmetric matrix. Let $\mathcal T$ be the mask of Appendix~\ref{qd:maskapp} and $\mathsf P$ its complement. Neither depends on the energy. Let $\mathcal G$ be the event of Lemma~\ref{qd:goodev}. For a set $\mathsf X$ of
+sites $\mathbf 1_{\mathsf X}$ also denotes the diagonal projection. $\|\cdot\|$ is the operator norm and $\|\cdot\|_2$ the Hilbert--Schmidt norm.
+
+Consider a sample in $\mathcal G$ and an energy $e\in I$ outside a finite set. Let $D=D(e)$ be the final active set. By Lemma~\ref{qd:goodev} we have $\mathsf P\subset D$, all sites of $D$ are coupled, and the final reports at the sites of $D$ and the values at the terminal sites are the true values of $H$. So the matrix that has been inverted
+at the end of the construction is $H-e-t\,w$, where $w$ is the diagonal matrix with $w_i=r_i$ on $D$ and $0$ elsewhere. Let $U=(H-e-tw)^{-1}$. On $D\times D$ this is the matrix $g$. We have
+\begin{equation}\label{qd:endpt}
+ c\le\Im w_i\ (i\in D),\qquad|w_i|\le C,\qquad|U_{ij}|\le C\ (i,j\in D).
+\end{equation}
+This follows from \cite[(5) and the lines after it]{qd:companion}, by Proposition~\ref{qd:construction}: the numbers $r_i$ stay in a fixed compact subset of the upper half plane, $|A_i|$ is bounded below, the bound for $W_{ij}$ there gives the entries off the diagonal, and $U_i=0$ in the notation there means
+$A_ig_{ii}=r_i$.
+
+There are finitely many samples, and for each of them the determinant of $H-e-\mathrm it\mathbf 1_{\mathsf P}$ is a polynomial in $e$ that is not zero. We also exclude its zeros and put
+\[
+ G^*=(H-e-\mathrm it\mathbf 1_{\mathsf P})^{-1},\qquad\mathsf A=t\,\mathbf 1_DU\mathbf 1_D,\qquad\mathsf Y=t\,\mathbf 1_DG^*\mathbf 1_D,\qquad\mathsf V=\mathrm i\mathbf 1_{\mathsf P}-w .
+\]
+The star in $G^*$ does not denote an adjoint. The matrix $G^*$ has the absorption $t$ on the fixed set $\mathsf P$ instead of the absorption $tw$ on the set $D(e)$. The matrices $U,G^*,\mathsf A,\mathsf Y$ are symmetric. Since $\mathsf V$ vanishes off $D$,
+\begin{equation}\label{qd:YA}
+ \mathsf Y=\mathsf A+\mathsf A\mathsf V\mathsf Y=\mathsf A+\mathsf Y\mathsf V\mathsf A .
+\end{equation}
+If $(H-e-tw)u=\mathbf 1_Df$, then $ct\|\mathbf 1_Du\|^2\le|\Im\langle u,\mathbf 1_Df\rangle|$. With $f=\delta_i$ this bounds the rows. Hence
+\begin{equation}\label{qd:Asize}
+ \|\mathsf A\|\le1/c,\qquad t\sum_{j\in D}|U_{ij}|^2\le C\ (i\in D),\qquad\|\mathsf A\|_2^2\le CtN .
+\end{equation}
+
+\subsection{Removal of the mask}
+
+Let $\mathsf k$ run through the connected components of $\mathcal T$. Two components have distance at least $5$. So the neighborhoods $\mathsf k^{(1)}$ and $\mathsf k^{(2)}$ of sites at distance at most $1$ and $2$ from $\mathsf k$ are disjoint for different $\mathsf k$, and
+$\mathsf k^{(2)}\setminus\mathsf k\subset\mathsf P$. The \emph{size} of a site $i$ is $\mathsf n_i=1+125\,|\mathsf k|$ if $i\in\mathsf k^{(2)}$, and $\mathsf n_i=1$ if $i$ is in no such neighborhood. Then $|\mathsf k^{(2)}|\le\mathsf n_i$ for $i\in\mathsf k^{(2)}$. On $\mathcal G$ we have
+$\mathsf n_i\le Ct^{-1/4}$ by Lemma~\ref{qd:goodev}(iv), so $t\,\mathsf n_i$ is small. By Proposition~\ref{qd:components}(iii)
+\begin{equation}\label{qd:sizemom}
+ \mathbb E\sum_i\mathsf n_i^{612}\le CN .
+\end{equation}
+
+\begin{lemma}\label{qd:removal}
+Let $(H-e-\mathrm it\mathbf 1_{\mathsf P})v=f$ with $f=0$ off $D$, and let $\phi\ge0$ be constant on each $\mathsf k^{(2)}$. Then
+\[
+ \sum_{i\in D}\phi_i|v_i|^2\le C\sum_i\phi_i\,\mathsf n_i^3\bigl(|f_i|^2+\mathbf 1_{\mathsf P}(i)|v_i|^2\bigr) .
+\]
+The constant does not depend on $\phi$.
+\end{lemma}
+
+\begin{proof}
+Only the sites in $D\cap\mathsf k$ have to be considered. Let $\chi$ be the indicator of $\mathsf k^{(1)}$. Then
+\[
+ (H-e-tw)\chi v=\chi f+t\,\mathsf V\chi v+[H,\chi]v=:s .
+\]
+The commutator connects neighbors of which one is in $\mathsf k^{(1)}$ and the other one is not. Their distances from $\mathsf k$ are $1$ and $2$, so both are in $\mathsf k^{(2)}\cap\mathsf P$. Therefore $s$ is supported in $\mathsf k^{(2)}\cap D$, and $v_i=\sum_bU_{ib}s_b$ for $i\in D\cap\mathsf k$. By \eqref{qd:endpt} and the
+Cauchy--Schwarz inequality
+\[
+ \sum_{i\in D\cap\mathsf k}|v_i|^2\le C\,|\mathsf k^{(2)}|^2\sum_b|s_b|^2\le C\,|\mathsf k^{(2)}|^2\Bigl(\sum_{b\in\mathsf k^{(2)}}\bigl(|f_b|^2+\mathbf 1_{\mathsf P}(b)|v_b|^2\bigr)+t^2\sum_{b\in D\cap\mathsf k}|v_b|^2\Bigr) .
+\]
+The last term is absorbed, since $t|\mathsf k^{(2)}|$ is small. Multiply by the constant value of $\phi$ and add over $\mathsf k$.
+\end{proof}
+
+\begin{lemma}\label{qd:weighths}
+For every integer $s\ge0$, with a constant that does not depend on $s$,
+\begin{equation}\label{qd:hsw}
+ \sum_{i,l\in D}\mathsf n_i^s\,|\mathsf Y_{il}|^2\le C\,t\sum_i\mathsf n_i^{2s+12} .
+\end{equation}
+For $h\ge1$ and $\mathsf S_h=\{i\in D:\mathsf n_i\le h\}$ we have $\|\mathbf 1_{\mathsf S_h}\mathsf Y\mathbf 1_{\mathsf S_h}\|\le Ch^3$.
+\end{lemma}
+
+\begin{proof}
+Ward's identity for $G^*$ is $t\sum_{j\in\mathsf P}|G^*_{ij}|^2=|\Im G^*_{ii}|\le|G^*_{ii}|$.
+
+\emph{The diagonal.} Let $i\in\mathsf P$. From $G^*=U+tU\mathsf VG^*$ and \eqref{qd:Asize} we get $|G^*_{ii}|^2\le C\bigl(1+t\sum_{j\in D}|G^*_{ji}|^2\bigr)$. Apply Lemma~\ref{qd:removal} to the column of $i$ with $\phi=1$, add over $i\in\mathsf P$, and use Ward's identity:
+\[
+ \sum_{i\in\mathsf P}|G^*_{ii}|^2\le C\sum_i\mathsf n_i^3+C\sum_{j\in\mathsf P}\mathsf n_j^3\,|G^*_{jj}|\le C'\sum_i\mathsf n_i^6+\tfrac12\sum_{j\in\mathsf P}|G^*_{jj}|^2 .
+\]
+So $\sum_{\mathsf P}|G^*_{ii}|^2\le C\sum\mathsf n_i^6$.
+
+\emph{All entries.} Lemma~\ref{qd:removal} for the column of $l\in D$ with $\phi=\mathsf n^s$, and then for the column of $i\in\mathsf P$ with $\phi=1$, gives
+\[
+ \sum_{i,l\in D}\mathsf n_i^s|G^*_{il}|^2\le C\sum_i\mathsf n_i^{s+6}+C\sum_{i,l\in\mathsf P}\mathsf n_i^{s+3}\mathsf n_l^3|G^*_{il}|^2 .
+\]
+We have $\mathsf n_i^{s+3}\mathsf n_l^3\le\mathsf n_i^{s+6}+\mathsf n_l^{s+6}$. By Ward's identity $t$ times the last sum is at most
+\[
+ 2\sum_{i\in\mathsf P}\mathsf n_i^{s+6}|G^*_{ii}|\le\sum_i\mathsf n_i^{2s+12}+\sum_{i\in\mathsf P}|G^*_{ii}|^2\le C\sum_i\mathsf n_i^{2s+12} .
+\]
+Since $|\mathsf Y_{il}|^2=t^2|G^*_{il}|^2$, this proves \eqref{qd:hsw}.
+
+\emph{The norm.} Let $f$ be supported in $\mathsf S_h$ and $v=tG^*f$. Lemma~\ref{qd:removal} with the right side $tf$ and $\phi=\mathbf 1\{\mathsf n\le h\}$ gives $\|\mathbf 1_{\mathsf S_h}v\|^2\le Ch^3(t^2\|f\|^2+\|\mathbf 1_{\mathsf P}v\|^2)$. Moreover
+$t\|\mathbf 1_{\mathsf P}v\|^2=|\Im\langle v,tf\rangle|$, so $\|\mathbf 1_{\mathsf P}v\|^2\le\|\mathbf 1_{\mathsf S_h}v\|\|f\|$. This gives $\|\mathbf 1_{\mathsf S_h}v\|\le Ch^3\|f\|$.
+\end{proof}
+
+\begin{lemma}\label{qd:trunc}
+There is $C_1$ such that for $h\ge1$ and $M\ge C_1h^3$ there is an orthogonal projection $\mathsf Q$ with
+\begin{equation}\label{qd:truncrank}
+ \|\mathsf Y\mathsf Q\|\le M,\qquad\operatorname{rank}(\mathsf Y-\mathsf Y\mathsf Q)\le\frac{C\,t}{h^{300}M^2}\sum_i\mathsf n_i^{612} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf Y_1=\mathbf 1_{\mathsf S_h}\mathsf Y\mathbf 1_{\mathsf S_h}$ and $\mathsf Y_2=\mathsf Y-\mathsf Y_1$. If $C_1$ is large then $\|\mathsf Y_1\|\le M/2$. An entry $(i,l)$ of $\mathsf Y_2$ that is not zero has $\mathsf n_i>h$ or $\mathsf n_l>h$. By symmetry and \eqref{qd:hsw} with $s=300$ we get
+$\|\mathsf Y_2\|_2^2\le Ch^{-300}t\sum\mathsf n_i^{612}$. Let $\mathsf Q$ be the spectral projection of the positive matrix $\overline{\mathsf Y}\,\mathsf Y$ for the interval $[0,M^2]$. On the range of $1-\mathsf Q$, whose dimension is the rank in question, $\|\mathsf Yu\|\ge M\|u\|$, hence
+$\|\mathsf Y_2u\|\ge\frac M2\|u\|$. So the rank is at most $4\|\mathsf Y_2\|_2^2/M^2$.
+\end{proof}
+
+\subsection{The logarithm of a determinant}
+
+For a matrix $Z$ with adjoint $Z^\dagger$ let $\operatorname{ld}(Z)=\log\det(1+Z^\dagger Z)$. Clearly $\operatorname{ld}(Z)=\operatorname{ld}(Z^\dagger)$.
+
+\begin{lemma}\label{qd:ld}
+\begin{enumerate}
+\item If $\|Zu\|^2\le\sum_i\|A_iu\|^2$ for all $u$, then $\operatorname{ld}(Z)\le\sum_i\operatorname{ld}(A_i)$. In particular $\operatorname{ld}(\sum_{i\le k}A_i)\le\sum_{i\le k}\operatorname{ld}(\sqrt k\,A_i)$, and $\operatorname{ld}(A_1ZA_2)\le\operatorname{ld}(\|A_1\|\|A_2\|Z)$.
+\item $\operatorname{ld}(Z)\le\|Z\|_2^2$, and $\|Z\|_2^2\le2\operatorname{ld}(Z)$ if $\|Z\|\le1$.
+\item If $Z=A+B$ and $\|Z\|\le\gamma$, then $\operatorname{ld}(Z)\le\|A\|_2^2+\operatorname{rank}(B)\log(1+\gamma^2)$.
+\item $2\log|\det(1+A^\dagger B)|\le\operatorname{ld}(A)+\operatorname{ld}(B)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) follows from the monotonicity of the determinant on positive matrices and from $\det(1+X+X')\le\det(1+X)\det(1+X')$ for $X,X'\ge0$. For the last statement use also $\operatorname{ld}(Z)=\operatorname{ld}(Z^\dagger)$. (ii) follows from $\log(1+x)\le x$ for $x\ge0$ and $\frac x2\le\log(1+x)$ for $0\le x\le1$. (iii) Let $\Pi$ be the
+orthogonal projection onto the range of $B^\dagger$. Then $Z(1-\Pi)=A(1-\Pi)$ and $ZZ^\dagger=A(1-\Pi)A^\dagger+Z\Pi Z^\dagger$. By (i) $\operatorname{ld}(Z^\dagger)\le\operatorname{ld}((1-\Pi)A^\dagger)+\operatorname{ld}(\Pi Z^\dagger)$, and $\Pi Z^\dagger$ has at most $\operatorname{rank}(B)$ nonzero singular values, which are at
+most $\gamma$. (iv) is the inequality $|\det(X^\dagger X')|^2\le\det(X^\dagger X)\det(X'^\dagger X')$ for the matrices $X=\binom1A$, $X'=\binom1B$. It is the Cauchy--Schwarz inequality for the minors.
+\end{proof}
+
+\subsection{A cross block at a real energy}
+
+Let $\mathsf X$ be a real function on the torus with $0\le\mathsf X\le1$ and
+\begin{equation}\label{qd:slopeX}
+ |\mathsf X_a-\mathsf X_b|\le\varkappa\,\sqrt t\,d(a,b) .
+\end{equation}
+Let $\mathsf I=\{a\in\mathsf P:\mathsf X_a=0\}$ and $\mathsf J=\{a\in\mathsf P:\mathsf X_a=1\}$. We estimate the block of $\mathsf Y$ between these sets. Put
+\[
+ \mathsf m_{2r}=\sum_{i,l\in D}t|g_{il}|^2\bigl(\sqrt t\,d(i,l)\bigr)^{2r} .
+\]
+
+\begin{proposition}\label{qd:crossblock}
+There is a constant $C_2$ such that for all integers $r\ge2$, all $\vartheta\in(0,1]$, $h\ge1$, $M\ge C_1h^3$ and $s\ge0$
+\begin{multline}\label{qd:crosseq}
+ \operatorname{ld}(s\,\mathbf 1_{\mathsf I}\mathsf Y\mathbf 1_{\mathsf J})\le2\bigl(s\,r!\,(C_2M)^{r+1}\bigr)^2\,t\,\bigl(\vartheta^{2r}CN+\vartheta^{-2r}\varkappa^{2r}\,\mathsf m_{2r}\bigr)\\
+ +(r+1)\frac{Ct}{h^{300}M^2}\sum_i\mathsf n_i^{612}\,\log(1+s^2).
+\end{multline}
+\end{proposition}
+
+\begin{proof}
+For a matrix $Z$ on $D$ and $k\ge0$ let $(\partial_kZ)_{ab}=\frac1{k!}(\mathsf X_a-\mathsf X_b)^kZ_{ab}$. Then $\partial_k(ZZ')=\sum_{i+j=k}\partial_iZ\,\partial_jZ'$, and $\partial_i\mathsf V=0$ for $i\ge1$. On the block in question $(\mathsf X_a-\mathsf X_b)^r=(-1)^r$, so
+\begin{equation}\label{qd:blockcomm}
+ \mathbf 1_{\mathsf I}\mathsf Y\mathbf 1_{\mathsf J}=(-1)^r\,r!\;\mathbf 1_{\mathsf I}(\partial_r\mathsf Y)\mathbf 1_{\mathsf J} .
+\end{equation}
+
+\emph{Commutators of $\mathsf A$.} We expand $(\mathsf X_a-\mathsf X_b)^k$ by the binomial formula and get $\|\partial_k\mathsf A\|\le\frac{2^k}{k!}\|\mathsf A\|$. Next, $\partial_k\mathsf A=\mathsf N_k+\mathsf F_k$, where $\mathsf N_k$ contains the entries for which the integers $\lfloor\mathsf X_a/\vartheta\rfloor$ and
+$\lfloor\mathsf X_b/\vartheta\rfloor$ differ by at most one. For fixed values $i,j$ of the two integers $|\mathsf X_a-i\vartheta|\le\vartheta$ and $|\mathsf X_b-i\vartheta|\le2\vartheta$. The binomial formula for $(\mathsf X_a-i\vartheta)-(\mathsf X_b-i\vartheta)$ bounds the norm of this block by $(3\vartheta)^k\|\mathsf A\|$. There are three
+diagonals of blocks. So
+\[
+ \|\mathsf N_k\|\le3(3\vartheta)^k\|\mathsf A\|,\qquad\|\mathsf N_k\|_2\le(2\vartheta)^k\|\mathsf A\|_2,\qquad\|\mathsf F_k\|_2\le\vartheta^{-r}\mu\quad(0\le k\le r),
+\]
+where $\mu^2=\sum(\mathsf X_a-\mathsf X_b)^{2r}|\mathsf A_{ab}|^2$. In the last bound we used that $\vartheta\le|\mathsf X_a-\mathsf X_b|\le1$ on the entries of $\mathsf F_k$. By \eqref{qd:slopeX} we have $\mu^2\le t\,\varkappa^{2r}\,\mathsf m_{2r}$.
+
+\emph{Commutators of $\mathsf Y$.} From \eqref{qd:YA} we have $(1-\mathsf A\mathsf V)^{-1}=1+\mathsf Y\mathsf V$, and for $k\ge1$
+\[
+ \partial_k\mathsf Y=(1+\mathsf Y\mathsf V)\Bigl[\partial_k\mathsf A+\sum_{i=1}^k\partial_i\mathsf A\,\mathsf V\,\partial_{k-i}\mathsf Y\Bigr] .
+\]
+Let $\widetilde{\mathsf Y}=\mathsf Y\mathsf Q$ be the truncation of Lemma~\ref{qd:trunc}. Define $Z_0=\widetilde{\mathsf Y}$ and
+\[
+ Z_k=(1+\widetilde{\mathsf Y}\mathsf V)\Bigl[\partial_k\mathsf A+\sum_{i=1}^k\partial_i\mathsf A\,\mathsf V\,Z_{k-i}\Bigr]\qquad(k\ge1).
+\]
+
+\emph{Claim 1:} $\operatorname{rank}(\partial_k\mathsf Y-Z_k)\le(k+1)\operatorname{rank}(\mathsf Y-\widetilde{\mathsf Y})$. We use formal power series in a variable $\zeta$. Let $\mathbf y=\sum_k\partial_k\mathsf Y\,\zeta^k$, $\mathbf z=\sum_kZ_k\zeta^k$ and $\mathbf d=\sum_{k\ge1}\partial_k\mathsf A\,\zeta^k$. The two recursions say
+\[
+ \mathbf y=\mathsf Y+(1+\mathsf Y\mathsf V)\,\mathbf d\,(1+\mathsf V\mathbf y),\qquad\mathbf z=\widetilde{\mathsf Y}+(1+\widetilde{\mathsf Y}\mathsf V)\,\mathbf d\,(1+\mathsf V\mathbf z) .
+\]
+Subtract:
+\[
+ \mathbf y-\mathbf z=(\mathsf Y-\widetilde{\mathsf Y})\bigl[1+\mathsf V\mathbf d(1+\mathsf V\mathbf y)\bigr]+(1+\widetilde{\mathsf Y}\mathsf V)\,\mathbf d\,\mathsf V(\mathbf y-\mathbf z) .
+\]
+Since $\mathbf d$ has no constant term, $1-(1+\widetilde{\mathsf Y}\mathsf V)\mathbf d\mathsf V$ has an inverse $\mathbf l$, and $\mathbf y-\mathbf z=\mathbf l\,(\mathsf Y-\widetilde{\mathsf Y})\,\mathbf q$ with a power series $\mathbf q$. The coefficient of $\zeta^k$ is a sum of $k+1$ products with the factor
+$\mathsf Y-\widetilde{\mathsf Y}$ in the middle. (A direct induction would give only a factor of order $2^k$, which is too large.)
+
+\emph{Claim 2:} with $K=C_2M$ and $0\le k\le r$ we have $\|Z_k\|\le K^{k+1}$ and
+\[
+ \|Z_k\|_2\le K^{k+1}\bigl(\vartheta^k\|\mathsf A\|_2+\vartheta^{-r}\mu\bigr) .
+\]
+Let $\bar\alpha,\bar v\ge1$ be bounds for $\|\mathsf A\|$ and $\|\mathsf V\|$, and $\gamma=1+\bar vM$, so that $\|1+\widetilde{\mathsf Y}\mathsf V\|\le\gamma$. For $k=0$ the first bound is clear. For the second one, $\widetilde{\mathsf Y}=\mathsf A(1+\mathsf V\mathsf Y)\mathsf Q=\mathsf A\mathsf Q+\mathsf A\mathsf V\widetilde{\mathsf Y}$ gives
+$\|\widetilde{\mathsf Y}\|_2\le\gamma\|\mathsf A\|_2$. Let $k\ge1$. By induction
+\[
+ \|Z_k\|\le\gamma\bar\alpha\Bigl[2+\bar v\sum_{i=1}^k\frac{2^i}{i!}K^{k-i+1}\Bigr]\le\gamma\bar\alpha\,(2+8\bar v)\,K^k\le K^{k+1}
+\]
+if $C_2$ is large. For the second norm we write $\partial_i\mathsf A=\mathsf N_i+\mathsf F_i$ in each product, and use the operator norm of $\mathsf N_i$ with $\|Z_{k-i}\|_2$, and $\|\mathsf F_i\|_2$ with the operator norm of $Z_{k-i}$. With $\mathsf g_k=\vartheta^k\|\mathsf A\|_2+\vartheta^{-r}\mu$ and $\vartheta\le1$
+\[
+ \|Z_k\|_2\le\gamma\Bigl[2^k\mathsf g_k+\bar v\sum_{i=1}^k\bigl(3^{i+1}\bar\alpha+1\bigr)K^{k-i+1}\mathsf g_k\Bigr]\le K^{k+1}\,\mathsf g_k ,
+\]
+again if $C_2$ is large, since $\sum_{i\ge1}3^{i+1}K^{k-i+1}\le18K^k$ for $K\ge6$.
+
+\emph{Conclusion.} The matrix $t\mathbf 1_{\mathsf P}G^*\mathbf 1_{\mathsf P}$ is a contraction, see \eqref{qd:Bnorm} below. So the block \eqref{qd:blockcomm} times $s$ has norm at most $s$. It is the sum of $\pm s\,r!\,\mathbf 1_{\mathsf I}Z_r\mathbf 1_{\mathsf J}$ and of a matrix of rank at most $(r+1)\operatorname{rank}(\mathsf Y-\widetilde{\mathsf Y})$.
+Lemma~\ref{qd:ld}(iii), Claims 1 and 2, \eqref{qd:truncrank} and \eqref{qd:Asize} give \eqref{qd:crosseq}.
+\end{proof}
+
+\subsection{From real energies to height \texorpdfstring{$t$}{t}}
+
+For $\Im z>0$, and for real $z$ outside a finite set, let
+\[
+ \mathcal B(z)=t\,\mathbf 1_{\mathsf P}(H-z-\mathrm it\mathbf 1_{\mathsf P})^{-1}\mathbf 1_{\mathsf P},\qquad\mathcal K(z)=t\,\mathbf 1_{\mathsf P}(H-z)^{-1}\mathbf 1_{\mathsf P} .
+\]
+If $u=(H-z-\mathrm it\mathbf 1_{\mathsf P})^{-1}\mathbf 1_{\mathsf P}f$, then $\Im z\,\|u\|^2+t\|\mathbf 1_{\mathsf P}u\|^2=|\Im\langle u,\mathbf 1_{\mathsf P}f\rangle|$. Hence
+\begin{equation}\label{qd:Bnorm}
+ \|\mathcal B(z)\|\le\frac t{t+\Im z} .
+\end{equation}
+In particular $\|\mathcal B(E+\mathrm it)\|\le\frac12$. The block in Proposition~\ref{qd:crossblock} is $\mathbf 1_{\mathsf I}\mathcal B(e)\mathbf 1_{\mathsf J}$, because $\mathsf I,\mathsf J\subset\mathsf P$. In contrast to $U$ and $D(e)$, the matrix $\mathcal B$ is analytic in the energy, since $\mathsf P$ does not depend on it. This is the reason for
+the mask.
+
+\begin{lemma}\label{qd:poisson}
+Let $Z(z)$ be a bounded analytic matrix function for $\Im z>0$ with continuous boundary values on $\mathbb R$ outside a finite set. Then
+\[
+ \operatorname{ld}(Z(E+\mathrm it))\le\frac1\pi\int_{\mathbb R}\frac t{(e-E)^2+t^2}\,\operatorname{ld}(Z(e))\,de .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $Z_0=Z(E+\mathrm it)$ and $f(z)=\det(1+Z_0^\dagger Z(z))$. This is a bounded analytic function and $f(E+\mathrm it)=e^{\operatorname{ld}(Z_0)}$. By Jensen's inequality for bounded analytic functions, transported from the disc to the half plane, $\log|f(E+\mathrm it)|$ is at most the Poisson integral of $\log|f|$ on the real line. By
+Lemma~\ref{qd:ld}(iv) $2\log|f(e)|\le\operatorname{ld}(Z_0)+\operatorname{ld}(Z(e))$. Insert this and subtract $\frac12\operatorname{ld}(Z_0)$.
+\end{proof}
+
+Let $[c_1,c_2]\subset I$ as in Theorem~\ref{qd:momB}. The interval $I$ is open, so there is $\delta>0$ with $[c_1-\delta,c_2+\delta]\subset I$. (The letter $\delta$ has this meaning only in this appendix.) Let $E\in[c_1,c_2]$, and let $\mathsf I,\mathsf J\subset\mathsf P$ be sets that may depend on the sample but not on the energy. We
+apply the lemma to
+\[
+ Z(z)=s\Bigl(\frac{2\mathrm it}{z-E+\mathrm it}\Bigr)^{\mathsf d}\mathbf 1_{\mathsf I}\mathcal B(z)\mathbf 1_{\mathsf J},\qquad\mathsf d\in\mathbb N .
+\]
+At $z=E+\mathrm it$ the scalar factor is $1$. On the real line its modulus is at most $2^{\mathsf d}$, and at most $(2t/\delta)^{\mathsf d}$ if $|e-E|\ge\delta$. For these $e$ we use $\operatorname{ld}\le\|\cdot\|_2^2$ and $\|\mathcal B(e)\|_2^2\le N$. Take means over the samples of $\mathcal G$. The result is
+\begin{multline}\label{qd:height}
+ \mathbb E\bigl[\mathbf 1_{\mathcal G}\operatorname{ld}(s\mathbf 1_{\mathsf I}\mathcal B(E+\mathrm it)\mathbf 1_{\mathsf J})\bigr]\\
+ \le\sup_{|e-E|<\delta}\mathbb E\bigl[\mathbf 1_{\mathcal G}\operatorname{ld}(2^{\mathsf d}s\mathbf 1_{\mathsf I}\mathcal B(e)\mathbf 1_{\mathsf J})\bigr]+N\,s^2\Bigl(\frac{2t}\delta\Bigr)^{2\mathsf d},
+\end{multline}
+where the supremum is over real $e$ outside a finite set.
+
+\subsection{Removal of the absorption}
+
+By the resolvent identity $\mathcal K=\mathcal B-\mathrm i\,\mathcal B\mathcal K$ at the same $z$. Let $z=E+\mathrm it$. So $\|\mathcal B\|\le\frac12$ and $\|\mathcal K\|\le1$.
+
+\begin{lemma}\label{qd:absorb}
+Let $\Delta$ be a real function on the sites, $\mathsf I,\mathsf J\subset\mathsf P$ with $\Delta\le0$ on $\mathsf I$ and $\Delta>1$ on $\mathsf J$, and $\mathsf L_a=\{x\in\mathsf P:\Delta(x)\le a\}$. For $\mathsf N\in\mathbb N$ and $s\ge0$
+\begin{multline*}
+ \operatorname{ld}(s\mathbf 1_{\mathsf I}\mathcal K\mathbf 1_{\mathsf J})\le\sum_{k=0}^{\mathsf N-1}\sum_{j=0}^k\operatorname{ld}\bigl(s(\mathsf N+1)\,\mathbf 1_{\mathsf L_{j/(k+1)}}\mathcal B\,\mathbf 1_{\mathsf P\setminus\mathsf L_{(j+1)/(k+1)}}\bigr)\\
+ +\bigl(s(\mathsf N+1)2^{-\mathsf N}\bigr)^2\|\mathcal K\|_2^2 .
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+Iteration gives $\mathcal K=\sum_{k<\mathsf N}(-\mathrm i)^k\mathcal B^{k+1}+(-\mathrm i\mathcal B)^{\mathsf N}\mathcal K$. The entry of $\mathcal B^{k+1}$ between $x_0\in\mathsf I$ and $x_{k+1}\in\mathsf J$ is a sum over sequences $x_1,\dots,x_k$ in $\mathsf P$. We have $\Delta(x_0)\le0$ and $\Delta(x_{k+1})>1$. Let $j$ be the first index with
+$\Delta(x_{j+1})>\frac{j+1}{k+1}$. Then $\Delta(x_j)\le\frac j{k+1}$. The sum over the sequences with this $j$ is the product of a contraction, of the block $\mathbf 1_{\mathsf L_{j/(k+1)}}\mathcal B\mathbf 1_{\mathsf P\setminus\mathsf L_{(j+1)/(k+1)}}$, and of $\mathcal B^{k-j}\mathbf 1_{\mathsf J}$. Together with the
+remainder these are at most $(\mathsf N+1)^2$ terms. Use Lemma~\ref{qd:ld}(i) and (ii).
+\end{proof}
+
+For the block with the indices $k,j$ we use the function $\mathsf X=\max(0,\min(1,(k+1)\Delta-j))$. It is $0$ on $\mathsf L_{j/(k+1)}$ and $1$ off $\mathsf L_{(j+1)/(k+1)}$. If $\Delta$ satisfies \eqref{qd:slopeX} with $\varkappa_0$ then $\mathsf X$ satisfies it with $\mathsf N\varkappa_0$.
+
+\subsection{Choice of the parameters}
+
+A \emph{scale} is a number $\ell$ with $\ell_0\le\ell\le20S$, where $\ell_0\ge2$ is a constant. With each scale we associate
+\begin{equation}\label{qd:ychoice}
+ y=\min(S,\ell^{\mathsf a}),\qquad\text{so that }\ \ell/20\le y\le S .
+\end{equation}
+
+\begin{proposition}\label{qd:scaleblock}
+For each $C_3>0$ there are $\ell_0$, $S_0$ such that for $S\ge S_0$ and each scale $\ell$ the following holds. Let $\Delta$ be a function on the torus, which may depend on the sample but not on the energy, with $|\Delta(a)-\Delta(b)|\le2e^{-\ell}\sqrt t\,d(a,b)$, and let $\mathsf I,\mathsf J\subset\mathsf P$ with $\Delta\le0$ on
+$\mathsf I$ and $\Delta>1$ on $\mathsf J$. Then for $E\in[c_1,c_2]$
+\begin{equation}\label{qd:scaleeq}
+ \mathbb E\bigl[\mathbf 1_{\mathcal G}\operatorname{ld}\bigl(e^{C_3y}\mathbf 1_{\mathsf I}\mathcal K(E+\mathrm it)\mathbf 1_{\mathsf J}\bigr)\bigr]\le e^{-10\ell}\bigl(tN+\mathbb E\|\mathcal K(E+\mathrm it)\|_2^2\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $s=e^{C_3y}$ and $\mathsf N=\mathsf d=\lceil C_4y\rceil$, where $C_4$ depends on $C_3$. We have $\ell\le20y$. If $C_4$ is large, then
+$(s(\mathsf N+1)2^{-\mathsf N})^2\le e^{-10\ell}$. This is the last term of Lemma~\ref{qd:absorb}. To the other terms, of which there are at most $\mathsf N(\mathsf N+1)$, we apply \eqref{qd:height} with $s(\mathsf N+1)$ in place of $s$. The second term in \eqref{qd:height} gives in total at most
+\[
+ \mathsf N(\mathsf N+1)\,N\,\bigl(s(\mathsf N+1)(2t/\delta)^{\mathsf d}\bigr)^2\le e^{Cy-2C_4yS}N\le\tfrac12e^{-10\ell}\,tN,
+\]
+where $C$ depends on $C_3$, $C_4$ and $\delta$, if $C_4\ge1$ and $S_0$ is large.
+
+It remains to estimate the blocks at real energies, with the factor $s'=2^{\mathsf d}s(\mathsf N+1)\le e^{C_5y}$. Here $C_5$ depends on $C_3$ and $C_4$ only. We use Proposition~\ref{qd:crossblock} with $\varkappa=2\mathsf Ne^{-\ell}$ and
+\[
+ \vartheta=e^{-\ell/2},\qquad h=e^{\ell/24},\qquad M=C_1e^{\ell/8},\qquad r=\lceil4C_5y/\ell\rceil+40 .
+\]
+Since $y\le\ell^{\mathsf a}$ we have $y/\ell\le y^{1-1/\mathsf a}\le S^{1-1/\mathsf a}$. So $4\le2r\le K_0S^{1-\delta_0}$ with $\delta_0=1/\mathsf a$ and a number $K_0$ that depends on $C_5$ only. We now apply Theorem~\ref{qd:momA} with these $K_0$ and $\delta_0$. It gives
+\[
+ \mathbb E[\mathbf 1_{\mathcal G}\,\mathsf m_{2r}]\le(2C_Ar)^{2C_Ar}N .
+\]
+Here it is essential that $C_A$ does not depend on $K_0$ and $\delta_0$ and that no factor with $S$ occurs. The mean of the first line of \eqref{qd:crosseq}, with $s'$ for $s$, is at most
+\[
+ C\,tN\,e^{2C_5y}\,(r!)^2(C_2C_1)^{2r+2}\,e^{(r+1)\ell/4}\,e^{-r\ell}\bigl(1+(2\mathsf N)^{2r}(2C_Ar)^{2C_Ar}\bigr) .
+\]
+Now $r$ and $\mathsf N$ are at most $C\ell^{\mathsf a}$. So the product of all factors that are not exponentials in $\ell$ or $y$ is at most $\exp(C'r\log(C'\ell^{\mathsf a}))\le e^{r\ell/8}$, if $\ell_0$ is large. As $\frac{r+1}4+\frac r8\le\frac r2$ and $r\ell\ge4C_5y+40\ell$, the whole expression is at most $C\,tN\,e^{-20\ell}$. The mean of the
+second line is, by \eqref{qd:sizemom}, at most
+\[
+ C(r+1)\,tN\,e^{-300\ell/24-\ell/4}\,(1+2C_5y)\le tN\,e^{-12\ell} .
+\]
+Multiply by the number $\mathsf N(\mathsf N+1)\le C\ell^{2\mathsf a}$ of blocks. For large $\ell_0$ the result is at most $\frac12e^{-10\ell}tN$.
+\end{proof}
+
+Write $R(E)=(H-E-\mathrm it)^{-1}$, and
+\[
+ \mathsf g_{xl}=\int_{c_1}^{c_2}t\,|R_{xl}(E)|^2dE .
+\]
+These numbers depend only on the true signs. By Ward's identity and the spectral theorem
+\begin{equation}\label{qd:rowmass}
+ \sum_l\mathsf g_{xl}\le\int_{\mathbb R}\Im R_{xx}(E)\,dE=\pi,\qquad\mathsf g_{xl}=\mathsf g_{lx},\qquad\int_{c_1}^{c_2}\|\mathcal K(E+\mathrm it)\|_2^2dE\le\pi tN .
+\end{equation}
+
+\subsection{All end points}
+
+The blocks above have their end points in $\mathsf P$. We now express rows of $R$ at other sites by rows at sites of $\mathsf P$.
+
+\begin{lemma}\label{qd:rows}
+There is a constant $C_3$ with the following property. Let $S$ and $\ell_0$ be large, let $\ell$ be a scale, and consider a sample in $\mathcal G$ and $E\in[c_1,c_2]$. If $y<S$, let $\mathsf Z$ be the set of sites that do not reach the distance $\lceil y\rceil$ in $\mathcal T$. If $y=S$, let $\mathsf Z$ be the set of all sites. There are an integer
+$\mathsf w$, which depends only on $\ell$ and $S$, with $4\mathsf w\le e^\ell/\sqrt t$, and numbers $A_{xb}$, $x\in\mathsf Z$, $b\in\mathsf P$, that vanish for $d(x,b)>\mathsf w$, such that
+\begin{equation}\label{qd:rowseq}
+ R_{xl}=\sum_{b\in\mathsf P}A_{xb}R_{bl}\qquad\text{for }x\in\mathsf Z\text{ and all }l\text{ with }d(x,l)>\mathsf w ,
+\end{equation}
+and all row and column sums of $|A|$ are at most $e^{C_3y/2}$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\mathsf P$ take $A_{xb}=\delta_{xb}$. Let $x\in\mathcal T$, and let $\mathsf k$ be its component.
+
+\emph{Case $y<S$.} Let $Y=\lceil y\rceil$. All sites of $\mathsf k$ have distance less than $Y$ from $x$. Let $\mathbf e_1$ be the first unit vector. For a site $u$ the equation $((H-E-\mathrm it)R)_{il}=0$ at $i=u+\mathbf e_1\ne l$ reads
+\[
+ R_{ul}=(\sigma X_i-E-\mathrm it)R_{il}-\sum_{i'}R_{i'l} ,
+\]
+where $i'$ runs through the five neighbors of $i$ other than $u$. We start with $u=x$ and use this equation for each site $u\in\mathsf k$ that appears on the right side, as long as there is one. The sites $i$, $i'$ have distance at most $2$ from $u\in\mathsf k$. So they are in $\mathsf k$ or in $\mathsf P$. Their first coordinates are
+larger than that of $u$, by one or, for $i'=u+2\mathbf e_1$, by two. On $\mathsf k$ the first coordinate, measured from $x$, is less than $Y$. Hence the procedure ends after at most $Y$ rounds, all sites that occur have distance at most $2Y$ from $x$, and the sum of the absolute values of the coefficients is at
+most $(\sigma+|E|+t+5)^Y$. This holds for all $l$ with $d(x,l)>2Y=:\mathsf w$. For given $b$ there are at most $(4Y+1)^3$ sites $x$ with $A_{xb}\ne0$. This gives the bound for the columns. Since $y\le\ell^{\mathsf a}$, we have $4\mathsf w\le e^\ell/\sqrt t$.
+
+\emph{Case $y=S$.} Let $\chi$ be the indicator of $\mathsf k^{(1)}$. For $l\notin\mathsf k^{(1)}$
+\[
+ R_{xl}=(\chi R-R\chi)_{xl}=\bigl(R\,[H,\chi]\,R\bigr)_{xl} .
+\]
+The commutator connects sites of $\mathsf k^{(2)}\cap\mathsf P$ only, as in the proof of Lemma~\ref{qd:removal}. So \eqref{qd:rowseq} holds with $A_{xb}=\sum_aR_{xa}[H,\chi]_{ab}$ and $|A_{xb}|\le6/t$. By Lemma~\ref{qd:goodev}(iv) all distances that occur are at most $\mathsf w=\lceil t^{-1/12}\rceil+2$. So the row and column
+sums are at most $C\mathsf w^3/t\le e^{2S}$.
+\end{proof}
+
+With this constant $C_3$ we fix $\ell_0$ and $S_0$ such that Proposition~\ref{qd:scaleblock} and Lemma~\ref{qd:rows} hold. For a scale $\ell$ let
+\[
+ \rho=\rho_\ell=\lceil e^\ell/\sqrt t\,\rceil .
+\]
+
+\begin{lemma}\label{qd:twosets}
+Let $\mathsf X_1,\mathsf X_2$ be two sets of sites with $d(x,l)>\rho_\ell$ for $x\in\mathsf X_1$, $l\in\mathsf X_2$, which do not depend on the sample. Then
+\[
+ \mathbb E\Bigl[\mathbf 1_{\mathcal G}\sum_{x\in\mathsf X_1\cap\mathsf Z}\ \sum_{l\in\mathsf X_2\cap\mathsf Z}\mathsf g_{xl}\Bigr]\le Ce^{-10\ell}N .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf I$ and $\mathsf J$ be the sets of sites $b\in\mathsf P$ with distance at most $\mathsf w$ from $\mathsf X_1$ and $\mathsf X_2$, respectively, and
+$\Delta(b)=\frac2\rho(\operatorname{dist}(b,\mathsf X_1)-\mathsf w)$. Then $\Delta\le0$ on $\mathsf I$. On $\mathsf J$ the distance from $\mathsf X_1$ is more than $\rho-\mathsf w$, so $\Delta>\frac2\rho(\rho-2\mathsf w)\ge1$, since $4\mathsf w\le\rho$. The slope is $2/\rho\le2e^{-\ell}\sqrt t$.
+
+Apply \eqref{qd:rowseq} to $x\in\mathsf X_1\cap\mathsf Z$, and then, by the symmetry of $R$, to the row of $l\in\mathsf X_2\cap\mathsf Z$. This is allowed for the columns $b\in\mathsf I$, because $d(l,b)>\rho-\mathsf w>\mathsf w$. So the block of $tR$ between $\mathsf X_1\cap\mathsf Z$ and $\mathsf X_2\cap\mathsf Z$ is
+$A_1\,(\mathbf 1_{\mathsf I}\mathcal K\mathbf 1_{\mathsf J})\,A_2^{\mathsf T}$, where $A_1,A_2$ are parts of $A$. By Schur's test $\|A_1\|\|A_2\|\le e^{C_3y}$. The block is a contraction, since $\|tR\|\le1$. By Lemma~\ref{qd:ld}(ii) and (i) the square of its Hilbert--Schmidt norm is at most
+$2\operatorname{ld}(e^{C_3y}\mathbf 1_{\mathsf I}\mathcal K\mathbf 1_{\mathsf J})$. The sets $\mathsf I$, $\mathsf J$ and the function $\Delta$ do not depend on the energy. Now use Proposition~\ref{qd:scaleblock}, integrate over $E$, divide by $t$, and use \eqref{qd:rowmass}.
+\end{proof}
+
+The exponential factor $e^{C_3y}$ from the rows occurs only inside of the logarithm. That is why it does no harm.
+
+\begin{proposition}\label{qd:farmass}
+For $S\ge S_0$ and each scale $\ell$
+\[
+ \mathbb E\sum_{d(x,l)>4\rho_\ell}\mathsf g_{xl}\le Ce^{-10\ell}N .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Bad end points.} Suppose first that $y=\ell^{\mathsf a}<S$, and let $Y=\lceil y\rceil$. By Proposition~\ref{qd:components}(ii) for a site $x\notin\mathsf Z$ one of the events $\mathsf B_x(Y)$, $\mathsf D_x(Y)$ occurs. The event $\mathsf B_x(Y)\cup\mathsf B_l(Y)$ depends only on the flips and has probability at most $\frac12$. The number
+$\mathsf g_{xl}$ depends only on the true signs, which are independent of the flips. Hence for each pair
+\begin{equation}\label{qd:pairtwo}
+ \mathbb E\,\mathsf g_{xl}\le2\,\mathbb E\bigl[\mathsf g_{xl}\,\mathbf 1\{\text{neither }\mathsf B_x(Y)\text{ nor }\mathsf B_l(Y)\}\bigr] .
+\end{equation}
+Only now we add over the pairs and introduce $\mathcal G$, which is not independent of the signs. On $\mathcal G$, outside $\mathsf D_x(Y)\cup\mathsf D_l(Y)$, both sites are in $\mathsf Z$. For the other samples we use \eqref{qd:rowmass}. So
+\[
+ \mathbb E\sum_{d(x,l)>4\rho}\mathsf g_{xl}\le2\,\mathbb E\Bigl[\mathbf 1_{\mathcal G}\sum_{\substack{x,l\in\mathsf Z\\d(x,l)>4\rho}}\mathsf g_{xl}\Bigr]+2\pi N\,\mathbb P(\mathcal G^c)+4\pi\sum_x\mathbb P(\mathsf D_x(Y)) .
+\]
+We have $\mathbb P(\mathcal G^c)\le Ce^{-9000S}\le Ce^{-10\ell}$, and $\mathbb P(\mathsf D_x(Y))\le C\exp(-c\,\ell^{\mathsf a\eta})=C\exp(-c\,\ell^2)\le C'e^{-10\ell}$. If $y=S$, then $\mathsf Z$ contains all sites, and the same inequality holds without the last term.
+
+\emph{From two sets to all pairs.} Let $\mathsf W$ be a maximal set of sites with mutual distances larger than $\rho$. For a site $x$ let $\mathsf W(x)$ be the set of $b\in\mathsf W$ with $d(x,b)\le2\rho$. Since the balls of radius $\rho/2$ around the points of $\mathsf W$ are disjoint, $|\mathsf W(x)|\le C_6$. By maximality some $b\in\mathsf W$ has
+$d(x,b)\le\rho$. Color the points of $\mathsf W$ red or white, independently with probability $\frac12$. Let $\mathsf X_1$ be the set of all $x$ for which all points of $\mathsf W(x)$ are red, and $\mathsf X_2$ the same with white. If $x\in\mathsf X_1$ and $l\in\mathsf X_2$, then $d(x,l)>\rho$. Otherwise a point $b\in\mathsf W$ with
+$d(x,b)\le\rho$ would belong to $\mathsf W(x)$ and to $\mathsf W(l)$. If $d(x,l)>4\rho$, then $\mathsf W(x)$ and $\mathsf W(l)$ are disjoint, and $x\in\mathsf X_1$, $l\in\mathsf X_2$ holds with probability at least $4^{-C_6}$. Therefore the sum over all pairs $x,l\in\mathsf Z$ with $d(x,l)>4\rho$ is at most $4^{C_6}$ times the mean over the
+colors of the sums in Lemma~\ref{qd:twosets}. The colors are independent of the sample.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{qd:momB}}
+
+Let $S\ge S_0$. The left side of \eqref{qd:momBeq} is $N^{-1}\,\mathbb E\sum_{x,l}\mathsf g_{xl}(1+\sqrt t\,d(x,l))^4$. We may take $\ell_0$ to be an integer. The pairs with $d(x,l)\le4\rho_{\ell_0}$ contribute at most a constant, by \eqref{qd:rowmass}. For an integer $j\ge\ell_0$ the weight is at most $Ce^{4j}$ on the pairs with
+$4\rho_j<d(x,l)\le4\rho_{j+1}$. By Proposition~\ref{qd:farmass} these pairs contribute at most $Ce^{4j-10j}$ as long as $j\le20S$. There are no other pairs: a distance on the torus is at most $\frac32L\le6t^{-20}$, and this is less than $4\rho_{j+1}$ for the last integer $j\le20S$, since $4\rho_{j+1}\ge4e^{20S+S/2}$. The sum over $j$ converges.
+\qed

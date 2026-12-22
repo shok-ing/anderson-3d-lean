@@ -1,0 +1,122 @@
+\section{Exact growth and conductivity}\label{qd:growth}
+
+We prove Theorems~\ref{qd:exact} and~\ref{qd:conduct}. The input is Theorem~\ref{qd:lower}, Corollary~\ref{qd:cor}(i) and~(ii), Proposition~\ref{qd:abelprop}, Lemma~\ref{qd:nullsets}, Proposition~\ref{qd:iso}, the theorem of the companion paper, and the two bounds on the lattice, Theorems~\ref{qd:momC} and~\ref{qd:momL}.
+
+\emph{Choice of the interval.} Let $J\subset(-6,6)$ be compact. Theorem~\ref{qd:lower}, the theorem of the companion paper and Section~\ref{qd:moment} give three open intervals that contain $J$. For $I$ we take an open
+interval that contains $J$ and whose closure is contained in each of them, and for $\sigma_0(J)$ the smallest of the thresholds. All statements of Theorems~\ref{qd:main} and~\ref{qd:lower} remain true on the smaller interval, with the restriction of $D$. So $0<D\le d_*$ on $I$ for a number $d_*$, and
+$D$ agrees $\nu_\sigma$-almost everywhere with the function $D_0$ of Proposition~\ref{qd:iso}.
+
+\subsection{Uniform integrability}
+
+\begin{lemma}\label{qd:ui}
+For $T>0$ and for $T=\infty$ let $M_T$ be random finite Borel measures on $\mathbb R^3$ with $M_T(\mathbb R^3)\le M$ for a constant $M$. Suppose that
+\[
+ \lim_{T\to\infty}\mathbb E\,\Bigl|\int\Phi\,dM_T-\int\Phi\,dM_\infty\Bigr|=0
+\]
+for every bounded continuous $\Phi$, and that $\mathbb E\int|y|^4dM_T\le C$ for all large $T$. Then $\mathbb E\int|y|^4dM_\infty\le C$. If $\Phi$ is continuous with $|\Phi(y)|\le C_0(1+|y|)^{\mathsf a}$, $\mathsf a\ge0$, and
+$\mathsf q\ge1$ satisfies $\mathsf a\mathsf q<4$, then
+\[
+ \lim_{T\to\infty}\mathbb E\,\Bigl|\int\Phi\,dM_T-\int\Phi\,dM_\infty\Bigr|^{\mathsf q}=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\mathbb E\int\min(|y|^4,R)\,dM_\infty\le C$ for each $R$, because the integrand is bounded and continuous. Let $R\to\infty$.
+
+Choose $\mathsf p>\mathsf q$ with $\mathsf a\mathsf p\le4$. Then $\mathsf p>1$ and $|\Phi|^{\mathsf p}\le W$ with $W(y)=C_0^{\mathsf p}(1+|y|)^4$, and there is a constant $C'$ with
+$\mathbb E\int W\,dM_T\le C'$ for all large $T$ and for $T=\infty$. In particular $\Phi$ is almost surely integrable for $M_T$. Let $\Phi_R=\max(-R,\min(\Phi,R))$. Since
+$|\Phi-\Phi_R|\le R^{1-\mathsf p}|\Phi|^{\mathsf p}\le R^{1-\mathsf p}W$, the random variable $Z_T=\int\Phi\,dM_T-\int\Phi\,dM_\infty$ satisfies
+\[
+ \limsup_{T\to\infty}\mathbb E|Z_T|\le2C'R^{1-\mathsf p}
+\]
+for each $R$, so $\mathbb E|Z_T|\to0$. By H\"older's inequality $|\int\Phi\,dM_T|^{\mathsf p}\le M^{\mathsf p-1}\int W\,dM_T$, so $\mathbb E|Z_T|^{\mathsf p}\le C''$ for large $T$. For every $s>0$ and $z\ge0$ we have
+$z^{\mathsf q}\le s^{\mathsf q-1}z+s^{\mathsf q-\mathsf p}z^{\mathsf p}$, as one sees by distinguishing $z\le s$ and $z>s$. Hence
+\[
+ \limsup_{T\to\infty}\mathbb E|Z_T|^{\mathsf q}\le s^{\mathsf q-\mathsf p}C'' ,
+\]
+and $s\to\infty$ gives the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{qd:exact}}
+
+Let $\psi=\sum_jF_j(H_\sigma)w_j$ be a smooth packet with energies in $I$. We have $\mathbf 1_I(H_\sigma)\psi=\psi$ in every sample and
+\begin{equation}\label{qd:psibd}
+ \|\psi\|\le\sum_j\|F_j\|_\infty\|w_j\|=:B .
+\end{equation}
+
+\emph{Fourth moments.} We claim that $\mathbb E\sum_x|x|^4|(e^{-\mathrm iTH_\sigma}\psi)(x)|^2\le C_\psi T^2$ for all large $T$. The packet is a finite linear combination of vectors $F(H_\sigma)\delta_y$, so by the Cauchy--Schwarz inequality we may assume that
+$\psi=F(H_\sigma)\delta_y$. A translation by $y$ preserves the law of the signs and maps $F(H_\sigma)\delta_y$ to $F(H_\sigma)\delta_0$, with $H_\sigma$ taken at the translated signs. Since $|x|^4\le8|x-y|^4+8|y|^4$, the claim follows from
+Theorem~\ref{qd:momC} and \eqref{qd:psibd}.
+
+\emph{Convergence.} Let
+\[
+ M_T=\sum_x\bigl|(e^{-\mathrm iTH_\sigma}\psi)(x)\bigr|^2\,\delta_{x/\sqrt T},\qquad
+ M_\infty=\Bigl(\int_I\mathfrak g_{D(E)}(y)\,d\mu_\psi(E)\Bigr)dy .
+\]
+These measures have total mass $\|\psi\|^2\le B^2$. For bounded continuous $\Phi$ the integrals converge in $L^1(\mathbb P)$ by Corollary~\ref{qd:cor}(i). By the first step $\mathbb E\int|y|^4dM_T\le C_\psi$ for all large $T$. So
+Lemma~\ref{qd:ui} applies and gives (ii).
+
+For (i) take $\Phi(y)=y_iy_j$ with $\mathsf a=2$. The Gaussian density $\mathfrak g_D$ has the covariance matrix $2D\,\mathbf 1$, so $\int y_iy_j\,dM_\infty=2\delta_{ij}\int_ID\,d\mu_\psi$. The statement on $X_T(\psi)$ follows by addition over $i=j$.
+
+\emph{Normalization.} Let $Z_T$ be the difference in (i), or the difference $X_T(\psi)/T-6\int_ID\,d\mu_\psi$. For $\varepsilon,\mathsf m>0$
+\[
+ \mathbb P\bigl(\psi\ne0,\ |Z_T|\ge\varepsilon\|\psi\|^2\bigr)\le\mathbb P\bigl(0<\|\psi\|^2<\mathsf m\bigr)+\mathbb P\bigl(|Z_T|\ge\varepsilon\mathsf m\bigr) .
+\]
+Let first $T\to\infty$ and then $\mathsf m\to0$. This is the remark after Theorem~\ref{qd:exact}.
+
+\emph{The mean.} For $\psi=F(H_\sigma)\delta_0$ we have $d\mu_\psi=|F|^2d\mu_{\delta_0}$. Take expectations in (i) with $\mathsf q=1$, multiply by $\ell_i\ell_j$ and add. Since $\mathbb E\mu_{\delta_0}=\nu_\sigma$, this gives (iii). If $F\ne0$, then $|F|$ is positive on a nonempty open
+interval $I'\subset I$. The measure $\nu_\sigma$ charges $I'$: by Corollary~\ref{qd:cor}(ii) almost surely $\mathbf 1_{I'}(H_\sigma)\ne0$, and $\nu_\sigma(I')=0$ would imply $\mathbf 1_{I'}(H_\sigma)=0$ almost surely, by Lemma~\ref{qd:nullsets}. As $D>0$, the integral
+$\int_I|F|^2D\,d\nu_\sigma$ is positive. \qed
+
+\begin{remark}
+Only the fourth moment is used, and the range $\mathsf q<2$ is what it gives. The times are deterministic and the disorder is fixed. We do not get convergence for almost every sample along all $T$. For a packet that is not smooth the first step of the proof is missing. The limit law
+holds for it, and so does the lower bound of Theorem~\ref{qd:lower}.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{qd:conduct}}
+
+Fix $\ell\in\mathbb R^3$. For $E\in I$ and $\eta>0$ write $R=(H_\sigma-E-\mathrm i\eta)^{-1}$, $A=\Im R$ and $\phi=R\delta_0$. The entries of $R$ decay exponentially in the distance, with a rate that depends on $\eta$ only.
+
+\emph{Step 1: the current as a norm.} We have $A=\eta R^*R=\eta RR^*$. All operators in the definition of $\mathfrak s_\ell$ are bounded and covariant, and $\mathbb E\langle\delta_0,\cdot\,\delta_0\rangle$ is a trace on such operators. Insert the first formula for the first factor $A$ and the second formula for the
+second one, and move the last factor $R^*$ to the front. Since $v_\ell$ is self-adjoint,
+\begin{equation}\label{qd:kubo1}
+ \pi\,\mathfrak s_\ell(E,\eta)=\eta^2\,\mathbb E\langle\delta_0,R^*v_\ell R^*\,Rv_\ell R\,\delta_0\rangle=\eta^2\,\mathbb E\,\|Rv_\ell R\delta_0\|^2 .
+\end{equation}
+In particular $\mathfrak s_\ell\ge0$.
+
+\emph{Step 2: the current as a second moment.} The function $u(x)=\ell\cdot x$ satisfies $u\delta_0=0$ and $[H_\sigma,u]=-\mathrm iv_\ell$. The vector $u\phi$ is in $\ell^2(\mathbb Z^3)$, and
+\[
+ (H_\sigma-E-\mathrm i\eta)\,u\phi=u\,\delta_0+[H_\sigma,u]\phi=-\mathrm iv_\ell\phi .
+\]
+Hence $u\phi=-\mathrm iRv_\ell R\delta_0$, and \eqref{qd:kubo1} becomes
+\begin{equation}\label{qd:kubo2}
+ \pi\,\mathfrak s_\ell(E,\eta)=\mathbb E\sum_x\eta^2(\ell\cdot x)^2|\phi(x)|^2 .
+\end{equation}
+
+\emph{Step 3: a finite difference.} Let $h>0$. We use the profile $\mathfrak A_{\delta_0}$ of Section~\ref{qd:abel}. With $s=\sqrt\eta\,h\,\ell\cdot x$ and $|s^2-2(1-\cos s)|\le s^4$ we get
+\[
+ \Bigl|\eta^2(\ell\cdot x)^2|\phi(x)|^2-\frac{2}{h^2}\,\eta\,\bigl(1-\cos s\bigr)|\phi(x)|^2\Bigr|\le h^2|\ell|^4\,\eta|\phi(x)|^2\bigl(\eta|x|^2\bigr)^2 .
+\]
+Sum over $x$, take expectations and integrate over the compact set $\mathsf K\subset I$. By Theorem~\ref{qd:momL} there is a constant $C$ with
+\begin{equation}\label{qd:kubo3}
+ \int_{\mathsf K}\Bigl|\pi\,\mathfrak s_\ell(E,\eta)-\frac2{h^2}\,\mathbb E\,\Re\bigl[\mathfrak A_{\delta_0}(E,\eta,0)-\mathfrak A_{\delta_0}(E,\eta,h\ell)\bigr]\Bigr|dE\le C|\ell|^4h^2
+\end{equation}
+for all $h>0$ and $0<\eta\le\eta_0$.
+
+\emph{Step 4: the limit.} Let $\mathsf f$ be the density of $\mu_{\delta_0}$ on $I$. It exists almost surely, and $\mathbb E\,\mathsf f=\rho_\sigma$ almost everywhere. By the second part of Proposition~\ref{qd:abelprop}
+\[
+ \mathfrak A_{\delta_0}(E,\eta,\xi)\longrightarrow\frac{\pi\,\mathsf f(E)}{1+\frac12D(E)|\xi|^2}\qquad\text{in }L^1(\mathbb P\otimes dE)\text{ on }\mathsf K ,
+\]
+for each $\xi$, as $\eta\downarrow0$. The proposition has the matrix $\mathsf D$ in place of the scalar $D$. This makes no difference: by Proposition~\ref{qd:iso} and Lemma~\ref{qd:nullsets}, almost surely $\mathsf f=0$ at almost every energy at which $\mathsf D\ne D\,\mathbf 1$. We take expectations. The second term in \eqref{qd:kubo3} converges in $L^1(\mathsf K)$ to
+\[
+ \frac{2\pi\rho_\sigma}{h^2}\Bigl(1-\frac1{1+\frac12Dh^2|\ell|^2}\Bigr)=\frac{\pi|\ell|^2\rho_\sigma D}{1+\frac12Dh^2|\ell|^2} ,
+\]
+and this differs from $\pi|\ell|^2\rho_\sigma D$ by at most $\frac\pi2|\ell|^4h^2\rho_\sigma D^2$. As $D\le d_*$ and $\int_I\rho_\sigma\,dE\le1$,
+\[
+ \limsup_{\eta\downarrow0}\int_{\mathsf K}\bigl|\mathfrak s_\ell(E,\eta)-|\ell|^2\rho_\sigma(E)D(E)\bigr|\,dE\le(C+d_*^2)\,|\ell|^4h^2 .
+\]
+The left side does not depend on $h$. Let $h\to0$. \qed
+
+\begin{remark}
+The two theorems use the same function $D$, because both limits are read off from the profile of the good run. The proof of Theorem~\ref{qd:conduct} gives no statement for a prescribed energy, since the bound of Theorem~\ref{qd:momL} is an integral over energies, and the profile is determined almost everywhere only.
+\end{remark}

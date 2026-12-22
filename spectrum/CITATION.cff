@@ -11,6 +11,7 @@ repository-code: "https://github.com/shok-ing/anderson-3d-lean"
 preferred-citation:
   type: article
   title: "Purely absolutely continuous spectrum for weak Bernoulli disorder in three dimensions"
+  url: "https://hexagonmath.org/2612.05938v1"
   authors:
     - family-names: Hokanson
       given-names: Silas

@@ -1,0 +1,165 @@
+\section{A mask that does not depend on the energy}\label{qd:maskapp}
+
+The set of terminal sites depends on the energy and on the whole history. We cover the terminal sites of all energies and all stages by one random set with small components, and we construct the event $\mathcal G$ of Theorem~\ref{qd:momA}. The proof only uses that a terminal site is caused by random variables
+near it. In contrast to \cite[Proposition 11.1]{qd:companion}, which estimates paths of a given length, we need the distribution of the size of a component with a very small tail.
+
+In this appendix stages are numbered by their end, as in \cite[Section 11]{qd:companion}: the sweep $j$ leads from the clock $t_{j-1}$ to $t_j$, $1\le j\le m$. We write $z_j=\log(1/t_j)$ and use the numbers $j_*$, $W_j=t_j^{-12}$, $\alpha_0$, $A_{\rm tail}$, $P$ of the companion paper. The letter $P$ denotes this exponent in this appendix
+only. The stage $n$ of Section~\ref{qd:moment} is the sweep $n+1$ here. So the late stages are the sweeps $j>j_0$. An energy is called \emph{admissible} if it is not in the finite deterministic set that \cite[Proposition 11.1]{qd:companion} excludes, and if it is not an endpoint of a cell of any sample. All constants are independent of the horizon and of $\sigma$.
+
+\subsection{Marks}\label{qd:marks}
+
+Every random variable of the construction is attached to a site: the true signs and the flips to their sites, and the private variables of a tile to a fixed corner of it. Variables at different sites are independent. The true sign is the first sign times the signs of the flips. Since the first sign is fair and independent of the flips, so is the true sign. So the flips are independent of the true signs and of the private variables. An event is \emph{supported in} a set of
+sites if it depends only on the variables attached to them. A \emph{flip event} depends on the flips only.
+
+The companion paper defines the following events, for $j\le m$ and sites $x,y$. For the rules (R0) to (R9) these events and their bounds are the same, with other constants, by Subsection~\ref{qd:indprob}. The grid is fixed by (R0). So there is no random translation of it, on which the statements on supports would be conditional.
+\begin{itemize}
+\item $\mathcal O_j(x)$: a flip occurs, from the index $j-1$ on, at some site in distance at most $\lceil t_{j-1}^{-u}\rceil$ from $x$. It is empty unless $\lambda>t_j^a$. It is a flip event, and $\mathbb P(\mathcal O_j(x))\le Ct_j^{1-2a-3u}$ \cite[(83)]{qd:companion}.
+\item $\mathcal S_j(y)$: such flips occur at more than $B$ sites in the ball of radius $Ct_j^{-\chi}\le W_j/10$ around $y$. It is a flip event, and $\mathbb P(\mathcal S_j(y))\le t_j^P$ \cite[(80)]{qd:companion}. Every count alarm in sweep or clearing $j$, at any admissible energy, implies $\mathcal S_j(y)$ for a site $y$
+near the place of the alarm.
+\item $\mathcal N_j(y)$, $j\le j_*$: a first trial with the label $y$ fails numerically at some energy, in sweep or clearing $j$. Its probability is at most $\exp(-ct_j^{-\gamma})$ with a fixed $\gamma>0$, and it is supported in the ball of radius $W_j/10$ around $y$ \cite[(76), (78)]{qd:companion}.
+\item $\mathcal P_j(x)$, $j\le j_*$: an event that contains the event that $x$ is pending after stage $j$ at some admissible energy. It is supported in the ball of radius $W_j$, and $\mathbb P(\mathcal P_j(x))\le t_j^{A_{\rm tail}}$ \cite[Lemma 11.3]{qd:companion}.
+\item $\mathcal C_j(x)$, $j\le j_*$: the union of the events $\mathcal P_{j-1}(y)$, $\mathcal S_j(y)$, $\mathcal N_j(y)$ with $d(x,y)\le W_j/2$. If $x$ becomes terminal in the clearing $j$ at some admissible energy, then $\mathcal C_j(x)$ occurs \cite[(82)]{qd:companion}.
+\end{itemize}
+
+We need to separate the part of $\mathcal C_j$ that depends on the flips only.
+
+\begin{lemma}\label{qd:splitmark}
+There are $c,\xi>0$ and events with $\mathcal C_j(x)\subset\mathcal C_j^{\rm fl}(x)\cup\mathcal C_j^{\rm nu}(x)$ for $1\le j\le j_*$, both supported in the ball of radius $2W_j$ around $x$, such that $\mathcal C_j^{\rm fl}(x)$ is a flip event and
+\[
+ \mathbb P(\mathcal C_j^{\rm fl}(x))\le t_j^{A_{\rm tail}/2},\qquad\mathbb P(\mathcal C_j^{\rm nu}(x))\le\exp(-c\,t_j^{-\xi}) .
+\]
+\end{lemma}
+
+\begin{proof}
+We recall the definition of $\mathcal P_j(x)$ in the proof of \cite[Lemma 11.3]{qd:companion}. Let $r$ be the last index before $j$ with $z_r\le\alpha_0z_j$, if there is one. Then $\mathcal P_j(x)$ is the union of
+\begin{enumerate}
+\item the events $\mathcal S_i(y)$ and $\mathcal N_i(y)$ with $i\le j$, $z_i>\alpha_0z_j$ and $d(x,y)\le W_j/2$, and
+\item the events $\bigcap_k\mathcal P_r(x_k)$ for all lists of $b_j=\lfloor e^{\nu z_j/5}\rfloor$ sites $x_k$ within $W_j/2$ of $x$ with mutual distances above $3W_r$.
+\end{enumerate}
+Let $\mathcal P_j^{\rm fl}(x)$ be the union of the events $\mathcal S_i(y)$ in (i), and $\mathcal P_j^{\rm nu}(x)$ the union of all other events. By the choice of $P$ in the companion paper, $P\alpha_0>4A_{\rm tail}+120$, so
+\[
+ \mathbb P(\mathcal P_j^{\rm fl}(x))\le C(1+z_j)\,t_j^{-36+P\alpha_0}\le t_j^{A_{\rm tail}} .
+\]
+In $\mathcal P_j^{\rm nu}$ the events $\mathcal N_i(y)$ have $t_i<t_j^{\alpha_0}$, so they contribute at most $C(1+z_j)t_j^{-36}\exp(-ct_j^{-\gamma\alpha_0})$. The events in (ii) have together at most the probability $t_j^{12b_j}$, by the estimate of the second term in \cite[(81)]{qd:companion}. This is at most
+$\exp(-ct_j^{-\nu/5})$. So $\mathbb P(\mathcal P_j^{\rm nu}(x))\le\exp(-ct_j^{-\xi'})$ with some $\xi'>0$. No recursion is needed here, because the many events in (ii) are independent.
+
+Now let $\mathcal C_j^{\rm fl}(x)$ be the union of $\mathcal P_{j-1}^{\rm fl}(y)$ and $\mathcal S_j(y)$ over $d(x,y)\le W_j/2$, and $\mathcal C_j^{\rm nu}(x)$ the union of $\mathcal P_{j-1}^{\rm nu}(y)$ and $\mathcal N_j(y)$. For $j=1$ there is no pending set before.
+\end{proof}
+
+A site $v$ \emph{carries a mark} if one of the events $\mathcal O_j(v)$, $1\le j\le m$, or $\mathcal C_j^{\rm fl}(v)$, $\mathcal C_j^{\rm nu}(v)$, $1\le j\le j_*$, occurs. The \emph{mask} $\mathcal T$ is the set of all sites that carry a mark. It does not depend on the energy. The \emph{radius} of the mark is
+$\lceil t_{j-1}^{-u}\rceil$ or $\lceil2W_j\rceil$. The marks $\mathcal O_j$ and $\mathcal C_j^{\rm fl}$ are called \emph{flip marks}, the marks $\mathcal C_j^{\rm nu}$ \emph{numerical marks}.
+
+\begin{lemma}\label{qd:cover}
+Let $n\le m$ and consider a sample that is not discarded before the end of stage $n$. At every admissible energy all sites that are terminal at this moment belong to $\mathcal T$.
+\end{lemma}
+
+\begin{proof}
+A terminal site has been installed in the sweep of some stage $j\le n$, and then $\mathcal O_j$ occurs there, or in a clearing $j\le j_*$, and then $\mathcal C_j$ occurs there. After $j_*$ there is no clearing with pending sites in a sample that is not discarded.
+\end{proof}
+
+\subsection{Chains of marks}
+
+We connect two sites of the mask if their distance is at most $4$. We say that $x$ \emph{reaches} the distance $r$ if there are sites $x=x_0,x_1,\dots,x_k$ of the mask with $d(x_i,x_{i+1})\le4$ and $d(x,x_k)\ge r$. The following lemma is general.
+
+\begin{lemma}\label{qd:perc}
+Let $\mathsf J$ be a finite set of types. For $\mathsf j\in\mathsf J$ and each site $v$ let $\mathcal M_{\mathsf j}(v)$ be an event supported in the ball of radius $\rho_{\mathsf j}\ge1$ around $v$, with probability at most $p_{\mathsf j}$. Let $\mathcal T$ be the set of sites at which one of these events occurs.
+Let $\beta\ge10$ be an integer and suppose that
+\begin{equation}\label{qd:percsum}
+ \epsilon=\sum_{\mathsf j}p_{\mathsf j}\,\rho_{\mathsf j}^{\,\beta+3},\qquad18522\cdot1210^\beta\,\epsilon\le1 .
+\end{equation}
+Then for every $x$ and every integer $r\ge1$
+\begin{equation}\label{qd:perc1}
+ \mathbb P(x\text{ reaches }r)\le r^{-\beta} .
+\end{equation}
+If moreover all radii are at most an integer $h\ge121$, then
+\begin{equation}\label{qd:perc2}
+ \mathbb P(x\text{ reaches }10^kh)\le\exp(-2^k)\qquad(k\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Q(r)$ be the supremum over $x$ of the left side of \eqref{qd:perc1}. We claim that for $r\ge5$
+\begin{equation}\label{qd:percstep}
+ Q(10r)\le(12r+9)^3Q(r)^2+(20r+9)^3\sum_{\rho_{\mathsf j}>r}p_{\mathsf j} .
+\end{equation}
+Suppose that $x$ reaches $10r$. We stop the chain when it first has this distance. Then all its sites have distance at most $10r+4$ from $x$. If a mark with radius above $r$ occurs at one of these sites, we are in the second term. Otherwise we use only marks of radius at most $r$. The chain
+contains a site $y$ with $6r\le d(x,y)\le6r+4$. With these marks $x$ reaches the distance $r$, and so does $y$, because the rest of the chain goes from $y$ to a distance of at least $10r-(6r+4)\ge r$. Whether $x$ reaches $r$ by means of marks of radius at most $r$ is decided by the variables in the ball of radius $(r+4)+r$
+around $x$. The two balls are disjoint since $6r>2(2r+4)$. So the two events are independent. There are at most $(12r+9)^3$ choices of $y$. This proves \eqref{qd:percstep}. Without marks of radius above $r$ the second term is absent.
+
+\emph{Proof of \eqref{qd:perc1}.} A chain starts at a site of the mask, so $Q(r)\le\sum p_{\mathsf j}\le\epsilon\le1210^{-\beta}$. This is sufficient for $r\le1210$. For $r>1210$ let $r'=\lfloor r/10\rfloor\ge121$. Then $r\le11r'$, and by induction and
+$\sum_{\rho_{\mathsf j}>r'}p_{\mathsf j}\le\epsilon r'^{-\beta-3}$
+\[
+ r^\beta Q(r)\le(11r')^\beta\bigl[(13r')^3r'^{-2\beta}+(21r')^3\epsilon\,r'^{-\beta-3}\bigr]=13^3r'^3\Bigl(\frac{11}{r'}\Bigr)^\beta+21^3\,11^\beta\epsilon .
+\]
+Since $11\le r'^{1/2}$ and $\beta\ge10$, the first term is at most $13^3r'^{3-\beta/2}\le13^3/121^2<\frac12$. The second one is at most $\frac12$ by \eqref{qd:percsum}, since $2\cdot21^3=18522$.
+
+\emph{Proof of \eqref{qd:perc2}.} Now \eqref{qd:percstep} holds for all $r\ge h$ without the second term. Put $r_k=10^kh$ and $K_k=1000(13r_k)^3$. Then $K_{k+1}Q(r_{k+1})\le1000K_k(13r_k)^3Q(r_k)^2=(K_kQ(r_k))^2$. By \eqref{qd:perc1} we have $K_0Q(h)\le1000\cdot13^3h^{3-\beta}\le e^{-1}$. So
+$Q(r_k)\le K_kQ(r_k)\le\exp(-2^k)$.
+\end{proof}
+
+\subsection{The components of the mask}
+
+For a site $x$ let $\mathcal C_x$ be its connected component in $\mathcal T$, and the empty set if $x\notin\mathcal T$.
+
+\begin{proposition}\label{qd:components}
+There are constants $C,c,\eta>0$ such that for sufficiently small $\sigma$, all horizons and all sites $x$ the following holds for every integer $r\ge1$.
+\begin{enumerate}
+\item $\mathbb P(x\text{ reaches }r)\le r^{-2000003}$.
+\item If $x$ reaches $r$, then one of two events $\mathsf B_x(r)$, $\mathsf D_x(r)$ occurs. Here $\mathsf B_x(r)$ is a flip event, and
+\[
+ \mathbb P(\mathsf B_x(r))\le r^{-10^6},\qquad\mathbb P(\mathsf D_x(r))\le C\exp(-c\,r^\eta) .
+\]
+\item $\mathbb E|\mathcal C_x|^k\le1+2\cdot27^k$ for $0\le k\le10^5$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) We apply Lemma~\ref{qd:perc} with $\beta=2000003$ and the marks as types. The contributions to $\epsilon$ are at most
+\[
+ C\sum_jt_j^{1-2a-3u-(\beta+3)u},\qquad C\sum_jt_j^{A_{\rm tail}/2-12(\beta+3)},\qquad C\sum_jt_j^{-12(\beta+3)}\exp(-ct_j^{-\xi}) .
+\]
+Here $(\beta+3)u<10^{-13}$, and $A_{\rm tail}>100\cdot12/\alpha_0>10^{21}$. So all exponents of $t_j$ in the first two sums are at least $\frac12$. The $t_j$ decrease geometrically, so $\epsilon\le Ct_0^{1/2}$. This satisfies \eqref{qd:percsum} if $\sigma$ is small.
+
+(ii) Let $h=\lfloor\sqrt r\rfloor$. Let $\mathsf B_x(r)$ be the event that a flip mark of radius above $h$ occurs at a site in distance at most $r+4$ from $x$. Let $\mathsf D_x(r)$ be the event that a numerical mark of radius above $h$ occurs there, or that $x$ reaches $r$ by means of marks of radius at most $h$. By stopping the
+chain at the distance $r$ we see that one of the two events occurs if $x$ reaches $r$. Next,
+\[
+ \mathbb P(\mathsf B_x(r))\le(2r+9)^3\,\epsilon\,(h+1)^{-\beta-3}\le(2r+9)^3\,\epsilon\,r^{-(\beta+3)/2}\le r^{-10^6},
+\]
+because $(\beta+3)/2=10^6+3$ and $\epsilon$ is small. For the numerical marks $\lceil2t_j^{-12}\rceil>h$ gives $t_j^{-\xi}\ge ch^{\xi/12}$. So they contribute at most
+$C(2r+9)^3\exp(-ch^{\xi/12})$, after summation over $j$. For the chains with small radii let $r\ge121^2$ and let $k$ be the largest integer with $10^kh\le r$. Then $10^{k+1}\ge r/h\ge\sqrt r$, and \eqref{qd:perc2} gives $\exp(-2^k)\le\exp(-cr^{\eta'})$ with $\eta'=\frac12\log_{10}2$. For smaller $r$ enlarge $C$.
+
+(iii) If the largest distance of a site of $\mathcal C_x$ from $x$ is $r\ge1$, then $|\mathcal C_x|\le(2r+1)^3\le27r^3$, and $x$ reaches $r$. So $\mathbb E|\mathcal C_x|^k\le1+27^k\sum_{r\ge1}r^{3k-2000003}\le1+2\cdot27^k$.
+\end{proof}
+
+The point of (ii) is that $\mathsf B_x(r)$ is independent of the true signs, that is of the operator $H_m$. The bound for $\mathsf D_x(r)$ is much better, but the event depends on the signs in a complicated way.
+
+\subsection{The good event}
+
+\begin{lemma}\label{qd:goodev}
+Let $\sigma$ be small and fixed, and let $t=t_m$ be sufficiently small. There is an event $\mathcal G=\mathcal G_m$, which does not depend on the energy, with $\mathbb P(\mathcal G^c)\le Ct^{9000}$, such that for every sample in $\mathcal G$ and every admissible energy
+\begin{enumerate}
+\item the sample is not discarded;
+\item no first trial of a late stage has a count alarm, and no site is pending at a late stage boundary;
+\item at every late boundary all active sites are coupled, and all terminal sites belong to $\mathcal T$;
+\item no site reaches the distance $\lceil t^{-1/12}\rceil$ in $\mathcal T$.
+\end{enumerate}
+At the final boundary the terminal sites have their true values.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal G^c$ be the union of the following events, where $x$, $y$ run through all sites of the torus:
+\begin{itemize}
+\item the discard event $\mathcal D_m$, with $\mathbb P(\mathcal D_m)\le Ct^{A_{\rm tail}/2-61}$ \cite[(84)]{qd:companion};
+\item $\mathcal P_{j_0}(x)$ for some $x$. The probability is at most $Nt_{j_0}^{A_{\rm tail}}\le Ct^{A_{\rm tail}/100-60}$;
+\item $\mathcal S_j(y)$ for some $y$ and $j_0<j\le m$. The probability is at most $CSNt_{j_0}^P\le Ct^{P/100-61}$;
+\item $\mathcal N_j(y)$ for some $y$ and $j_0<j\le j_*$. The probability is at most $CSN\exp(-ct_{j_0}^{-\gamma})$;
+\item some $x$ reaches $\lceil t^{-1/12}\rceil$. The probability is at most $Nt^{2000003/12}$.
+\end{itemize}
+Since $N\le64t^{-60}$ and $A_{\rm tail}$, $P>10^{21}$, the sum is at most $Ct^{9000}$ for small $t$.
+
+Note that $j_0<j_*$ for large $S$. Consider a sample in $\mathcal G$ and an admissible energy. No site is pending at the boundary $j_0$. If no site is pending at the beginning of the sweep $j>j_0$, then a site can become pending in the stage $j$ only after a failure of a first trial, by a numerical test or a count alarm. For $j\le j_*$ this
+is contained in $\mathcal N_j\cup\mathcal S_j$ and is excluded. For $j>j_*$ the sample would be discarded. So (ii) follows by induction. The count alarms after $j_*$ are excluded by $\mathcal S_j$ as well. An active site that is not coupled is pending at a stage boundary. This gives the first part of (iii),
+and the second part is Lemma~\ref{qd:cover}. The last statement is part of \cite[Proposition 11.1]{qd:companion}.
+\end{proof}
+
+This is the event that was used in Subsection~\ref{qd:recproof}. Theorem~\ref{qd:momA} is proved.

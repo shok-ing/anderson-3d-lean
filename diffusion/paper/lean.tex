@@ -1,12 +1,12 @@
 \section{The Lean proof}\label{qd:lean}
 
-A proof of Theorem~\ref{qd:main} in Lean~4 with the library Mathlib accompanies this paper. This section says what it
+Proofs of Theorems~\ref{qd:main}, \ref{qd:lower}, \ref{qd:exact} and~\ref{qd:conduct} in Lean~4 with the library Mathlib accompany this paper. This section says what it
 proves, how it can be checked, and where it differs from the text. Lean checks the proof of a theorem as the theorem is
 stated in Lean. It does not check the text of this paper or of any other paper.
 
 \subsection{The statement}
 
-The final statement reads as follows. Here \texttt{Config3D} is the space of sign patterns with the product measure
+The statement for Theorem~\ref{qd:main} reads as follows. Here \texttt{Config3D} is the space of sign patterns with the product measure
 \texttt{bernoulliMeasure3D}, \texttt{Hilb3D} is $\ell^2(\mathbb Z^3)$, \texttt{evol} is $e^{-\mathrm iTH_\sigma}$, \texttt{spos T x} is
 $x/\sqrt T$, \texttt{vectorMeasure} is the spectral measure $\mu_\psi$, and \texttt{heat (D E)} is the density $\mathfrak g_{D(E)}$. We
 write the quantifiers in the usual notation.
@@ -48,28 +48,44 @@ and one bound $K$. It contains the limit law, the inequality $0<D\le K$, the low
 packet, and, in every open subinterval of $I$, a packet that has norm one almost surely and finite second moment at every time and in every
 sample. The three parts of Corollary~\ref{qd:cor} are separate theorems.
 
+Theorems~\ref{qd:exact} and~\ref{qd:conduct} are contained in \texttt{exact\_diffusion}, the strongest statement of the project. In the same transcription it reads
+
+\begin{small}
+\begin{verbatim}
+def ExactDiffusion : Prop :=
+  forall u v, -6 < u -> u < v -> v < 6 ->
+    exists s0 > 0, forall s, 0 < s -> s < s0 ->
+      (dosW s u v is absolutely continuous) and
+      exists (D : Real -> Real) (K : Real),
+        Measurable D and (forall E, 0 < D E and D E <= K) and
+        DiffusesOn s u v D and GrowthAndConductivity s u v D and
+        GrowsLinearly s u v D and FiniteExamples s u v D
+
+theorem exact_diffusion : ExactDiffusion
+\end{verbatim}
+\end{small}
+
+It has no hypotheses. Here \texttt{dosW} is the restriction of $\nu_\sigma$ to the window $(u,v)$. The first part of \texttt{GrowthAndConductivity} is a structure \texttt{LinearGrowth}. It contains, for finite sums
+of smooth functions of the operator applied to finitely supported vectors, the three parts of Theorem~\ref{qd:exact}, the convergence of the sums, the finiteness and positivity of the slope, and the normalized version. The second
+part is Theorem~\ref{qd:conduct}, with the density defined as a Radon--Nikodym derivative. The last two parts of the statement are those of Theorem~\ref{qd:lower} and Remark~\ref{qd:finite}. The statement holds on every window $(u,v)$ with $-6<u<v<6$ itself. So it is slightly stronger than the
+text, where the interval $I$ is only known to contain $J$. The limit of $X_T(\psi)/T$ is written out as a separate theorem \texttt{mean\_square\_limit}, whose hypothesis is a part of \texttt{exact\_diffusion}.
+
 \subsection{Address, axioms and size}\label{qd:leansize}
 
 The code is public in the folder \texttt{diffusion} of the repository
-\begin{center}\small\href{https://github.com/shok-ing/anderson-3d-lean/tree/v1}{\texttt{https://github.com/shok-ing/anderson-3d-lean/tree/v1}}\end{center}
-at the tag \texttt{v1}. The folder \texttt{spectrum} contains the code of the companion paper and, in \texttt{spectrum/paper}, that paper. Each folder is built on its own.
+\begin{center}\small\href{https://github.com/shok-ing/anderson-3d-lean/tree/v2}{\texttt{https://github.com/shok-ing/anderson-3d-lean/tree/v2}}\end{center}
+at the tag \texttt{v2}. The earlier tag \texttt{v1} contains Theorems~\ref{qd:main} and~\ref{qd:lower}, but not \texttt{exact\_diffusion}. The folder \texttt{spectrum} contains the code of the companion paper and, in \texttt{spectrum/paper}, that paper. Each folder is built on its own.
 
 The code uses Lean 4.35.0-rc3 and the Mathlib commit
 \begin{center}\small\texttt{5e0c4e5239cb0a2d86d68a884bf52cfd963fce22}.\end{center}
 The theorem \texttt{diffusion\_main} rests on 912 modules of the project. Of these, 907 are in the
-library \texttt{Anderson3D} and 5 in the library \texttt{AndersonTools}. The further consequences need twelve more modules. One more
-module, \texttt{PrefixStageNonempty}, is not needed for any of these theorems. It shows that the families of horizons in the statements about
-the layers are not empty. In all, the project has 925 modules.
+library \texttt{Anderson3D} and 5 in the library \texttt{AndersonTools}. The project with the theorem \texttt{exact\_diffusion} has $1057+5$ modules.
 
-On 22 December 2026 the 925 modules were compiled in one run from an empty project folder, with a compiled copy of Mathlib. There was no
-error, and one warning, on the name under which \texttt{MsdLogDet} imports a file of Mathlib. In this build Lean reports for each of the theorems \texttt{diffusion\_main},
-\texttt{diffusion\_finite} and \texttt{anderson\_main} the three standard axioms \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}, and no others. Then the program \texttt{leanchecker}, which comes with Lean, gave the compiled declarations of each
-of the 925 modules to the kernel again, and accepted all of them. Mathlib itself was taken as given and was not checked again in this way.
+On 22 December 2026 all $1062$ modules were compiled in one run, from a folder without compiled files of the project and with a compiled copy of Mathlib. The run had no errors, and one warning, about a Mathlib module that has been renamed. The theorems \texttt{diffusion\_main}, \texttt{diffusion\_finite},
+\texttt{exact\_diffusion} and \texttt{mean\_square\_limit} use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In particular no \texttt{sorry} is left. The program \texttt{leanchecker} accepted all $1062$ modules. Mathlib itself was not checked again.
 
-The file \texttt{Restate.lean} states Theorem~\ref{qd:main} once more, using only Mathlib and five short definitions at the top of the file.
-There $\mu_\psi$ is given by its moments. The file proves this statement from \texttt{diffusion\_main}, and it also proves that packets of norm one
-exist. Lean accepts the file, and a command at its end confirms that the two statements contain no constant of the project. The
+The file \texttt{Restate.lean} states once more, using only Mathlib and short definitions at the top of the file, Theorem~\ref{qd:main}, the convergence of $X_T(\psi)/T$ in mean from Theorem~\ref{qd:exact}(i), and Theorem~\ref{qd:conduct}. The other parts of Theorem~\ref{qd:exact} are not restated there.
+There $\mu_\psi$ is given by its moments. The file proves these statements from the theorems above, and it also proves that there are packets to which they apply. The restatements use the same three axioms. The
 file is not a part of the proof or of the default build.
 
 \subsection{How to check it}
@@ -84,12 +100,14 @@ The axioms are printed by a file that imports the module of the theorem and cont
 \begin{verbatim}
 #print axioms DiffuSketch.diffusion_main
 #print axioms DiffuSketch.diffusion_finite
+#print axioms Anderson3D.Exact.exact_diffusion
 \end{verbatim}
 The command \texttt{lake env leanchecker} followed by the name of a module gives the declarations of this module to the kernel once more, in a separate process. After the build,
 the command \texttt{lake env lean Restate.lean} checks the restatement. A reader who
 wants to know what has been proved has to read the statement and the definitions that it uses. The latter are in the modules
 \texttt{Defs}, \texttt{OperatorSpectral}, \texttt{SpectralProjection}, \texttt{VectorMeasure}, \texttt{DiffuOp}, \texttt{DiffuLevy},
-\texttt{DiffuPacket} and \texttt{PrefixStageDiffusion}.
+\texttt{DiffuPacket} and \texttt{PrefixStageDiffusion}, for \texttt{diffusion\_finite} also in \texttt{DiffuTime}, \texttt{DiffuFinalLow} and \texttt{DiffuFinalFin}, and for \texttt{exact\_diffusion} moreover in \texttt{DiffuIso}, \texttt{CorollaryDos}, \texttt{MsdFinal}, \texttt{MsdFinalPkt}, \texttt{MsdFinalCond}, \texttt{MsdFinalTrace}, \texttt{MsdFinalPois} and
+\texttt{MsdMainCond}.
 
 AI agents of this project reviewed the Lean statement and the assembly of the final theorem, and found no error and no open hypothesis. This does not replace a review by a
 specialist.
@@ -111,6 +129,8 @@ Result & Name in Lean & Module\\
 \endfoot
 Theorem~\ref{qd:main} & \texttt{diffusion\_main} & \texttt{PrefixStageMain}\\
 Theorem~\ref{qd:lower}, Remark~\ref{qd:finite} & \texttt{diffusion\_finite} & \texttt{DiffuFinalFin}\\
+Theorems~\ref{qd:exact}, \ref{qd:conduct} & \texttt{exact\_diffusion} & \texttt{ExactDiffusion}\\
+\quad limit of $X_T(\psi)/T$ & \texttt{mean\_square\_limit} & \texttt{ExactMeanSquare}\\
 Corollary~\ref{qd:cor}(i) & \texttt{DiffusesOn.l1} & \texttt{DiffuFinalCor}\\
 Corollary~\ref{qd:cor}(ii) & \texttt{diffusion\_withPackets} & \texttt{DiffuFinalCor}\\
 Corollary~\ref{qd:cor}(iii) & \texttt{coef\_unique} & \texttt{DiffuFinalCor}\\
@@ -165,11 +185,89 @@ Proposition~\ref{qd:profile} & \texttt{exists\_profile} & \texttt{DiffuDamp}\\
 \addlinespace
 Proposition~\ref{qd:abelprop} & \texttt{weakAbel\_of\_torus} & \texttt{DiffuVolRun}\\
  & \texttt{exists\_matrix} & \texttt{DiffuDamp}\\
+\quad $L^1(\mathbb P\otimes dE)$, relative to the mass & \texttt{profile\_L1} & \texttt{MsdFinalL1}\\
 Lemma~\ref{qd:nullsets} & \texttt{vm\_null\_of\_dos} & \texttt{DiffuIso}\\
 Proposition~\ref{qd:iso} & \texttt{isotropy\_pos} & \texttt{DiffuIso}\\
 Proposition~\ref{qd:timelimit} & \texttt{time\_limit} & \texttt{DiffuLimit}\\
 Section~\ref{qd:time}, tests and packets & \texttt{levy\_in\_mean} & \texttt{DiffuLevy}\\
  & \texttt{packet\_limit} & \texttt{DiffuPacket}\\
+\addlinespace
+Theorem~\ref{qd:momA} & \texttt{theoremA\_of\_groupInput} & \texttt{MomThmA}\\
+\quad the event $\mathcal G$ & \texttt{Rows.exists\_good} & \texttt{MsdGood}\\
+Theorem~\ref{qd:momB} & \texttt{resolventFourth\_of\_theoremA} & \texttt{MomAvgRun}\\
+Theorem~\ref{qd:momC} & \texttt{moment4\_of\_resolventFourth} & \texttt{MomTimeFinal}\\
+Theorem~\ref{qd:momL} & \texttt{latticeFourth\_of\_\allowbreak resolventFourth} & \texttt{MsdLat}\\
+Lemma~\ref{qd:late}(i) & \texttt{quiet\_run}, \texttt{quiet\_coupled} & \texttt{MomRunMarks}\\
+\quad (ii) & \texttt{runViol\_cond\_prob} & \texttt{AugRunViolRun}\\
+\quad (iii) & \texttt{run\_modulus} & \texttt{MomRunModulus}\\
+\quad (iv), first reset & \texttt{first\_reset\_diag} & \texttt{MomRunReset}\\
+\quad (iv), second reset & \texttt{run\_second\_reset} & \texttt{MomRunMarks}\\
+\quad (v) & \texttt{run\_density} & \texttt{MomRunDens}\\
+Lemma~\ref{qd:ui} & \texttt{tendsto\_lq} & \texttt{MsdFinalLp}\\
+Theorem~\ref{qd:exact} from the moment bound & \texttt{linearGrowth\_of\_weakAbel} & \texttt{MsdFinal}\\
+Theorem~\ref{qd:conduct} from the moment bound & \texttt{conductivity\_L1\_of\_profile} & \texttt{MsdFinalL1}\\
+\addlinespace
+Lemma~\ref{qd:slotres} & \texttt{weighted\_res} & \texttt{MsdWeight}\\
+Lemma~\ref{qd:cuts} & \texttt{cutB\_ok}, \texttt{rhoW\_cuts} & \texttt{MsdScale}\\
+Proposition~\ref{qd:slotchange} & \texttt{pot\_change} & \texttt{MsdPot}\\
+Lemma~\ref{qd:jumpform} & \texttt{jump\_split} & \texttt{MsdSplit}\\
+Lemma~\ref{qd:first} & \texttt{first\_order}, \texttt{cutSum\_op} & \texttt{MsdMean}, \texttt{MsdOp}\\
+Lemma~\ref{qd:second} & \texttt{second\_order} & \texttt{MsdTwo}\\
+Proposition~\ref{qd:slotprop} & \texttt{slot\_drift} & \texttt{MsdSlot}\\
+\quad along the run & \texttt{slot\_sum}, \texttt{drift\_num} & \texttt{MsdTileRun}, \texttt{MsdTileNum}\\
+\quad for the slots of the run & \texttt{tile\_slotOk} & \texttt{MsdTileOk}\\
+\addlinespace
+Lemma~\ref{qd:local} & \texttt{LocK.near} & \texttt{MsdLocNear}\\
+Lemma~\ref{qd:torusbox} & \texttt{tile\_rows}, \texttt{src\_point} & \texttt{MsdLocNear}, \texttt{MsdLocSrc}\\
+Lemma~\ref{qd:tilemean} & \texttt{tile\_box\_mean}, \texttt{tile\_obs} & \texttt{MsdLocMean}, \texttt{MsdLocStep}\\
+Lemma~\ref{qd:sweepmean} & \texttt{sweep\_obs} & \texttt{MsdLocColour}\\
+Lemma~\ref{qd:smallchange} & \texttt{cut\_prod}, \texttt{reset\_cls} & \texttt{MsdLocReset}\\
+Lemma~\ref{qd:stagestep} & \texttt{pass\_step}, \texttt{stage\_step} & \texttt{MsdPass}, \texttt{MomLocStage}\\
+Proposition~\ref{qd:groupprop} & \texttt{exists\_groupInput} & \texttt{MomLocMain}\\
+\addlinespace
+Lemma~\ref{qd:chform} & \texttt{exists\_split\_le} & \texttt{GapALegalFormEnergy}\\
+Lemma~\ref{qd:chpoin} & \texttt{density\_poincare}, \texttt{run\_poincare} & \texttt{MsdJump}, \texttt{MomRunDens}\\
+Lemma~\ref{qd:chjump} & \texttt{jump\_of\_form} & \texttt{MsdJump}\\
+\quad at a stage boundary & \texttt{jump\_of\_dual}, \texttt{legal\_jump} & \texttt{MsdStage}\\
+Lemma~\ref{qd:chform2} & \texttt{form\_le} & \texttt{MsdChain}\\
+Lemma~\ref{qd:chsum} & \texttt{total\_le}, \texttt{return\_le}, \texttt{count\_le} & \texttt{MsdChain}\\
+Proposition~\ref{qd:chmom} & \texttt{chain\_moment\_split} & \texttt{MsdChain}\\
+Proposition~\ref{qd:fwd} & \texttt{green\_moment\_split}, \texttt{fwd\_le} & \texttt{MsdStage}, \texttt{MomFwd}\\
+Subsection~\ref{qd:recproof}, recursion & \texttt{group\_Y}, \texttt{rec\_chain}, \texttt{start\_Y} & \texttt{MomThmARec}\\
+\quad the event $\mathcal N(E)$ & \texttt{numEv\_prob}, \texttt{alive\_of\_good} & \texttt{MomThmANum}\\
+\addlinespace
+Lemma~\ref{qd:splitmark} & \texttt{markE\_supp}, \texttt{exists\_marks} & \texttt{MsdMask}, \texttt{MsdMaskRun}\\
+Lemma~\ref{qd:cover} & \texttt{run\_terminal\_sub} & \texttt{MsdMaskRun}\\
+Lemma~\ref{qd:perc} & \texttt{perc\_poly}, \texttt{reach\_exp} & \texttt{MsdPercB}, \texttt{MsdPerc}\\
+Proposition~\ref{qd:components} & \texttt{Rows.exists\_components} & \texttt{MsdGood}\\
+Lemma~\ref{qd:goodev} & \texttt{badEv\_prob}, \texttt{Rows.exists\_good} & \texttt{MsdGood}\\
+\addlinespace
+Lemma~\ref{qd:removal} & \texttt{removal\_vec} & \texttt{MomAvgReduce}\\
+Lemma~\ref{qd:weighths} & \texttt{hs\_weight}, \texttt{op\_small} & \texttt{MomAvgMask}\\
+Lemma~\ref{qd:trunc} & \texttt{exists\_trunc\_mask} & \texttt{MomAvgMask}\\
+Lemma~\ref{qd:ld} & \texttt{gd\_lowRank}, \texttt{det\_cs} & \texttt{MsdLogDet}\\
+Proposition~\ref{qd:crossblock} & \texttt{cross\_decomp} & \texttt{MsdCross}\\
+ & \texttt{cross\_block\_rank} & \texttt{MomAvgRank}\\
+Lemma~\ref{qd:poisson} & \texttt{gd\_halfPlane}, \texttt{gd\_transfer} & \texttt{MsdPoisson}\\
+Estimate \eqref{qd:height} & \texttt{energy\_transfer} & \texttt{MsdEnergy}\\
+Lemma~\ref{qd:absorb} & \texttt{absorb} & \texttt{MsdAbsorb}\\
+Proposition~\ref{qd:scaleblock} & \texttt{block\_avg}, \texttt{height\_avg} & \texttt{MomAvgBlock}, \texttt{MomAvgEnergy}\\
+\quad parameters & \texttt{exists\_params} & \texttt{MomAvgNum}\\
+Lemma~\ref{qd:rows}, $y<S$ & \texttt{local\_rec} & \texttt{MomAvgRec}\\
+\quad $y=S$ & \texttt{local\_comm} & \texttt{MomAvgComp}\\
+Lemma~\ref{qd:twosets} & \texttt{hs\_ends}, \texttt{ends\_gd} & \texttt{MsdAbsorb}, \texttt{MomAvgEnds}\\
+Proposition~\ref{qd:farmass} & \texttt{pair\_avg}, \texttt{colour\_avg} & \texttt{MomAvgPairs}\\
+ & \texttt{far\_mass}, \texttt{scale\_mass} & \texttt{MomAvgFar}, \texttt{MomAvgScale}\\
+Sum over the scales & \texttt{horizon\_fourth} & \texttt{MomAvgSum}\\
+\addlinespace
+Lemma~\ref{qd:product} & \texttt{prod\_two}, \texttt{second\_mul} & \texttt{MsdProduct}\\
+Lemma~\ref{qd:filter} & \texttt{taylor\_bound} & \texttt{MomTimeTaylor}\\
+Proposition~\ref{qd:torustime} & \texttt{planch\_hs} & \texttt{MomTimeAvg}\\
+ & \texttt{vol\_bound}, \texttt{col\_bound} & \texttt{MomTimeTorus}\\
+Lemma~\ref{qd:widths} & \texttt{second\_resolvent} & \texttt{MsdProduct}\\
+ & \texttt{width\_torus} & \texttt{MsdLatWidth}\\
+Lemma~\ref{qd:compare}, times & \texttt{near\_far} & \texttt{MomTimeFinal}\\
+\quad resolvents & \texttt{res4\_le} & \texttt{MsdLatCube}\\
 \end{longtable}
 \addtocounter{table}{-1}
 \endgroup
@@ -205,7 +303,14 @@ horizons, which the text does not need.
 \item \emph{Terminal sites.} The formal proof uses an explicit bound for the density of sites with an exceptional path. The text quotes the companion paper.
 \item \emph{Packets with finite second moment.} The commutator bound of Remark~\ref{qd:finite} is proved in the text only. The
 formal proof obtains the finite second moments from the decay of the entries of $F(H_\sigma)$. That the packet does not vanish
-is shown there only for functions $F$ that are equal to $1$ on an interval. For general $F\ne0$ this is proved in the text only.
+is shown there for functions $F$ that are equal to $1$ on an interval. For general $F\ne0$ it is shown there that $F(H_\sigma)\delta_0$ is not almost surely zero.
+\item \emph{Fourth moment.} Theorem~\ref{qd:momC} is stated formally for real $F$. Apply it to the real and the imaginary part. The convergence of $X_T(\psi)/T$ is stated formally in mean and in probability. For $1<\mathsf q<2$ it follows from
+Theorem~\ref{qd:exact}(i) by addition of three terms. The infinite sums converge there almost surely for all large $T$. In the text they converge in every sample for every $T$. Theorem~\ref{qd:momB} is formally stated along one sequence of horizons.
+The theorem \texttt{horizon\_fourth} is the version for one horizon. In the formal version of Lemma~\ref{qd:late}(i) the hypothesis is that no trial is rejected and no count alarm occurs. The text assumes that no slot is bad at $E$, which is compared with this in the proof. In the formal
+construction no sample is discarded, the run continues for all samples, and the exceptional events are removed in the estimates.
+\item \emph{Appendices~\ref{qd:slotapp} to~\ref{qd:timeapp}.} The plan and the order of the constants are the same. The formal proof has explicit constants, often far from optimal, and other values of some rates and exponents. The event $\mathcal G$ is formed there from the single failures at all late
+stages, also after the cutoff, and does not refer to a discard. Lemma~\ref{qd:poisson} is proved there with a Cayley map from the mean value on a circle. Lemma~\ref{qd:compare} has two formal versions. The one for times approximates the exponential by its Taylor polynomials. The one for
+resolvents uses the exponential decay of the entries of the resolvent at a positive damping.
 \item \emph{Data at auxiliary sites.} In the formal environment the sign is recorded only at sites that are not auxiliary.
 \end{itemize}
 None of these points concerns the statement of the theorem.
